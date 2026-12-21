@@ -16,6 +16,9 @@
     "rights": "All rights reserved",
     "aviso": "GRAMSA.app is a private initiative, with no business, professional or commercial activity."
   },
+  "menu": {
+    "label": "Sections"
+  },
   "secciones": {
     "v0": "Home",
     "v1": "Our aim",

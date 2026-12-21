@@ -1716,7 +1716,7 @@ export default function App() {
 
       <nav
         ref={menu}
-        aria-label="Secciones"
+        aria-label={t('menu.label')}
         style={estiloMenu}
         className={[
           'absolute bottom-[70px] left-0 top-[66px] z-10 flex w-[70px] flex-col sm:bottom-[60px] sm:top-[329px] sm:w-[279px] sm:pl-3 sm:pr-1',
