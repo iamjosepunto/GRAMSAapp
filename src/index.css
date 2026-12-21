@@ -49,17 +49,6 @@
   }
 }
 
-/* Confeti de fondo sobre el que se apoya el contenido */
-.field,
-.confeti {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Crect x='88' y='44' width='12' height='6' rx='2' fill='%23ff4f8b' transform='rotate(-10 110 110)'/%3E%3Crect x='172' y='18' width='12' height='6' rx='2' fill='%23ffb700' transform='rotate(-51 110 110)'/%3E%3Crect x='216' y='143' width='12' height='6' rx='2' fill='%2319b5a5' transform='rotate(-48 110 110)'/%3E%3Crect x='99' y='155' width='12' height='6' rx='2' fill='%23ff7a2f' transform='rotate(-53 110 110)'/%3E%3Crect x='135' y='60' width='12' height='6' rx='2' fill='%234aa8ff' transform='rotate(-56 110 110)'/%3E%3Crect x='28' y='117' width='12' height='6' rx='2' fill='%23ff4f8b' transform='rotate(-7 110 110)'/%3E%3Crect x='23' y='67' width='12' height='6' rx='2' fill='%23ffb700' transform='rotate(-49 110 110)'/%3E%3Crect x='147' y='114' width='12' height='6' rx='2' fill='%2319b5a5' transform='rotate(-53 110 110)'/%3E%3Crect x='217' y='150' width='12' height='6' rx='2' fill='%23ff7a2f' transform='rotate(-45 110 110)'/%3E%3Crect x='63' y='167' width='12' height='6' rx='2' fill='%234aa8ff' transform='rotate(20 110 110)'/%3E%3Crect x='155' y='21' width='12' height='6' rx='2' fill='%23ff4f8b' transform='rotate(13 110 110)'/%3E%3Crect x='155' y='107' width='12' height='6' rx='2' fill='%23ffb700' transform='rotate(-54 110 110)'/%3E%3Crect x='62' y='17' width='12' height='6' rx='2' fill='%2319b5a5' transform='rotate(11 110 110)'/%3E%3Crect x='40' y='80' width='12' height='6' rx='2' fill='%23ff7a2f' transform='rotate(-7 110 110)'/%3E%3Crect x='42' y='144' width='12' height='6' rx='2' fill='%234aa8ff' transform='rotate(-45 110 110)'/%3E%3Crect x='152' y='84' width='12' height='6' rx='2' fill='%23ff4f8b' transform='rotate(11 110 110)'/%3E%3C/svg%3E");
-  background-size: 240px 240px;
-}
-
-.field {
-  opacity: 0.6;
-}
-
 /* Marco de la presentacion: opaco en el centro y transparente hacia los bordes */
 .marco {
   --difuso: 34px;
@@ -134,17 +123,6 @@
     inset 0 2px 0 rgb(255 255 255 / 0.4),
     0 1px 0 var(--canto),
     0 2px 3px rgb(67 32 63 / 0.28);
-}
-
-/* El de la cabecera es mas pequeno: difumina menos */
-.marco-cabecera {
-  --difuso: 12px;
-}
-
-@media (min-width: 640px) {
-  .marco-cabecera {
-    --difuso: 20px;
-  }
 }
 
 /* Tirador con volumen y estrias, como un mando que se desliza */
@@ -229,12 +207,6 @@
   .llamada-svg .cara > rect:first-child {
     animation: llamada-svg 1.2s linear infinite;
   }
-}
-
-/* Confeti tupido y a todo color: llena el hueco que queda debajo del menu */
-.confeti-denso {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='188'%3E%3Crect x='6' y='12' width='14' height='8' rx='2' fill='%23ffb700' transform='rotate(-3 13 16)'/%3E%3Crect x='48' y='9' width='14' height='8' rx='2' fill='%23ff7a2f' transform='rotate(56 55 13)'/%3E%3Crect x='80' y='14' width='14' height='8' rx='2' fill='%234aa8ff' transform='rotate(-75 87 18)'/%3E%3Ccircle cx='122' cy='15' r='4.5' fill='%2319b5a5'/%3E%3Crect x='13' y='39' width='14' height='8' rx='2' fill='%23ff7a2f' transform='rotate(-16 20 43)'/%3E%3Crect x='60' y='37' width='14' height='8' rx='2' fill='%23ffb700' transform='rotate(29 67 41)'/%3E%3Ccircle cx='102' cy='48' r='4.5' fill='%2319b5a5'/%3E%3Crect x='128' y='45' width='14' height='8' rx='2' fill='%23ff4f8b' transform='rotate(-46 135 49)'/%3E%3Crect x='14' y='73' width='14' height='8' rx='2' fill='%23ffb700' transform='rotate(-36 21 77)'/%3E%3Ccircle cx='59' cy='73' r='4.5' fill='%23ff7a2f'/%3E%3Crect x='90' y='68' width='14' height='8' rx='2' fill='%23ffb700' transform='rotate(-34 97 72)'/%3E%3Crect x='123' y='79' width='14' height='8' rx='2' fill='%23ff7a2f' transform='rotate(27 130 83)'/%3E%3Ccircle cx='26' cy='105' r='4.5' fill='%234aa8ff'/%3E%3Crect x='59' y='99' width='14' height='8' rx='2' fill='%2319b5a5' transform='rotate(-15 66 103)'/%3E%3Crect x='87' y='111' width='14' height='8' rx='2' fill='%23ff7a2f' transform='rotate(-22 94 115)'/%3E%3Crect x='133' y='111' width='14' height='8' rx='2' fill='%23ff4f8b' transform='rotate(-44 140 115)'/%3E%3Crect x='12' y='137' width='14' height='8' rx='2' fill='%23ff7a2f' transform='rotate(-24 19 141)'/%3E%3Crect x='46' y='132' width='14' height='8' rx='2' fill='%23ff4f8b' transform='rotate(-1 53 136)'/%3E%3Crect x='83' y='137' width='14' height='8' rx='2' fill='%2319b5a5' transform='rotate(6 90 141)'/%3E%3Ccircle cx='129' cy='140' r='4.5' fill='%234aa8ff'/%3E%3Crect x='12' y='162' width='14' height='8' rx='2' fill='%23ff4f8b' transform='rotate(51 19 166)'/%3E%3Crect x='49' y='168' width='14' height='8' rx='2' fill='%2319b5a5' transform='rotate(65 56 172)'/%3E%3Ccircle cx='102' cy='176' r='4.5' fill='%234aa8ff'/%3E%3Crect x='132' y='170' width='14' height='8' rx='2' fill='%2319b5a5' transform='rotate(67 139 174)'/%3E%3C/svg%3E");
-  background-size: 150px 188px;
 }
 
 /* Los globos suben, bajan y se balancean despacio */

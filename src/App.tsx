@@ -1714,20 +1714,6 @@ export default function App() {
   return (
     <div className="relative min-h-dvh overflow-hidden">
 
-      <div aria-hidden="true" className="field pointer-events-none absolute inset-0" />
-
-
-      {/* Marco detras del logo y del eslogan de la cabecera */}
-      <div
-        aria-hidden="true"
-        style={
-          esEscritorio && !pantallaCompleta
-            ? { left: borde.izq - 14, width: borde.ancho + 28 }
-            : undefined
-        }
-        className="marco marco-cabecera absolute -left-3 -top-3 right-[102px] h-[76px] bg-fondo sm:-top-5 sm:right-auto sm:h-[308px]"
-      />
-
       <nav
         ref={menu}
         aria-label="Secciones"
@@ -1773,7 +1759,7 @@ export default function App() {
                 </span>
               </button>
             ))}
-        <div aria-hidden="true" className="confeti-denso pointer-events-none relative mt-2 min-h-0 flex-1 overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none relative mt-2 min-h-0 flex-1 overflow-hidden">
           {GLOBOS.map((globo) => (
             <svg
               key={globo.color + globo.izq}
@@ -1885,7 +1871,7 @@ export default function App() {
           <div
             aria-hidden="true"
             className={[
-              'confeti fixed inset-0 z-40 bg-fondo transition-opacity duration-[900ms]',
+              'fixed inset-0 z-40 bg-fondo transition-opacity duration-[900ms]',
               intro === 'saliendo' ? 'opacity-0' : 'opacity-100'
             ].join(' ')}
           />
