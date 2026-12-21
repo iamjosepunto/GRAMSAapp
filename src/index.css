@@ -113,8 +113,13 @@
   --canto: color-mix(in srgb, var(--color-enlace) 62%, #000);
 }
 
-.volumen.bg-fondo {
+.volumen.bg-fondo,
+.volumen.bg-surface {
   --canto: var(--color-crema);
+}
+
+.volumen.bg-logo {
+  --canto: color-mix(in srgb, var(--color-logo) 62%, #000);
 }
 
 .volumen:active {

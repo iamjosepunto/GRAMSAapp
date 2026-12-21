@@ -109,11 +109,12 @@ function conMarca(texto: string) {
 
 function claseBoton(activo: boolean) {
   return [
-    'flex cursor-pointer items-center justify-center rounded-lg px-0 py-0 text-center font-mono text-[1em] font-bold uppercase leading-[1.15] tracking-normal',
+    'volumen flex cursor-pointer items-center justify-center rounded-lg px-0 py-0 text-center font-mono text-[1em] font-bold uppercase leading-[1.15] tracking-normal',
     // Cada entrada conserva el alto de una fila de doce y el resto de la
-    // columna queda vacio
-    'flex-none basis-[calc(100%/12)]',
-    'transition-colors sm:justify-start sm:px-3 sm:py-2 sm:text-left sm:text-[1.2rem] sm:tracking-[0.08em]',
+    // columna queda vacio. El canto del volumen ocupa los 6px de debajo, dentro
+    // de esa misma fila: asi el menu mide lo mismo y el canto queda a la vista
+    'mb-[6px] flex-none basis-[calc(100%/12-6px)]',
+    'sm:justify-start sm:px-3 sm:py-[5px] sm:text-left sm:text-[1.2rem] sm:tracking-[0.08em]',
     'border border-crema',
     activo
       ? 'bg-logo text-white'
