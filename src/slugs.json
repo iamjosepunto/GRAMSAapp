@@ -1,0 +1,36 @@
+{
+  "principal": {
+    "en": [
+      "home",
+      "our-aim",
+      "events",
+      "rules",
+      "photos-and-videos",
+      "social-media",
+      "team",
+      "location",
+      "contact"
+    ],
+    "es": [
+      "inicio",
+      "objetivo",
+      "eventos",
+      "normas",
+      "fotos-y-videos",
+      "redes-sociales",
+      "equipo",
+      "ubicacion",
+      "contacto"
+    ]
+  },
+  "subs": {
+    "home": {
+      "en": [
+        "what-it-is"
+      ],
+      "es": [
+        "que-es"
+      ]
+    }
+  }
+}

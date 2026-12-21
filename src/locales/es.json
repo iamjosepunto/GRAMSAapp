@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "title": "GRAMSA.app | Grupo de Amigos Solteros de La Sagra (Toledo-España)",
+    "description": "Grupo de amigos que organiza eventos privados en Cabañas de la Sagra para que personas solteras de cualquier parte del mundo encuentren pareja. Iniciativa particular."
+  },
+  "hero": {
+    "title": "GRAMSA.app",
+    "slogan": "¡Ven y conoce solter@s!"
+  },
+  "language": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "Inglés"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados",
+    "aviso": "GRAMSA.app es una iniciativa particular, sin actividad empresarial, profesional ni comercial."
+  },
+  "secciones": {
+    "v0": "Inicio",
+    "v1": "Objetivo",
+    "v2": "Eventos",
+    "v3": "Normas",
+    "v4": "Fotos y vídeos",
+    "v5": "Redes sociales",
+    "v6": "Equipo",
+    "v7": "Ubicación",
+    "v8": "Contacto"
+  },
+  "aviso": {
+    "titulo": "Evento privado",
+    "texto": "Si no estás en la lista, no puedes entrar. Reserva con al menos un día de antelación.",
+    "edad": "Solo para mayores de 18 años.",
+    "portada": "Eventos privados"
+  },
+  "subs": {
+    "volver": "Volver",
+    "what-it-is": "¿Qué es GRAMSA.app?"
+  },
+  "ubicacion": {
+    "titulo": "Ubicación",
+    "texto": "Nuestro local está ubicado en Cabañas de la Sagra (Toledo-España).",
+    "mapa": "Mapa animado: de España a la provincia de Toledo y de ahí a Cabañas de la Sagra, junto a la autovía A-42",
+    "niveles": [
+      "España",
+      "Toledo",
+      "La Sagra"
+    ],
+    "fuente": "Límites: © Instituto Geográfico Nacional"
+  },
+  "contacto": {
+    "titulo": "Contacto",
+    "texto": "Reserva tu plaza y dinos tu turno: mañana o tarde.",
+    "abrir": "Contactar por Telegram",
+    "cartel": "¡Pulsa aquí y apúntate!",
+    "aviso": "Necesitas tener instalada la app Telegram para usar este servicio.",
+    "usuario": "Nuestro usuario de Telegram:",
+    "direccion": "Nuestro enlace de Telegram:",
+    "copiar": "Copiar",
+    "copiado": "Hecho"
+  },
+  "normas": {
+    "titulo": "Normas de comportamiento",
+    "expulsion": {
+      "titulo": "Derecho de expulsión",
+      "texto": "Nos reservamos el derecho de echar del evento a cualquier persona cuyo comportamiento moleste al resto de participantes o que incumpla estas normas."
+    },
+    "grupos": {
+      "prohibido": {
+        "titulo": "Está prohibido en el local",
+        "lista": [
+          "Cualquier actividad ilegal.",
+          "Consumir, llevar, vender o repartir drogas.",
+          "La prostitución: ni ofrecerla ni pedirla.",
+          "Entrar con armas u objetos peligrosos.",
+          "Las peleas, las amenazas y cualquier tipo de violencia.",
+          "El acoso y los tocamientos sin permiso.",
+          "Los insultos y las burlas o el trato discriminatorio.",
+          "Robar o causar daños.",
+          "Vender productos, ofrecer servicios o hacer apuestas.",
+          "Hacer fotos o vídeos a otras personas sin su permiso."
+        ]
+      },
+      "respeto": {
+        "titulo": "Respeto ante todo",
+        "lista": [
+          "No es no. Si alguien no quiere hablar, bailar o quedar contigo, no insistas.",
+          "Lo que te cuenten es privado: no compartas datos ni teléfonos de nadie sin su permiso.",
+          "Si alguien te molesta, avísanos y actuaremos."
+        ]
+      },
+      "local": {
+        "titulo": "En el evento",
+        "lista": [
+          "Solo mayores de 18 años.",
+          "Solo entran las personas que están en la lista.",
+          "Conduce con prudencia al volver a casa.",
+          "No te bañes a solas en la piscina ni lleves vidrio cerca de ella.",
+          "Cuida el local y no molestes a los vecinos al entrar ni al salir."
+        ]
+      }
+    },
+    "cierre": "Ante un posible delito, avisaremos a las autoridades. En una emergencia, llama al 112."
+  },
+  "fotos": {
+    "titulo": "Fotos y vídeos",
+    "texto": "Así es nuestro local. Pulsa una foto para verla más grande.",
+    "foto": "Foto {{n}} de {{total}}",
+    "fotos": "Fotos",
+    "videos": "Vídeos",
+    "sinVideos": "Todavía no hay vídeos"
+  },
+  "objetivo": {
+    "imagenes": {
+      "sofa": "Una mujer con palomitas y un gato en un sofá de tres plazas",
+      "divorcio": "Un hombre con cajas de mudanza en su casa nueva",
+      "viudez": "Una mujer joven en la cama, con el otro lado libre",
+      "solteria": "Una mujer en un banco envía una cara sonriente con el móvil",
+      "charla": "Un hombre pregunta algo a una mujer, que le escucha sonriendo",
+      "mesa": "Una mesa larga con gente sonriente y una silla libre"
+    },
+    "boton": "¿Cuál es nuestro objetivo?",
+    "titulo": "El problema que queremos mitigar",
+    "entrada": "Hay hogares con un sofá de tres plazas y una sola persona sentada.",
+    "sociedad": [
+      "Vivimos en una sociedad dividida, en la que el odio y el rencor hacen demasiado ruido."
+    ],
+    "puertas": {
+      "titulo": "Detrás de cada puerta",
+      "textos": [
+        "Hay personas divorciadas que un día metieron su vida en unas cajas y tuvieron que empezar de cero.",
+        "Hay personas viudas o solteras que todavía dejan libre el otro lado de la cama.",
+        "Hay personas viudas o solteras que llevan años diciendo «estoy bien» para no preocupar a nadie.",
+        "Son historias distintas con el mismo silencio al llegar a casa. Están solas, y muchas han perdido la esperanza de encontrar a personas de buen corazón."
+      ]
+    },
+    "cita": "Pero las buenas personas no se han acabado. Están en su casa, pensando lo mismo que tú.",
+    "granito": {
+      "titulo": "Nuestro granito de arena",
+      "textos": [
+        "Somos un grupo de amigos y no podemos cambiar el mundo. Pero sí podemos abrir una puerta, poner música y preparar una mesa larga en la que quepa todo el mundo.",
+        "No te prometemos el amor de tu vida. Te ofrecemos un lugar donde alguien te pregunte cómo te llamas y se quede a escuchar la respuesta.",
+        "A veces, volver a creer en la gente empieza así: con una silla libre y alguien que te dice «siéntate aquí»."
+      ]
+    },
+    "cierre": "¡Te queremos guardar un sitio!"
+  },
+  "equipo": {
+    "titulo": "Equipo de relaciones públicas",
+    "texto": "¿Quieres formar parte de nuestro equipo de relaciones públicas? Buscamos personas alegres, con ideas y con ganas de echar una mano.",
+    "bloques": [
+      {
+        "dibujo": "ayuda",
+        "titulo": "¡Ayúdanos a ayudar a otras personas!",
+        "texto": "Llegar a un evento sin conocer a nadie impone. Tú puedes ser quien salude primero, presente a dos personas y consiga que nadie se quede en un rincón.",
+        "imagen": "Tres personas levantan juntas un corazón gigante"
+      },
+      {
+        "dibujo": "ideas",
+        "titulo": "¡Crea actividades divertidas!",
+        "texto": "¿Un concurso de baile, un juego de mesa gigante, una dinámica para romper el hielo? Cuéntanos tu idea y la preparamos contigo.",
+        "imagen": "Una mujer con una bombilla encima, rodeada de un regalo, una guitarra y dados"
+      },
+      {
+        "dibujo": "risas",
+        "titulo": "¡La diversión sana es la clave!",
+        "texto": "Reírse juntos une más que cualquier discurso. Queremos risas, respeto y buen ambiente, y que cada persona vuelva a casa con una sonrisa.",
+        "imagen": "Tres amigos se ríen con gorros de fiesta y gafas de broma"
+      }
+    ],
+    "cartel": "¡Pulsa aquí y únete!",
+    "boton": "Contactar",
+    "imagen": "Ilustración de una mujer que explica el evento a dos amigas"
+  },
+  "redes": {
+    "obras": {
+      "titulo": "En construcción",
+      "texto": "Muy pronto encontrarás aquí nuestros eventos en {{nombre}}."
+    },
+    "titulo": "Redes sociales",
+    "texto": "Nuestros eventos también se anuncian en estas páginas:"
+  },
+  "eventos": {
+    "titulo": "Inauguración",
+    "fecha": "Sábado, 23 de enero de 2027",
+    "texto": "Nuestro primer evento, en nuestro local de Cabañas de la Sagra. Hay dos turnos y tú eliges el que prefieras. Cada turno dura 5 horas.",
+    "turnos": {
+      "cabecera": [
+        "Turno",
+        "Empieza",
+        "Termina"
+      ],
+      "lista": [
+        {
+          "nombre": "Mañana",
+          "empieza": "12:00",
+          "termina": "17:00"
+        },
+        {
+          "nombre": "Tarde",
+          "empieza": "19:00",
+          "termina": "00:00"
+        }
+      ],
+      "aviso": "Al apuntarte, dinos con antelación a qué turno quieres asistir."
+    },
+    "origen": "¡Puedes asistir seas de donde seas!",
+    "plan": {
+      "titulo": "El plan: 5 horas de música y diversión",
+      "fases": [
+        {
+          "nombre": "Bienvenida con música",
+          "foto": "bienvenida",
+          "texto": "Llegas, te recibimos y vas entrando en ambiente con buena música."
+        },
+        {
+          "nombre": "Las presentaciones",
+          "foto": "presentaciones",
+          "texto": "Cada participante sube al escenario y se presenta: su nombre, de dónde viene y lo que le apetezca contar."
+        },
+        {
+          "nombre": "Actividades sorpresa",
+          "foto": "sorpresa",
+          "texto": "No te contamos más: ven y descúbrelas. Ganar no da puntos; divertirse, sí."
+        },
+        {
+          "nombre": "Pista abierta",
+          "foto": "pista",
+          "texto": "Música para bailar, charlar y terminar por todo lo alto."
+        }
+      ],
+      "nota": "Todo es voluntario: participa, baila o simplemente disfruta del ambiente. Tú decides con quién hablas y cuándo."
+    },
+    "enlace": "¿Cómo apuntarse?",
+    "boton": "¿Cómo son los eventos?",
+    "local": {
+      "titulo": "Nuestro local",
+      "lista": [
+        {
+          "nombre": "Salón con escenario",
+          "foto": "interior",
+          "texto": "Nuestro local dispone de un salón climatizado con escenario para actividades de todo tipo: DJ, conciertos, actividades sorpresa y mucho más. También hay mesas para comer juntos y sofás para charlar."
+        },
+        {
+          "nombre": "La terraza",
+          "foto": "terraza",
+          "texto": "Un patio con zonas de sombra, mesas al aire libre y una barra amplia."
+        },
+        {
+          "nombre": "La piscina",
+          "foto": "piscina",
+          "texto": "Con césped artificial, tumbonas y rincones para sentarse a conversar."
+        },
+        {
+          "nombre": "Para comer y beber",
+          "foto": "barbacoa",
+          "texto": "Una barbacoa grande al aire libre, incluida en el evento. Además, bocadillos, refrescos y zumos."
+        },
+        {
+          "nombre": "Aparcamiento",
+          "foto": "aparcamiento",
+          "texto": "Disponemos de un amplio aparcamiento enfrente del local."
+        }
+      ]
+    }
+  },
+  "paneles": {
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "what-it-is": {
+      "p1": {
+        "titulo": "¿Qué es GRAMSA.app?",
+        "texto": "GRAMSA.app es el Grupo de Amigos Solteros de La Sagra (Toledo-España). Organizamos eventos privados para que personas solteras de cualquier parte del mundo se conozcan y encuentren pareja."
+      },
+      "p2": {
+        "titulo": "Para quién es",
+        "texto": "Para personas solteras que quieren conocer gente cara a cara, con calma y en buen ambiente. No hace falta ser de La Sagra: puedes asistir seas de donde seas."
+      },
+      "p3": {
+        "titulo": "Iniciativa particular",
+        "texto": "GRAMSA.app es una iniciativa particular de un grupo de amigos. No somos una empresa, una asociación ni una agencia de contactos, y no ejercemos ninguna actividad empresarial, profesional ni comercial."
+      }
+    }
+  }
+}
