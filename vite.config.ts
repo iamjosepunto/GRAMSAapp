@@ -160,6 +160,18 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), prerenderizar()],
   build: {
     outDir: 'dist',
-    sourcemap: false
+    sourcemap: false,
+    // El programa y los estilos conservan siempre el mismo nombre. Con un nombre distinto
+    // en cada publicacion, quien tuviera guardada la pagina anterior pediria un archivo
+    // que ya no existe y la veria en blanco. Las fuentes no cambian: siguen con su huella
+    rollupOptions: {
+      output: {
+        entryFileNames: 'assets/[name].js',
+        assetFileNames: (archivo) =>
+          archivo.names.some((nombre) => nombre.endsWith('.css'))
+            ? 'assets/[name][extname]'
+            : 'assets/[name]-[hash][extname]'
+      }
+    }
   }
 })
