@@ -36,19 +36,23 @@ const DOMINIO = 'https://gramsa.app'
 
 // Unica direccion de contacto del proyecto: vive aqui y no en los diccionarios
 // porque es la misma en los dos idiomas y la usa el enlace de Telegram
-const TELEGRAM = '@telegram-demo'
+const TELEGRAM = '@gramsa_app'
 
 // Galeria: cada foto es public/foto-NN.webp con su miniatura public/mini-NN.webp
 const FOTOS = Array.from({ length: 16 }, (_, i) => String(i + 1).padStart(2, '0'))
 
+type Red = { nombre: string; url: string | null; traducir?: boolean }
+
 // Paginas donde tambien se anuncian los eventos. Cada entrada nueva aparece
 // sola en la pantalla de redes sociales, en los dos idiomas. Mientras url sea null,
 // el boton abre la pantalla de en construccion; al poner la direccion, enlaza a ella
-const REDES: { nombre: string; url: string | null }[] = [
+const REDES: Red[] = [
   { nombre: 'Facebook Events', url: null },
   { nombre: 'Sortons', url: null },
   { nombre: 'Wherevents', url: null },
-  { nombre: 'Eventbrite', url: null }
+  { nombre: 'Eventbrite', url: null },
+  // El nombre de esta es un texto de la web: sale de los archivos de idioma
+  { nombre: 'redes.quedadas', url: null, traducir: true }
 ]
 
 // La direccion manda sobre el idioma guardado: entrar en /es/... deja la web
@@ -93,17 +97,21 @@ const SUB_INICIAL =
 
 // Los dos menus comparten aspecto: se saca aqui para no repetir las clases
 // GRAMSA.app se escribe siempre asi, tambien dentro de textos en mayusculas
-const MARCA = 'GRAMSA.app'
+// y lo mismo «APPs», con la ese en minuscula
+const CON_MINUSCULAS = /(GRAMSA\.app|APPs)/
 
 function conMarca(texto: string) {
-  const [antes, ...resto] = texto.split(MARCA)
-  if (resto.length === 0) return texto
-  return (
-    <>
-      {antes}
-      <span className="normal-case">{MARCA}</span>
-      {resto.join(MARCA)}
-    </>
+  // Al partir con un grupo, las posiciones impares son las palabras encontradas
+  const trozos = texto.split(CON_MINUSCULAS)
+  if (trozos.length === 1) return texto
+  return trozos.map((trozo, i) =>
+    i % 2 ? (
+      <span key={i} className="normal-case">
+        {trozo}
+      </span>
+    ) : (
+      trozo
+    )
   )
 }
 
@@ -1406,11 +1414,13 @@ function PantallaRedes({ alContactar }: { alContactar: () => void }) {
   // El texto espera a que la imagen este descargada
   const [lista, setLista] = useState(false)
 
-  // Nombre de la pagina pulsada que todavia no tiene direccion
-  const [enObras, setEnObras] = useState<string | null>(null)
+  // Pagina pulsada que todavia no tiene direccion
+  const [enObras, setEnObras] = useState<Red | null>(null)
+  // Se resuelve al pintar: si cambia el idioma, el nombre cambia con el
+  const nombreDe = (red: Red) => (red.traducir ? t(red.nombre) : red.nombre)
 
   if (enObras !== null) {
-    return <EnConstruccion nombre={enObras} alVolver={() => setEnObras(null)} alContactar={alContactar} />
+    return <EnConstruccion nombre={nombreDe(enObras)} alVolver={() => setEnObras(null)} alContactar={alContactar} />
   }
 
   return (
@@ -1435,6 +1445,7 @@ function PantallaRedes({ alContactar }: { alContactar: () => void }) {
             </p>
             <ul className="flex flex-col" style={{ gap: '3.2cqw', marginTop: '4cqw' }}>
               {REDES.map((red) => {
+                const nombre = nombreDe(red)
                 const clase =
                   'volumen group block w-full cursor-pointer rounded-xl border-2 border-crema bg-fondo text-left transition-colors hover:bg-line'
                 const contenido = (
@@ -1443,7 +1454,7 @@ function PantallaRedes({ alContactar }: { alContactar: () => void }) {
                       className="block font-mono uppercase text-enlace transition-colors group-hover:text-accent"
                       style={{ fontSize: '5.7cqw', letterSpacing: '0.08em' }}
                     >
-                      {`${red.nombre} >>`}
+                      {conMarca(`${nombre} >>`)}
                     </span>
                     <span className="block break-all text-ink" style={{ fontSize: '4.7cqw' }}>
                       {red.url ? red.url.replace('https://', '') : t('redes.obras.titulo')}
@@ -1465,7 +1476,7 @@ function PantallaRedes({ alContactar }: { alContactar: () => void }) {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => setEnObras(red.nombre)}
+                        onClick={() => setEnObras(red)}
                         className={clase}
                         style={{ padding: '3cqw 4cqw' }}
                       >
