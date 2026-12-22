@@ -1077,7 +1077,7 @@ function PantallaNormas({ alContactar }: { alContactar: () => void }) {
   )
 }
 
-// Pantalla de fotos y videos: miniaturas y, al pulsar una, la foto ampliada con
+// Pantalla de fotos: miniaturas y, al pulsar una, la foto ampliada con
 // navegacion ciclica
 function PantallaFotos({ alContactar }: { alContactar: () => void }) {
   const { t } = useTranslation()
@@ -1139,13 +1139,7 @@ function PantallaFotos({ alContactar }: { alContactar: () => void }) {
         <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
           {t('fotos.texto')}
         </p>
-        <h2
-          className="font-mono uppercase text-accent"
-          style={{ fontSize: '7.6cqw', letterSpacing: '0.08em', marginTop: '6cqw', marginBottom: '4cqw' }}
-        >
-          {t('fotos.fotos')}
-        </h2>
-        <div className="grid grid-cols-2" style={{ gap: '3cqw' }}>
+        <div className="grid grid-cols-2" style={{ gap: '3cqw', marginTop: '6cqw' }}>
           {FOTOS.map((numero, n) => (
             <button
               key={numero}
@@ -1163,25 +1157,6 @@ function PantallaFotos({ alContactar }: { alContactar: () => void }) {
               />
             </button>
           ))}
-        </div>
-
-        <h2
-          className="font-mono uppercase text-accent"
-          style={{ fontSize: '7.6cqw', letterSpacing: '0.08em', marginTop: '9cqw', marginBottom: '4cqw' }}
-        >
-          {t('fotos.videos')}
-        </h2>
-        <div
-          className="flex flex-col items-center rounded-xl border-2 border-dashed border-crema bg-fondo text-center"
-          style={{ gap: '3cqw', padding: '6cqw 4cqw' }}
-        >
-          <svg viewBox="0 0 64 48" aria-hidden="true" className="text-crema" style={{ width: '20cqw' }}>
-            <rect x="3" y="3" width="58" height="42" rx="9" fill="none" stroke="currentColor" strokeWidth="5" />
-            <path d="M26 15v18l16-9Z" fill="currentColor" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
-          </svg>
-          <p className="font-bold uppercase text-ink" style={{ fontSize: '5.7cqw', lineHeight: 1.35 }}>
-            {t('fotos.sinVideos')}
-          </p>
         </div>
       </div>
     </Desplazable>
@@ -1674,7 +1649,7 @@ export default function App() {
   const enEventos = SLUGS.en[seccion] === 'events' && subActiva === null
   // Normas tampoco tiene subrutas
   const enNormas = SLUGS.en[seccion] === 'rules' && subActiva === null
-  // Fotos y videos tampoco tiene subrutas
+  // Fotos tampoco tiene subrutas
   const enFotos = SLUGS.en[seccion] === 'photos-and-videos' && subActiva === null
   // Redes sociales tampoco tiene subrutas
   const enRedes = SLUGS.en[seccion] === 'social-media' && subActiva === null

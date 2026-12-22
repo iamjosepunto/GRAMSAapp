@@ -24,7 +24,7 @@
     "v1": "Our aim",
     "v2": "Events",
     "v3": "Rules",
-    "v4": "Photos & videos",
+    "v4": "Photos",
     "v5": "Social media",
     "v6": "Team",
     "v7": "Location",
@@ -106,12 +106,9 @@
     "cierre": "If we suspect a crime, we will alert the authorities. In an emergency, call 112."
   },
   "fotos": {
-    "titulo": "Photos and videos",
+    "titulo": "Photos",
     "texto": "This is our place. Tap a photo to see it larger.",
-    "foto": "Photo {{n}} of {{total}}",
-    "fotos": "Photos",
-    "videos": "Videos",
-    "sinVideos": "There are no videos yet"
+    "foto": "Photo {{n}} of {{total}}"
   },
   "objetivo": {
     "imagenes": {

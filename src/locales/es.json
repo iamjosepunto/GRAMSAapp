@@ -24,7 +24,7 @@
     "v1": "Objetivo",
     "v2": "Eventos",
     "v3": "Normas",
-    "v4": "Fotos y vídeos",
+    "v4": "Fotos",
     "v5": "Redes sociales",
     "v6": "Equipo",
     "v7": "Ubicación",
@@ -106,12 +106,9 @@
     "cierre": "Ante un posible delito, avisaremos a las autoridades. En una emergencia, llama al 112."
   },
   "fotos": {
-    "titulo": "Fotos y vídeos",
+    "titulo": "Fotos",
     "texto": "Así es nuestro local. Pulsa una foto para verla más grande.",
-    "foto": "Foto {{n}} de {{total}}",
-    "fotos": "Fotos",
-    "videos": "Vídeos",
-    "sinVideos": "Todavía no hay vídeos"
+    "foto": "Foto {{n}} de {{total}}"
   },
   "objetivo": {
     "imagenes": {
