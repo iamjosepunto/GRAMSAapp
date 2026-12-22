@@ -2111,6 +2111,8 @@ export default function App() {
                     i !== TRANSPORTE && i !== MUSICA && /\S{9}/.test(t(`secciones.v${i}`)) ? '-tracking-[0.07em] sm:tracking-[0.08em]' : '',
                     // Transporte tiene diez letras: en el movil va en diagonal, en una sola linea
                     // Actividades tiene once: va recta, con la letra algo menor
+                    // En el ordenador, las de diecinueve letras o mas van sin aire extra para caber en una linea
+                    i !== MUSICA && t(`secciones.v${i}`).length > 18 ? 'sm:whitespace-nowrap sm:tracking-normal' : '',
                     i === MUSICA ? 'text-[0.8em] -tracking-[0.05em] sm:text-[1em] sm:tracking-normal' : '',
                     i === TRANSPORTE ? 'menu-diagonal text-[0.84em] -tracking-[0.05em] sm:text-[1em] sm:tracking-[0.08em]' : ''
                   ].join(' ')}
