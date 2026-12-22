@@ -2,21 +2,32 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import DatosSolteros from './components/DatosSolteros'
+import EscenaAforo from './components/EscenaAforo'
+import EscenaBarbacoa from './components/EscenaBarbacoa'
+import EscenaBrindis from './components/EscenaBrindis'
+import EscenaDisfraces from './components/EscenaDisfraces'
+import EscenaLimbo from './components/EscenaLimbo'
+import EscenaMesas from './components/EscenaMesas'
+import EscenaMusica from './components/EscenaMusica'
+import EscenaPista from './components/EscenaPista'
+import PanelFiesta from './components/PanelFiesta'
+import EscenaSolteros from './components/EscenaSolteros'
+import EscenaTransporte, { EscenaAparcamiento } from './components/EscenaTransporte'
 import MapaUbicacion from './components/MapaUbicacion'
 import LanguageSwitcher from './components/LanguageSwitcher'
 import i18next from './i18n'
 import { SLUGS, leerRuta, rutaDe, subsDe } from './rutas'
 
-// Paneles de las subrutas que se leen como carrusel. La imagen es null
-// mientras el archivo no exista: asi no se piden recursos que dan 404
+// Paneles de las subrutas, de arriba abajo
 // entera: la imagen se ve completa, sin recortar los bordes
-type Panel = { clave: string; imagen: string | null; entera?: boolean }
+type Panel = { clave: string; imagen: string; animada: string; entera?: boolean }
 
 const PANELES: Record<string, Panel[]> = {
   'what-it-is': [
-    { clave: 'p1', imagen: '/logo-gramsa.webp', entera: true },
-    { clave: 'p2', imagen: '/para-quien.webp' },
-    { clave: 'p3', imagen: '/particular.webp' }
+    { clave: 'p1', imagen: '/logo-gramsa.webp', animada: '/logo-animado.webp', entera: true },
+    { clave: 'p2', imagen: '/para-quien.webp', animada: '/para-quien-animado.webp' },
+    { clave: 'p3', imagen: '/particular.webp', animada: '/particular-animado.webp' }
   ]
 }
 
@@ -38,8 +49,9 @@ const DOMINIO = 'https://gramsa.app'
 // porque es la misma en los dos idiomas y la usa el enlace de Telegram
 const TELEGRAM = '@gramsa_app'
 
-// Galeria: cada foto es public/foto-NN.webp con su miniatura public/mini-NN.webp
-const FOTOS = Array.from({ length: 16 }, (_, i) => String(i + 1).padStart(2, '0'))
+// Galeria: cada foto es public/foto-NN.webp con su miniatura public/mini-NN.webp.
+// Son quince, de la 02 a la 16
+const FOTOS = Array.from({ length: 15 }, (_, i) => String(i + 2).padStart(2, '0'))
 
 type Red = { nombre: string; url: string | null; traducir?: boolean }
 
@@ -69,9 +81,19 @@ function abreSubmenu(indice: number) {
 const OBJETIVO = SLUGS.en.indexOf('our-aim')
 const EVENTOS = SLUGS.en.indexOf('events')
 const CONTACTO = SLUGS.en.indexOf('contact')
+const TRANSPORTE = SLUGS.en.indexOf('transport')
+const COMIDA = SLUGS.en.indexOf('food-and-drink')
+const MUSICA = SLUGS.en.indexOf('music-and-activities')
+// Entradas del menu que son dos palabras unidas por una «y»
+const CON_NEXO = [SLUGS.en.indexOf('capacity'), COMIDA, MUSICA, CONTACTO]
 
 // Separacion del menu con el borde izquierdo de la pantalla, en movil
 const MARGEN_MENU = 5
+// Ancho del logo de la cabecera, en movil. Alli se recorta la bandera de debajo del
+// nombre para que el resto se vea mas grande. El dibujo trae 5px de aire a cada lado
+const ANCHO_LOGO = 78
+const AIRE_LOGO = 5
+const SIN_BANDERA = 'max-sm:[clip-path:inset(0_0_18.4%_0)]'
 
 const INTRO_VISTA = 'intro-vista'
 
@@ -115,13 +137,24 @@ function conMarca(texto: string) {
   )
 }
 
+// «Comida y bebida» va en dos lineas en el movil: alli sobra la «y» del medio
+function sinNexo(texto: string) {
+  const [primera, nexo, ultima] = texto.split(' ')
+  return (
+    <>
+      {primera} <span className="max-sm:sr-only">{nexo} </span>
+      {ultima}
+    </>
+  )
+}
+
 function claseBoton(activo: boolean) {
   return [
     'volumen flex cursor-pointer items-center justify-center rounded-lg px-0 py-0 text-center font-mono text-[1em] font-bold uppercase leading-[1.15] tracking-normal',
-    // Cada entrada conserva el alto de una fila de doce y el resto de la
+    // Cada entrada conserva el alto de una fila de quince y el resto de la
     // columna queda vacio. El canto del volumen ocupa los 6px de debajo, dentro
     // de esa misma fila: asi el menu mide lo mismo y el canto queda a la vista
-    'mb-[6px] flex-none basis-[calc(100%/12-6px)]',
+    'mb-[6px] flex-none basis-[calc(100%/15-6px)]',
     'sm:justify-start sm:px-3 sm:py-[5px] sm:text-left sm:text-[1.2rem] sm:tracking-[0.08em]',
     'border border-crema',
     activo
@@ -202,7 +235,7 @@ function PieApuntarse({ alPulsar }: { alPulsar: () => void }) {
       <button
         type="button"
         onClick={alPulsar}
-        className="volumen llamada block w-full cursor-pointer rounded-2xl bg-accent text-center font-mono font-bold uppercase text-white"
+        className="volumen llamada block w-full cursor-pointer rounded-2xl bg-llamada text-center font-mono font-bold uppercase text-white"
         style={{ fontSize: '6.6cqw', letterSpacing: 0, lineHeight: 1.2, padding: '2.6cqw 1cqw' }}
       >
         {`${t('eventos.enlace')} >>`}
@@ -281,7 +314,7 @@ function Desplazable({ children, pie }: { children: ReactNode; pie?: ReactNode }
           ref={zona}
           onScroll={() => medir(false)}
           tabIndex={0}
-          className="sin-barra flex h-full min-w-0 flex-1 flex-col overflow-y-auto"
+          className="sin-barra scroll-pt-[26cqw] flex h-full min-w-0 flex-1 flex-col overflow-y-auto"
         >
           {children}
         </div>
@@ -289,7 +322,7 @@ function Desplazable({ children, pie }: { children: ReactNode; pie?: ReactNode }
           ref={carril}
           aria-hidden="true"
           className={[
-            'relative h-full flex-none cursor-pointer touch-none bg-line/50',
+            'carril relative h-full flex-none cursor-pointer touch-none overflow-hidden',
             barra.hace ? 'w-[min(48px,15.3cqw)]' : 'w-0'
           ].join(' ')}
           onPointerDown={(e) => {
@@ -309,16 +342,15 @@ function Desplazable({ children, pie }: { children: ReactNode; pie?: ReactNode }
             agarre.current = null
           }}
         >
+          <div className="guirnalda absolute inset-0" />
+          <div className="guirnalda-luz absolute inset-x-0 top-0" style={{ height: barra.arriba + barra.alto / 2 }} />
           <div
-            className="tirador absolute inset-x-[4px] flex flex-col items-center justify-between overflow-hidden rounded-2xl bg-crema py-2 text-white"
+            className="tirador absolute inset-x-[4px] flex flex-col items-center justify-between overflow-hidden rounded-full bg-crema py-2 text-white"
             style={{ height: barra.alto, transform: `translateY(${barra.arriba}px)` }}
           >
             <Flecha trazo="M5 15l7-7 7 7" />
-            <span className="flex w-3/5 flex-col gap-[5px]">
-              {[0, 1, 2].map((n) => (
-                <span key={n} className="marca block h-[4px] w-full rounded-full" />
-              ))}
-            </span>
+            {/* Puntos blancos de flecha a flecha: la marca habitual de que se puede arrastrar */}
+            <span className="puntos my-1 w-[30px] flex-1" />
             <Flecha trazo="M5 9l7 7 7-7" />
           </div>
         </div>
@@ -330,8 +362,8 @@ function Desplazable({ children, pie }: { children: ReactNode; pie?: ReactNode }
 
 // Colores de las tres zonas de la escena y de los banderines
 // Color de cada boton de la portada, de arriba abajo
-const BOTONES_PORTADA = ['var(--color-cielo)', '#3f8a00', 'var(--color-enlace)', 'var(--color-logo)']
-const BOTONES = ['var(--color-cielo)', 'var(--color-enlace)', 'var(--color-logo)']
+const BOTONES_PORTADA = ['var(--color-logo)', '#3f8a00', '#1b2a5e', 'var(--color-logo)']
+const BOTONES = ['var(--color-cielo)', 'var(--color-enlace)', '#7a28c9']
 const ALEGRES = ['#ff4f8b', '#ffb700', '#19b5a5', '#ff7a2f', '#4aa8ff']
 
 // Altura de la cuerda en cada punto: dos curvas iguales, una por mitad
@@ -373,16 +405,146 @@ function Banderines() {
   )
 }
 
-// Globos que flotan bajo el menu. Los de soloAncho aparecen en el ordenador, donde
-// ese hueco es mas ancho
+// Globos que flotan: cuatro bajo el menu del movil y dieciocho a la derecha en el
+// ordenador. Los colores se repiten por orden
 const GLOBOS = [
-  { color: '#ff4f8b', izq: '3%', arriba: '3%', retraso: '0s' },
-  { color: '#4aa8ff', izq: '46%', arriba: '13%', retraso: '-1.3s' },
-  { color: '#ffb700', izq: '5%', arriba: '49%', retraso: '-2.1s' },
-  { color: '#19b5a5', izq: '46%', arriba: '60%', retraso: '-0.7s' },
-  { color: '#7a28c9', izq: '26%', arriba: '30%', retraso: '-1.8s', soloAncho: true },
-  { color: '#ff7a2f', izq: '75%', arriba: '28%', retraso: '-2.6s', soloAncho: true }
+  { color: '#ff4f8b', retraso: '0s' },
+  { color: '#4aa8ff', retraso: '-1.3s' },
+  { color: '#ffb700', retraso: '-2.1s' },
+  { color: '#19b5a5', retraso: '-0.7s' },
+  { color: '#7a28c9', retraso: '-1.8s' },
+  { color: '#ff7a2f', retraso: '-2.6s' }
 ]
+
+function Globos({ cuantos }: { cuantos: number }) {
+  return Array.from({ length: cuantos }, (_, i) => ({ ...GLOBOS[i % GLOBOS.length], i })).map(({ color, retraso, i }) => (
+    <svg key={i} viewBox="0 0 60 132" className="globo absolute" style={{ animationDelay: `calc(${retraso} - ${i * 0.35}s)` }}>
+      <path d="M30 74 q-9 12 0 23 t0 23" fill="none" stroke="var(--color-muted)" strokeWidth="2" />
+      <path d="M30 66l-7 11h14Z" fill={color} />
+      <ellipse cx="30" cy="36" rx="26" ry="33" fill={color} />
+      <ellipse cx="21" cy="23" rx="6" ry="10" fill="#fff" opacity="0.55" transform="rotate(20 21 23)" />
+    </svg>
+  ))
+}
+
+// «Reserva aquí tu plaza gratuita» del aviso, que lleva a contacto. Es un enlace de
+// verdad: con Ctrl o Mayusculas se abre aparte, y sin ellas no recarga la web
+function EnlaceReserva({ alContactar }: { alContactar: () => void }) {
+  const { t, i18n } = useTranslation()
+
+  return (
+    <a
+      href={rutaDe(i18n.language, CONTACTO)}
+      onClick={(e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return
+        e.preventDefault()
+        alContactar()
+      }}
+      className="font-bold underline"
+    >
+      {t('aviso.reserva')}
+    </a>
+  )
+}
+
+// Imagen con version animada: empieza la fija y, en cuanto la animada esta descargada,
+// la releva en el mismo sitio, sin cortar el movimiento que lleve. Con las animaciones
+// desactivadas en el dispositivo se queda la fija
+function useAnimada(fija: string, animada?: string) {
+  const [lista, setLista] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!animada || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let vigente = true
+    const imagen = new Image()
+    imagen.src = animada
+    imagen.decode().then(
+      () => vigente && setLista(animada),
+      // Si no se puede descargar, se queda la fija
+      () => undefined
+    )
+    return () => {
+      vigente = false
+    }
+  }, [animada])
+
+  return animada && lista === animada ? animada : fija
+}
+
+// Logo de inicio: los batidos brindan y el corazon late. Pesa mas que el fijo, asi
+// que se ve el fijo hasta que el animado esta descargado. Con las animaciones
+// desactivadas en el dispositivo se queda el fijo
+function LogoAnimado({ y, lado }: { y: number; lado: number }) {
+  const [listo, setListo] = useState(false)
+  const [quieto] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+
+  return (
+    <>
+      {!listo && <image x="0" y={y} width={lado} height={lado} href="/logo-gramsa.webp" />}
+      {!quieto && (
+        <foreignObject x="0" y={y} width={lado} height={lado}>
+          <img
+            src="/logo-animado.webp"
+            alt=""
+            onLoad={() => setListo(true)}
+            className="block h-full w-full"
+            style={{ visibility: listo ? 'visible' : 'hidden' }}
+          />
+        </foreignObject>
+      )}
+    </>
+  )
+}
+
+// Titulo de una pantalla o de un apartado: el aspecto esta en index.css
+function Titulo({ margen, children }: { margen: string; children: ReactNode }) {
+  return (
+    <h2 className="titulo" style={{ margin: margen }}>
+      <span>{children}</span>
+    </h2>
+  )
+}
+
+// Titulo que se queda arriba mientras se desliza su pantalla. Si la pantalla tiene
+// varios, cada uno manda en su apartado y el siguiente lo empuja al llegar. «suelto»
+// es para el que no va dentro de una caja con margenes
+function TituloFijo({ debajo = '4cqw', suelto = false, children }: { debajo?: string; suelto?: boolean; children: ReactNode }) {
+  return (
+    <div
+      className="titulo-fijo sticky top-0 z-10 shrink-0 bg-surface"
+      style={{ margin: suelto ? '3cqw 0 0' : '-3cqw -6cqw 0', padding: `3cqw 6cqw ${debajo}` }}
+    >
+      <Titulo margen="0">{children}</Titulo>
+    </div>
+  )
+}
+
+// Una idea por linea, con su estrella delante. La segunda linea de cada una se alinea
+// con el texto y no con la estrella
+function Punto({ children }: { children: ReactNode }) {
+  return (
+    <li className="flex gap-[0.45em]">
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="vineta">
+        <path fill="currentColor" d="M12 1.5l3.2 6.9 7.5.9-5.5 5.2 1.4 7.4L12 18.2 5.4 21.9l1.4-7.4L1.3 9.3l7.5-.9Z" />
+      </svg>
+      <span className="min-w-0">{children}</span>
+    </li>
+  )
+}
+
+// Texto de los diccionarios: si cuenta varias cosas, viene partido en lineas y se
+// pinta como lista; si no, tal cual
+function Lineas({ texto }: { texto: string }) {
+  const lineas = texto.split('\n')
+  if (lineas.length === 1) return texto
+  return (
+    <ul className="flex flex-col gap-[0.25em]">
+      {lineas.map((linea) => (
+        <Punto key={linea}>{linea}</Punto>
+      ))}
+    </ul>
+  )
+}
 
 // Escena de INTRODUCCION: todo dibujado en codigo salvo el logo, que se trae
 // del archivo. Las zonas de abajo llevan cada una a su propia subruta
@@ -390,21 +552,23 @@ function EscenaIntroduccion({
   titulo,
   etiquetas,
   aviso,
-  alPulsar
+  alPulsar,
+  alContactar
 }: {
   titulo: string
-  aviso: { titulo: string; edad: string; texto: string }
+  aviso: { titulo: string; edad: string; texto: string; plazo: string }
   etiquetas: string[]
   alPulsar: (sub: number) => void
+  alContactar: () => void
 }) {
-  const ALTO = 136
+  const ALTO = 128
   const HUECO = 18
   const CANTO = 16
   const LOGO_Y = 70
   const LOGO_LADO = 720
   // El dibujo del logo acaba 80 unidades antes que su caja: la primera zona
-  // aprovecha la mitad de ese aire
-  const PRIMERA = LOGO_Y + LOGO_LADO - 40
+  // aprovecha casi todo ese aire, para que el aviso de abajo quepa con una idea por linea
+  const PRIMERA = LOGO_Y + LOGO_LADO - 74
 
   return (
     <svg
@@ -423,7 +587,7 @@ function EscenaIntroduccion({
       </defs>
       <Banderines />
 
-      <image x="0" y={LOGO_Y} width={LOGO_LADO} height={LOGO_LADO} href="/logo-gramsa.webp" />
+      <LogoAnimado y={LOGO_Y} lado={LOGO_LADO} />
 
       {etiquetas.map((texto, i) => (
         <g
@@ -478,138 +642,202 @@ function EscenaIntroduccion({
         </g>
       ))}
 
-      <foreignObject x="30" y={PRIMERA + etiquetas.length * (ALTO + HUECO)} width="660" height="230">
-        <div className="flex h-full w-full flex-col justify-center rounded-[34px] bg-accent px-7 font-sans text-[36px] leading-[1.22] text-white">
-          <strong className="block uppercase">{aviso.titulo}</strong>
-          <span>
-            <strong>{aviso.edad}</strong> {aviso.texto}
-          </span>
+      <foreignObject x="30" y={PRIMERA + etiquetas.length * (ALTO + HUECO)} width="660" height="300">
+        <div className="font-sans text-[33px] leading-[1.14]">
+          <TablaAviso
+            titulo={aviso.titulo}
+            edad={aviso.edad}
+            lista={aviso.texto}
+            reserva={
+              <>
+                <EnlaceReserva alContactar={alContactar} /> {aviso.plazo}
+              </>
+            }
+          />
         </div>
       </foreignObject>
     </svg>
   )
 }
 
-// Aviso de evento privado: solo se entra estando en la lista
-function Aviso() {
-  const { t } = useTranslation()
+// Las tres condiciones de los eventos privados en una tabla, cada una con su dibujo.
+// Se mide en em para servir igual en la portada y en las demas pantallas
+function TablaAviso({ titulo, edad, lista, reserva }: { titulo: string; edad: string; lista: string; reserva: ReactNode }) {
+  const filas = [
+    {
+      clave: 'edad',
+      fondo: 'var(--color-aviso)',
+      texto: <strong>{edad}</strong>,
+      dibujo: (
+        <>
+          <circle cx="20" cy="20" r="17" fill="#fff" stroke="#c8321f" strokeWidth="5" />
+          <text x="20" y="26" textAnchor="middle" fontSize="16.5" fontWeight="800" letterSpacing="-0.8" fill="currentColor">
+            +18
+          </text>
+        </>
+      )
+    },
+    {
+      clave: 'lista',
+      fondo: '#ffd563',
+      texto: <strong>{lista}</strong>,
+      dibujo: (
+        <>
+          <rect x="6" y="5" width="28" height="33" rx="4" fill="#fff" stroke="currentColor" strokeWidth="2.6" />
+          <rect x="13" y="1.5" width="14" height="7" rx="2.5" fill="currentColor" />
+          <path d="M11 17l2.5 2.5 4-4.5M11 28l2.5 2.5 4-4.5" fill="none" stroke="#0a7f73" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M21.5 18H29M21.5 29H29" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+        </>
+      )
+    },
+    {
+      clave: 'reserva',
+      fondo: 'var(--color-aviso)',
+      texto: reserva,
+      dibujo: (
+        <>
+          <rect x="4" y="7" width="32" height="30" rx="5" fill="#fff" stroke="currentColor" strokeWidth="2.6" />
+          <path d="M4 16V12Q4 7 9 7H31Q36 7 36 12V16Z" fill="#d6156a" stroke="currentColor" strokeWidth="2.6" />
+          <path d="M12 3V10M28 3V10" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+          <path d="M13 26l5 5 9-9.5" fill="none" stroke="#0a7f73" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      )
+    }
+  ]
+
   return (
-    <div
-      className="rounded-xl bg-accent text-white"
-      style={{ padding: '3cqw 4cqw', marginBottom: '4cqw', fontSize: '5.7cqw', lineHeight: 1.4 }}
-    >
-      <strong className="block uppercase">{t('aviso.titulo')}</strong>
-      <strong>{t('aviso.edad')}</strong> {t('aviso.texto')}
+    <div className="overflow-hidden rounded-[0.7em] border-[0.09em] border-aviso-letra">
+      <table className="w-full border-collapse text-left text-aviso-letra">
+        <thead>
+          <tr className="bg-aviso-letra text-aviso">
+            <th scope="colgroup" colSpan={2} className="px-[0.5em] py-[0.12em] text-center font-bold uppercase">
+              {titulo}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {filas.map(({ clave, fondo, texto, dibujo }) => (
+            <tr key={clave} className="border-aviso-letra not-first:border-t-[0.06em]" style={{ background: fondo }}>
+              <td className="w-[2.2em] py-[0.12em] pl-[0.35em] align-middle">
+                <svg viewBox="0 0 40 40" aria-hidden="true" className="block w-[1.75em]">
+                  {dibujo}
+                </svg>
+              </td>
+              <td className="px-[0.35em] py-[0.16em] align-middle">{texto}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }
 
-// Carrusel de una subruta: una imagen, su texto y navegacion ciclica. Las
-// medidas van en cqw para que todo escale con el ancho de la caja
-function Carrusel({
+// Aviso de evento privado: solo se entra estando en la lista. En contacto no se
+// pasa alContactar, porque el enlace llevaria a la pantalla en la que ya se esta
+function Aviso({ alContactar }: { alContactar?: () => void }) {
+  const { t } = useTranslation()
+  // En contacto va mas junto: alli todo tiene que caber sin deslizar
+  const junto = !alContactar
+  return (
+    <div style={{ marginBottom: junto ? '2.6cqw' : '4cqw', fontSize: '5.7cqw', lineHeight: junto ? 1.21 : 1.35 }}>
+      <TablaAviso
+        titulo={t('aviso.titulo')}
+        edad={t('aviso.edad')}
+        lista={t('aviso.texto')}
+        reserva={
+          <>
+            {alContactar ? <EnlaceReserva alContactar={alContactar} /> : <u className="font-bold">{t('aviso.reserva')}</u>}{' '}
+            {t('aviso.plazo')}
+          </>
+        }
+      />
+    </div>
+  )
+}
+
+// Pantalla de una subruta: sus paneles, uno debajo de otro, cada uno con su imagen y su
+// texto. Se recorre con la barra vertical, como el resto de secciones
+function PantallaPaneles({
   ruta,
   paneles,
-  alVolver,
   alContactar
 }: {
   ruta: string
   paneles: Panel[]
-  alVolver: (() => void) | null
   alContactar: () => void
 }) {
   const { t } = useTranslation()
-  const [i, setI] = useState(0)
-  const total = paneles.length
-  const ir = (paso: number) => setI((n) => (n + paso + total) % total)
-  const panel = paneles[i]
-  const base = `paneles.${ruta}.${panel.clave}`
-  // El texto no aparece hasta que esta su imagen: al cambiar de panel cambia el
-  // src y vuelve a esperar
-  const [listaSrc, setListaSrc] = useState<string | null>(null)
-  const textoVisible = !panel.imagen || listaSrc === panel.imagen
 
   return (
-    <div
-      className="relative flex h-full w-full flex-col rounded-2xl border-2 border-crema bg-surface"
-      style={{ containerType: 'size' }}
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') ir(-1)
-        if (e.key === 'ArrowRight') ir(1)
-      }}
-      tabIndex={0}
-    >
-      <div style={{ padding: '5cqw 5cqw 0' }}>
-        {panel.imagen ? (
-          <ImagenConAro
-            src={panel.imagen}
-            alt={t(`${base}.titulo`)}
-            claseCaja={[
-              'relative aspect-[4/3] w-full overflow-hidden rounded-xl',
-              panel.entera ? 'bg-fondo' : ''
-            ].join(' ')}
-            claseImg={panel.entera ? 'h-full w-full object-contain p-[2cqw]' : undefined}
-            alCargar={setListaSrc}
-          />
-        ) : (
-          <div
-            className="flex aspect-square w-full items-center justify-center border border-dashed border-line text-muted"
-            style={{ fontSize: '3.4cqw', letterSpacing: '0.1em' }}
-          >
-            {panel.clave.toUpperCase()}
-          </div>
-        )}
-      </div>
-
-      <div className="flex-1 overflow-hidden" style={{ padding: '5cqw 5cqw 1cqw' }}>
-        {textoVisible && (
-          <>
-            <h2
-              className="font-mono uppercase text-accent"
-              style={{ fontSize: '7.6cqw', letterSpacing: '0.08em', marginBottom: '2.5cqw' }}
-            >
-              {conMarca(t(`${base}.titulo`))}
-            </h2>
-            <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
-              {t(`${base}.texto`)}
-            </p>
-          </>
-        )}
-      </div>
-
-      <PieApuntarse alPulsar={alContactar} />
-
-      <div
-        className="flex items-center justify-between border-t border-line/60"
-        style={{ padding: '2.4cqw 5cqw 3.6cqw' }}
-      >
-        {alVolver && (
-          <BotonVolver alPulsar={alVolver} />
-        )}
-
-        <div className="ml-auto flex items-center" style={{ gap: '3cqw' }}>
-          <BotonFlecha paso={-1} alPulsar={ir} />
-
-          <div className="flex" style={{ gap: '2.2cqw' }}>
-            {paneles.map((p, n) => (
-              <button
-                key={p.clave}
-                type="button"
-                onClick={() => setI(n)}
-                aria-label={`${n + 1}`}
-                aria-current={n === i ? 'true' : undefined}
-                className={[
-                  'cursor-pointer rounded-full transition-colors',
-                  n === i ? 'bg-accent' : 'bg-line hover:bg-crema/60'
+    <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
+      <div className="flex flex-col" style={{ gap: '8cqw', padding: '6cqw' }}>
+        {paneles.map((panel) => {
+          const base = `paneles.${ruta}.${panel.clave}`
+          return (
+            <section key={panel.clave}>
+              <TituloFijo>{conMarca(t(`${base}.titulo`))}</TituloFijo>
+              <ImagenConAro
+                src={panel.imagen}
+                animada={panel.animada}
+                alt={t(`${base}.titulo`)}
+                claseCaja={[
+                  'relative w-full overflow-hidden rounded-xl',
+                  panel.entera ? 'aspect-square bg-fondo' : 'aspect-[4/3]'
                 ].join(' ')}
-                style={{ width: '3.6cqw', height: '3.6cqw' }}
+                // El logo trae mas aire por abajo que por arriba: se baja y llena el hueco
+                claseImg={panel.entera ? 'h-full w-full translate-y-[4.7%] scale-[1.03] object-contain' : undefined}
               />
-            ))}
-          </div>
-
-          <BotonFlecha paso={1} alPulsar={ir} />
-        </div>
+              <div className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5, marginTop: '4cqw' }}>
+                <Lineas texto={t(`${base}.texto`)} />
+              </div>
+            </section>
+          )
+        })}
       </div>
-    </div>
+    </Desplazable>
+  )
+}
+
+// Las imagenes animadas pesan mas que las fijas: solo se descargan cuando la imagen
+// esta a punto de verse
+function useCerca() {
+  const imagen = useRef<HTMLImageElement>(null)
+  const [cerca, setCerca] = useState(false)
+
+  useEffect(() => {
+    if (!imagen.current) return
+    const vigia = new IntersectionObserver(
+      (vistas) => {
+        if (vistas.some((v) => v.isIntersecting)) {
+          setCerca(true)
+          vigia.disconnect()
+        }
+      },
+      // Una caja con barra propia recorta el margen, por eso se mide respecto a ella
+      { root: imagen.current.closest('.sin-barra'), rootMargin: '400px 0px' }
+    )
+    vigia.observe(imagen.current)
+    return () => vigia.disconnect()
+  }, [])
+
+  return { imagen, cerca }
+}
+
+// Dibujo animado de un apartado
+function DibujoAnimado({ nombre, alt, margen }: { nombre: string; alt: string; margen?: string }) {
+  const { imagen, cerca } = useCerca()
+  const src = useAnimada(`/${nombre}.webp`, cerca ? `/${nombre}-animado.webp` : undefined)
+
+  return (
+    <img
+      ref={imagen}
+      src={src}
+      alt={alt}
+      width={1200}
+      height={800}
+      className="aspect-[3/2] w-full rounded-xl object-cover"
+      style={{ marginTop: margen }}
+    />
   )
 }
 
@@ -617,12 +845,14 @@ function Carrusel({
 // descargarla y entonces se retira. Sin esto, el hueco queda en negro
 function ImagenConAro({
   src,
+  animada,
   alt,
   claseCaja,
   claseImg = 'h-full w-full object-cover',
   alCargar
 }: {
   src: string
+  animada?: string
   alt: string
   claseCaja: string
   claseImg?: string
@@ -632,6 +862,8 @@ function ImagenConAro({
   // panel cambia el src y el aro vuelve solo, sin desmontar el componente
   const [cargadaSrc, setCargadaSrc] = useState<string | null>(null)
   const cargada = cargadaSrc === src
+  const { imagen, cerca } = useCerca()
+  const visible = useAnimada(src, cerca ? animada : undefined)
 
   // Tambien se avisa en el error: si una imagen no llega, el texto no puede
   // quedarse escondido para siempre
@@ -648,7 +880,8 @@ function ImagenConAro({
         </div>
       )}
       <img
-        src={src}
+        ref={imagen}
+        src={visible}
         alt={alt}
         width={900}
         height={900}
@@ -660,8 +893,9 @@ function ImagenConAro({
   )
 }
 
-// Un dato de Telegram con su boton de copiar al lado
-function DatoTelegram({ etiqueta, valor }: { etiqueta: string; valor: string }) {
+// Un dato de Telegram dentro de su tabla: la etiqueta de cabecera y, debajo, el valor
+// con su boton de copiar al lado
+function DatoTelegram({ etiqueta, valor, fondo }: { etiqueta: string; valor: string; fondo: string }) {
   const { t } = useTranslation()
   const [copiado, setCopiado] = useState(false)
 
@@ -674,36 +908,37 @@ function DatoTelegram({ etiqueta, valor }: { etiqueta: string; valor: string }) 
   }
 
   return (
-    <div style={{ marginTop: '4cqw' }}>
-      <p className="font-bold text-ink" style={{ fontSize: '5.2cqw', lineHeight: 1.3 }}>
-        {etiqueta}
-      </p>
-      <div className="flex items-center justify-between" style={{ gap: '2.5cqw', marginTop: '1cqw' }}>
-        <span
-          className="min-w-0 break-all font-mono font-medium text-crema"
-          style={{ fontSize: '4.7cqw', lineHeight: 1.25 }}
-        >
+    <>
+      <tr className="border-crema bg-logo text-white not-first:border-t-2">
+        <th scope="rowgroup" colSpan={2} className="text-left font-bold" style={{ fontSize: '5.2cqw', lineHeight: 1.3, padding: '0.6cqw 3cqw' }}>
+          {etiqueta}
+        </th>
+      </tr>
+      <tr style={{ background: fondo }}>
+        <td className="break-all font-mono font-medium text-crema" style={{ fontSize: '4.7cqw', lineHeight: 1.25, padding: '1cqw 0 1cqw 3cqw' }}>
           {valor}
-        </span>
-        <button
-          type="button"
-          onClick={copiar}
-          aria-label={`${t('contacto.copiar')} ${valor}`}
-          className="volumen volver flex-none cursor-pointer rounded-lg bg-enlace font-mono font-bold uppercase text-white"
-          style={{ fontSize: '4.7cqw', lineHeight: 1.1, padding: '2cqw 2.6cqw', minWidth: '22cqw' }}
-        >
-          {copiado ? t('contacto.copiado') : t('contacto.copiar')}
-        </button>
-      </div>
-    </div>
+        </td>
+        <td style={{ width: '26cqw', padding: '1cqw 2cqw 1.6cqw' }}>
+          <button
+            type="button"
+            onClick={copiar}
+            aria-label={`${t('contacto.copiar')} ${valor}`}
+            className="volumen volver block w-full cursor-pointer rounded-lg bg-enlace font-mono font-bold uppercase text-white"
+            style={{ fontSize: '4.7cqw', lineHeight: 1.1, padding: '1.8cqw 1cqw' }}
+          >
+            {copiado ? t('contacto.copiado') : t('contacto.copiar')}
+          </button>
+        </td>
+      </tr>
+    </>
   )
 }
 
 // Cartel que se mueve: no se pulsa, senala al boton que tiene encima
-function Cartel({ texto }: { texto: string }) {
+function Cartel({ texto, junto = false }: { texto: string; junto?: boolean }) {
   return (
-    <div className="cartel flex flex-col items-center" style={{ marginTop: '4cqw' }}>
-      <svg viewBox="0 0 80 44" aria-hidden="true" style={{ width: '21cqw' }}>
+    <div className="cartel flex flex-col items-center" style={{ marginTop: junto ? '2cqw' : '3cqw' }}>
+      <svg viewBox="0 0 80 44" aria-hidden="true" style={{ width: junto ? '16cqw' : '21cqw' }}>
         <path d="M40 2 76 32H54v14H26V32H4Z" fill="#ffb700" />
       </svg>
       <p
@@ -724,19 +959,25 @@ function BloqueTelegram() {
     <>
     <p
       className="rounded-xl border-2 border-crema bg-fondo text-center font-bold text-ink"
-      style={{ fontSize: '5.2cqw', lineHeight: 1.3, padding: '2.6cqw 3cqw', marginTop: '4cqw' }}
+      style={{ fontSize: '5.2cqw', lineHeight: 1.3, padding: '1.8cqw 3cqw', marginTop: '2.6cqw' }}
     >
       {t('contacto.aviso')}
     </p>
-    <DatoTelegram etiqueta={t('contacto.usuario')} valor={TELEGRAM} />
-    <DatoTelegram etiqueta={t('contacto.direccion')} valor={`t.me/${TELEGRAM.slice(1)}`} />
+    <div className="overflow-hidden rounded-xl border-2 border-crema" style={{ marginTop: '2.6cqw' }}>
+      <table className="w-full border-collapse">
+        <tbody>
+          <DatoTelegram etiqueta={t('contacto.usuario')} valor={TELEGRAM} fondo="#fff3cf" />
+          <DatoTelegram etiqueta={t('contacto.direccion')} valor={`t.me/${TELEGRAM.slice(1)}`} fondo="#dfe9fb" />
+        </tbody>
+      </table>
+    </div>
 
     <a
       href={`https://t.me/${TELEGRAM.slice(1)}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="volumen llamada flex items-center justify-center rounded-2xl bg-accent font-mono font-bold uppercase text-white"
-      style={{ gap: '3cqw', marginTop: '7cqw', padding: '3cqw 2cqw', fontSize: '6.4cqw', lineHeight: 1.2 }}
+      className="volumen llamada flex items-center justify-center rounded-2xl bg-llamada font-mono font-bold uppercase text-white"
+      style={{ gap: '3cqw', marginTop: '3.4cqw', padding: '3cqw 2cqw', fontSize: '6.4cqw', lineHeight: 1.2 }}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="flex-none" style={{ width: '11cqw' }}>
         <path
@@ -751,7 +992,7 @@ function BloqueTelegram() {
       <span className="text-center">{t('contacto.abrir')}</span>
     </a>
 
-    <Cartel texto={t('contacto.cartel')} />
+    <Cartel texto={t('contacto.cartel')} junto />
     </>
   )
 }
@@ -763,12 +1004,7 @@ function PantallaUbicacion({ alContactar }: { alContactar: () => void }) {
   return (
     <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
       <div style={{ padding: '4cqw 6cqw 3cqw' }}>
-        <h2
-          className="font-mono uppercase text-accent"
-          style={{ fontSize: '7.6cqw', letterSpacing: '0.08em', marginBottom: '3cqw' }}
-        >
-          {t('ubicacion.titulo')}
-        </h2>
+        <TituloFijo debajo="3cqw">{t('ubicacion.titulo')}</TituloFijo>
         <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.45 }}>
           {t('ubicacion.texto')}
         </p>
@@ -778,23 +1014,51 @@ function PantallaUbicacion({ alContactar }: { alContactar: () => void }) {
   )
 }
 
+// Los dos turnos que se pueden elegir. Solo informa: el turno se dice por Telegram
+function EligeTurno() {
+  const { t } = useTranslation()
+  const mitad = 'flex flex-1 items-center justify-center font-bold'
+  const caja = { fontSize: '6.2cqw', lineHeight: 1.2, gap: '2cqw', padding: '0.8cqw 0' }
+
+  return (
+    <div className="overflow-hidden rounded-xl border-2 border-crema">
+      <p className="bg-logo text-center font-bold text-white" style={{ fontSize: '5.7cqw', lineHeight: 1.3, padding: '0.8cqw 2cqw' }}>
+        {t('contacto.turno')}
+      </p>
+      <div className="flex">
+        <span className={`${mitad} text-aviso-letra`} style={{ ...caja, background: 'linear-gradient(120deg, #fff0b0, #ffc53d)' }}>
+          <svg viewBox="-20 -20 40 40" aria-hidden="true" className="flex-none" style={{ width: '8.5cqw' }}>
+            <g className="sol-gira" stroke="#ff7a2f" strokeWidth="3.6" strokeLinecap="round">
+              {Array.from({ length: 8 }, (_, i) => (
+                <path key={i} d="M0-14V-18" transform={`rotate(${i * 45})`} />
+              ))}
+            </g>
+            <circle r="9.5" fill="#ff9a1f" />
+          </svg>
+          {t('contacto.manana')}
+        </span>
+        <span className={`${mitad} text-white`} style={{ ...caja, background: 'linear-gradient(120deg, #7a28c9, #2b1f78)' }}>
+          <svg viewBox="-20 -20 40 40" aria-hidden="true" className="flex-none" style={{ width: '8.5cqw' }}>
+            <path d="M4-15A15 15 0 1 0 14 7 12.5 12.5 0 0 1 4-15Z" fill="#ffd21f" />
+            <path className="estrella-luce" d="M12-15l1.5 3.5 3.5 1.5-3.5 1.5L12-5l-1.5-3.5L7-10l3.5-1.5Z" fill="#fff" />
+          </svg>
+          {t('contacto.tarde')}
+        </span>
+      </div>
+    </div>
+  )
+}
+
 // Pantalla de la seccion de contacto: texto y la direccion como enlace
 function PantallaContacto() {
   const { t } = useTranslation()
 
   return (
     <Desplazable>
-      <div style={{ padding: '4cqw 6cqw 3cqw' }}>
-        <h2
-          className="font-mono uppercase text-accent"
-          style={{ fontSize: '7.6cqw', letterSpacing: '0.08em', marginBottom: '3cqw' }}
-        >
-          {t('contacto.titulo')}
-        </h2>
+      <div style={{ padding: '3cqw 6cqw 1cqw' }}>
+        <TituloFijo debajo="2cqw">{t('contacto.titulo')}</TituloFijo>
         <Aviso />
-        <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
-          {t('contacto.texto')}
-        </p>
+        <EligeTurno />
         <BloqueTelegram />
       </div>
     </Desplazable>
@@ -835,9 +1099,9 @@ function PlanEvento() {
                 <h4 className="font-bold text-ink" style={{ fontSize: '5.7cqw', lineHeight: 1.3 }}>
                   {fase.nombre}
                 </h4>
-                <p className="text-ink" style={{ fontSize: '5.2cqw', lineHeight: 1.45 }}>
-                  {fase.texto}
-                </p>
+                <div className="text-ink" style={{ fontSize: '5.2cqw', lineHeight: 1.45 }}>
+                  <Lineas texto={fase.texto} />
+                </div>
                 <img
                   src={`/plan-${fase.foto}.webp`}
                   alt={fase.nombre}
@@ -886,9 +1150,9 @@ function NuestroLocal() {
             >
               {espacio.nombre}
             </h4>
-            <p className="text-ink" style={{ fontSize: '5.2cqw', lineHeight: 1.45 }}>
-              {espacio.texto}
-            </p>
+            <div className="text-ink" style={{ fontSize: '5.2cqw', lineHeight: 1.45 }}>
+              <Lineas texto={espacio.texto} />
+            </div>
           </li>
         ))}
       </ul>
@@ -906,7 +1170,7 @@ function Turnos() {
     empieza: string
     termina: string
   }[]
-  const fondos = ['#fff3cf', '#efe3ff']
+  const fondos = ['#fff3cf', '#dfe9fb']
   const celda = { padding: '3cqw 1cqw' }
 
   return (
@@ -949,6 +1213,37 @@ function Turnos() {
   )
 }
 
+// Tarjeta de color con un titulo y un texto, con las medidas del aviso
+function Tarjeta({ titulo, texto, fondo }: { titulo: string; texto: string; fondo: string }) {
+  return (
+    <div
+      className={`rounded-xl ${fondo}`}
+      style={{ padding: '3cqw 4cqw', marginBottom: '4cqw', fontSize: '5.7cqw', lineHeight: 1.4 }}
+    >
+      <strong className="block uppercase">{titulo}</strong>
+      <Lineas texto={texto} />
+    </div>
+  )
+}
+
+// Cartel de neon del evento: el titulo, la fecha y el precio se encienden y se
+// apagan por turnos. Los colores y el parpadeo estan en index.css
+function CartelNeon({ titulo, fecha, precio }: { titulo: string; fecha: string; precio: string }) {
+  return (
+    <div className="neon rounded-2xl text-center font-mono" style={{ padding: '5cqw 1.5cqw', marginBottom: '5cqw' }}>
+      <h2 className="neon-rosa uppercase" style={{ fontSize: '7.6cqw', letterSpacing: '0.08em', lineHeight: 1.25 }}>
+        {titulo}
+      </h2>
+      <p className="neon-azul whitespace-pre-line" style={{ fontSize: '6.7cqw', lineHeight: 1.35, marginTop: '3cqw' }}>
+        {fecha}
+      </p>
+      <p className="neon-verde uppercase" style={{ fontSize: '7.6cqw', lineHeight: 1.25, marginTop: '3cqw' }}>
+        {precio}
+      </p>
+    </div>
+  )
+}
+
 function PantallaEventos({ alContactar }: { alContactar: () => void }) {
   const { t } = useTranslation()
   // El texto espera a que la imagen este descargada
@@ -956,31 +1251,24 @@ function PantallaEventos({ alContactar }: { alContactar: () => void }) {
 
   return (
     <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
+      <TituloFijo suelto>{t('secciones.v3')}</TituloFijo>
       <ImagenConAro
         src="/baile.webp"
+        animada="/baile-animado.webp"
         alt={t('eventos.titulo')}
-        claseCaja="relative mt-[5cqw] h-[24cqh] w-full shrink-0"
+        claseCaja="relative h-[24cqh] w-full shrink-0"
         alCargar={() => setLista(true)}
       />
       <div style={{ padding: '6cqw' }}>
         {lista && (
           <>
-            <h2
-              className="font-mono uppercase text-accent"
-              style={{ fontSize: '7.6cqw', letterSpacing: '0.08em', marginBottom: '4cqw' }}
-            >
-              {t('eventos.titulo')}
-            </h2>
-            <p
-              className="font-mono text-crema"
-              style={{ fontSize: '6.7cqw', lineHeight: 1.35, marginBottom: '4cqw' }}
-            >
-              {t('eventos.fecha')}
-            </p>
-            <Aviso />
-            <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
-              {t('eventos.texto')}
-            </p>
+            <CartelNeon titulo={t('eventos.titulo')} fecha={t('eventos.fecha')} precio={t('eventos.precio')} />
+            <Aviso alContactar={alContactar} />
+            <Tarjeta titulo={t('eventos.gratis.titulo')} texto={t('eventos.gratis.texto')} fondo="bg-enlace text-white" />
+            <Tarjeta titulo={t('eventos.comida.titulo')} texto={t('eventos.comida.texto')} fondo="bg-cielo text-white" />
+            <div className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
+              <Lineas texto={t('eventos.texto')} />
+            </div>
             <Turnos />
             <p
               className="rounded-xl text-center font-bold text-ink"
@@ -990,12 +1278,12 @@ function PantallaEventos({ alContactar }: { alContactar: () => void }) {
             </p>
             <PlanEvento />
             <NuestroLocal />
-            <p
+            <div
               className="font-bold text-ink"
               style={{ fontSize: '5.7cqw', lineHeight: 1.45, marginTop: '5cqw' }}
             >
-              {t('eventos.plan.nota')}
-            </p>
+              <Lineas texto={t('eventos.plan.nota')} />
+            </div>
           </>
         )}
       </div>
@@ -1003,8 +1291,127 @@ function PantallaEventos({ alContactar }: { alContactar: () => void }) {
   )
 }
 
+// Pantalla de solteros: por que los eventos se centran en las personas sin pareja
+function PantallaSolteros({ alContactar }: { alContactar: () => void }) {
+  const { t } = useTranslation()
+
+  return (
+    <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
+      <div style={{ padding: '6cqw' }}>
+        <TituloFijo>{t('solteros.titulo')}</TituloFijo>
+        <EscenaSolteros />
+        <Tarjeta titulo={t('solteros.quien.titulo')} texto={t('solteros.quien.texto')} fondo="bg-enlace text-white" />
+        <Tarjeta titulo={t('solteros.porque.titulo')} texto={t('solteros.porque.texto')} fondo="bg-cielo text-white" />
+        <Tarjeta titulo={t('solteros.pareja.titulo')} texto={t('solteros.pareja.texto')} fondo="bg-aviso text-aviso-letra" />
+        <DatosSolteros />
+        <p className="text-center font-bold text-crema" style={{ fontSize: '6.8cqw', lineHeight: 1.3, marginTop: '6cqw' }}>
+          {t('solteros.cierre')}
+        </p>
+      </div>
+    </Desplazable>
+  )
+}
+
+// Pantalla de aforo: cuantas personas caben y como se reparten
+// Cada actividad con su dibujo, en el orden en que se ven
+const ACTIVIDADES = [
+  { clave: 'pista', Escena: EscenaPista },
+  { clave: 'limbo', Escena: EscenaLimbo },
+  { clave: 'disfraces', Escena: EscenaDisfraces }
+]
+
+// Pantalla de musica y actividades: de las dos se ocupa el equipo de relaciones publicas
+function PantallaMusica({ alContactar }: { alContactar: () => void }) {
+  const { t } = useTranslation()
+
+  return (
+    <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
+      <div style={{ padding: '6cqw' }}>
+        <TituloFijo>{t('musica.titulo')}</TituloFijo>
+        <EscenaMusica />
+        <Tarjeta titulo={t('musica.musica.titulo')} texto={t('musica.musica.texto')} fondo="bg-enlace text-white" />
+        <Tarjeta titulo={t('musica.actividades.titulo')} texto={t('musica.actividades.texto')} fondo="bg-cielo text-white" />
+        {ACTIVIDADES.map(({ clave, Escena }) => (
+          <section key={clave} style={{ marginTop: '6cqw' }}>
+            <h3 className="font-bold text-crema" style={{ fontSize: '6.8cqw', lineHeight: 1.3, marginBottom: '2cqw' }}>
+              {t(`musica.nombres.${clave}`)}
+            </h3>
+            <Escena />
+          </section>
+        ))}
+      </div>
+    </Desplazable>
+  )
+}
+
+function PantallaComida({ alContactar }: { alContactar: () => void }) {
+  const { t } = useTranslation()
+
+  return (
+    <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
+      <div style={{ padding: '6cqw' }}>
+        <TituloFijo>{t('comida.titulo')}</TituloFijo>
+        <EscenaMesas />
+        <Tarjeta titulo={t('comida.entre.titulo')} texto={t('comida.entre.texto')} fondo="bg-enlace text-white" />
+        <EscenaBrindis />
+        <Tarjeta titulo={t('comida.mesas.titulo')} texto={t('comida.mesas.texto')} fondo="bg-logo text-white" />
+        <EscenaBarbacoa />
+        <Tarjeta titulo={t('comida.barbacoa.titulo')} texto={t('comida.barbacoa.texto')} fondo="bg-cielo text-white" />
+        <Tarjeta titulo={t('comida.carbon.titulo')} texto={t('comida.carbon.texto')} fondo="bg-aviso text-aviso-letra" />
+        <img
+          src="/barbacoa.webp"
+          alt={t('comida.foto')}
+          width={900}
+          height={900}
+          loading="lazy"
+          className="aspect-[3/2] w-full rounded-xl object-cover"
+        />
+      </div>
+    </Desplazable>
+  )
+}
+
+function PantallaAforo({ alContactar }: { alContactar: () => void }) {
+  const { t } = useTranslation()
+
+  return (
+    <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
+      <div style={{ padding: '6cqw' }}>
+        <TituloFijo>{t('aforo.titulo')}</TituloFijo>
+        <EscenaAforo />
+        <Tarjeta titulo={t('aforo.maximo.titulo')} texto={t('aforo.maximo.texto')} fondo="bg-enlace text-white" />
+        <Tarjeta titulo={t('aforo.paridad.titulo')} texto={t('aforo.paridad.texto')} fondo="bg-cielo text-white" />
+        <Tarjeta titulo={t('aforo.garantia.titulo')} texto={t('aforo.garantia.texto')} fondo="bg-aviso text-aviso-letra" />
+      </div>
+    </Desplazable>
+  )
+}
+
+// Pantalla de transporte: como llegar en autobus y donde dejar el coche
+function PantallaTransporte({ alContactar }: { alContactar: () => void }) {
+  const { t } = useTranslation()
+
+  return (
+    <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
+      <div style={{ padding: '6cqw' }}>
+        <section>
+          <TituloFijo>{t('transporte.titulo')}</TituloFijo>
+          <EscenaTransporte />
+          <Tarjeta titulo={t('transporte.autobus.titulo')} texto={t('transporte.autobus.texto')} fondo="bg-enlace text-white" />
+        </section>
+        <section style={{ marginTop: '7cqw' }}>
+          <TituloFijo>{t('transporte.aparcamiento')}</TituloFijo>
+          <EscenaAparcamiento />
+          <Tarjeta titulo={t('transporte.coche.titulo')} texto={t('transporte.coche.texto')} fondo="bg-cielo text-white" />
+        </section>
+      </div>
+    </Desplazable>
+  )
+}
+
 // Pantalla de normas: los textos y las listas viven en los diccionarios
-const GRUPOS_NORMAS = ['prohibido', 'respeto', 'local'] as const
+// Primero lo que si, y al final lo que no
+const GRUPOS_NORMAS = ['respeto', 'local', 'prohibido'] as const
 
 function PantallaNormas({ alContactar }: { alContactar: () => void }) {
   const { t } = useTranslation()
@@ -1012,26 +1419,13 @@ function PantallaNormas({ alContactar }: { alContactar: () => void }) {
   return (
     <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
       <div style={{ padding: '6cqw' }}>
-        <h2
-          className="font-mono uppercase text-accent"
-          style={{ fontSize: '7.6cqw', letterSpacing: '0.08em', lineHeight: 1.25, marginBottom: '4cqw' }}
-        >
-          {t('normas.titulo')}
-        </h2>
+        <TituloFijo>{t('normas.titulo')}</TituloFijo>
 
-        <div
-          className="rounded-xl bg-accent text-white"
-          style={{ padding: '3cqw 4cqw', fontSize: '5.7cqw', lineHeight: 1.4 }}
-        >
-          <strong className="block uppercase">{t('normas.expulsion.titulo')}</strong>
-          {t('normas.expulsion.texto')}
-        </div>
-
-        {GRUPOS_NORMAS.map((grupo) => {
+        {GRUPOS_NORMAS.map((grupo, i) => {
           const lista = t(`normas.grupos.${grupo}.lista`, { returnObjects: true }) as string[]
           const prohibido = grupo === 'prohibido'
           return (
-            <section key={grupo} style={{ marginTop: '7cqw' }}>
+            <section key={grupo} style={{ marginTop: i ? '7cqw' : '1cqw' }}>
               <h3
                 className="font-bold text-crema"
                 style={{ fontSize: '6.8cqw', lineHeight: 1.3, marginBottom: '3cqw' }}
@@ -1066,12 +1460,20 @@ function PantallaNormas({ alContactar }: { alContactar: () => void }) {
           )
         })}
 
-        <p
-          className="font-bold text-ink"
-          style={{ fontSize: '5.7cqw', lineHeight: 1.45, marginTop: '7cqw' }}
+        <div
+          className="rounded-xl bg-aviso text-aviso-letra"
+          style={{ padding: '3cqw 4cqw', fontSize: '5.7cqw', lineHeight: 1.4, marginTop: '7cqw' }}
         >
-          {t('normas.cierre')}
-        </p>
+          <strong className="block uppercase">{t('normas.expulsion.titulo')}</strong>
+          <Lineas texto={t('normas.expulsion.texto')} />
+        </div>
+
+        <div
+          className="font-bold text-ink"
+          style={{ fontSize: '5.7cqw', lineHeight: 1.45, marginTop: '6cqw' }}
+        >
+          <Lineas texto={t('normas.cierre')} />
+        </div>
       </div>
     </Desplazable>
   )
@@ -1130,15 +1532,10 @@ function PantallaFotos({ alContactar }: { alContactar: () => void }) {
   return (
     <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
       <div style={{ padding: '6cqw' }}>
-        <h2
-          className="font-mono uppercase text-accent"
-          style={{ fontSize: '7.6cqw', letterSpacing: '0.08em', marginBottom: '4cqw' }}
-        >
-          {t('fotos.titulo')}
-        </h2>
-        <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
-          {t('fotos.texto')}
-        </p>
+        <TituloFijo>{t('fotos.titulo')}</TituloFijo>
+        <div className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
+          <Lineas texto={t('fotos.texto')} />
+        </div>
         <div className="grid grid-cols-2" style={{ gap: '3cqw', marginTop: '6cqw' }}>
           {FOTOS.map((numero, n) => (
             <button
@@ -1191,12 +1588,12 @@ function BloqueObjetivo({
         {textos.map((texto, i) => (
           <div key={texto}>
             {dibujos[i] && <DibujoObjetivo nombre={dibujos[i]} />}
-            <p
+            <div
               className="text-ink"
               style={{ fontSize: '6.2cqw', lineHeight: 1.5, marginTop: dibujos[i] ? '3cqw' : 0 }}
             >
-              {texto}
-            </p>
+              <Lineas texto={texto} />
+            </div>
           </div>
         ))}
       </div>
@@ -1207,16 +1604,7 @@ function BloqueObjetivo({
 // Ilustracion de la pantalla de objetivo: public/objetivo-<nombre>.webp
 function DibujoObjetivo({ nombre }: { nombre: string }) {
   const { t } = useTranslation()
-  return (
-    <img
-      src={`/objetivo-${nombre}.webp`}
-      alt={t(`objetivo.imagenes.${nombre}`)}
-      width={1200}
-      height={800}
-      className="aspect-[3/2] w-full rounded-xl object-cover"
-      style={{ marginTop: '5cqw' }}
-    />
-  )
+  return <DibujoAnimado nombre={`objetivo-${nombre}`} alt={t(`objetivo.imagenes.${nombre}`)} margen="5cqw" />
 }
 
 // Pantalla de objetivo: el problema que mueve al grupo
@@ -1227,24 +1615,19 @@ function PantallaObjetivo({ alContactar }: { alContactar: () => void }) {
   return (
     <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
       <div style={{ padding: '6cqw' }}>
-        <h2
-          className="font-mono uppercase text-accent"
-          style={{ fontSize: '7.6cqw', letterSpacing: '0.04em', lineHeight: 1.25, marginBottom: '5cqw' }}
-        >
-          {t('objetivo.titulo')}
-        </h2>
-        <p className="font-bold text-ink" style={{ fontSize: '7.4cqw', lineHeight: 1.35 }}>
-          {t('objetivo.entrada')}
-        </p>
+        <TituloFijo debajo="3cqw">{t('objetivo.titulo')}</TituloFijo>
         <DibujoObjetivo nombre="sofa" />
+        <div className="font-bold text-ink" style={{ fontSize: '7.4cqw', lineHeight: 1.35, marginTop: '4cqw' }}>
+          <Lineas texto={t('objetivo.entrada')} />
+        </div>
         <BloqueObjetivo textos={lista('sociedad')} />
         <BloqueObjetivo titulo={t('objetivo.puertas.titulo')} textos={lista('puertas.textos')} dibujos={['divorcio', 'viudez', 'solteria']} />
-        <p
-          className="rounded-xl bg-accent font-bold text-white"
+        <div
+          className="rounded-xl bg-aviso font-bold text-aviso-letra"
           style={{ fontSize: '7cqw', lineHeight: 1.35, padding: '5cqw', marginTop: '7cqw' }}
         >
-          {t('objetivo.cita')}
-        </p>
+          <Lineas texto={t('objetivo.cita')} />
+        </div>
         <BloqueObjetivo titulo={t('objetivo.granito.titulo')} textos={lista('granito.textos')} dibujo="mesa" dibujos={['', 'charla']} />
         <p
           className="rounded-xl text-center font-bold text-ink"
@@ -1269,39 +1652,29 @@ function PantallaEquipo({ alContactar }: { alContactar: () => void }) {
 
   return (
     <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
+      <TituloFijo suelto>{t('equipo.titulo')}</TituloFijo>
       <ImagenConAro
         src="/equipo.webp"
+        animada="/equipo-animado.webp"
         alt={t('equipo.imagen')}
         claseCaja="relative aspect-[4/3] w-full shrink-0"
       />
       <div style={{ padding: '5cqw 6cqw' }}>
-        <h2
-          className="font-mono uppercase text-accent"
-          style={{ fontSize: '7.6cqw', letterSpacing: '0.04em', lineHeight: 1.25, marginBottom: '3cqw' }}
-        >
-          {t('equipo.titulo')}
-        </h2>
-        <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
-          {t('equipo.texto')}
-        </p>
+        <div className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
+          <Lineas texto={t('equipo.texto')} />
+        </div>
         {bloques.map((b) => (
           <section key={b.dibujo} style={{ marginTop: '6cqw' }}>
-            <img
-              src={`/equipo-${b.dibujo}.webp`}
-              alt={b.imagen}
-              width={1200}
-              height={800}
-              className="aspect-[3/2] w-full rounded-xl object-cover"
-            />
+            <DibujoAnimado nombre={`equipo-${b.dibujo}`} alt={b.imagen} />
             <h3
               className="font-bold text-crema"
               style={{ fontSize: '6.8cqw', lineHeight: 1.3, margin: '3cqw 0 2cqw' }}
             >
               {b.titulo}
             </h3>
-            <p className="text-ink" style={{ fontSize: '6.2cqw', lineHeight: 1.5 }}>
-              {b.texto}
-            </p>
+            <div className="text-ink" style={{ fontSize: '6.2cqw', lineHeight: 1.5 }}>
+              <Lineas texto={b.texto} />
+            </div>
           </section>
         ))}
         <button
@@ -1362,12 +1735,7 @@ function EnConstruccion({
           <path d="M136 162h28l8 20h-44Z" fill="#fff" />
           <rect x="106" y="200" width="88" height="15" rx="6" fill="#ff7a2f" />
         </svg>
-        <h2
-          className="font-mono uppercase text-accent"
-          style={{ fontSize: '7.6cqw', letterSpacing: '0.04em', lineHeight: 1.25, marginTop: '7cqw' }}
-        >
-          {t('redes.obras.titulo')}
-        </h2>
+        <Titulo margen="7cqw 0 0">{t('redes.obras.titulo')}</Titulo>
         <p className="font-bold text-crema" style={{ fontSize: '6.7cqw', marginTop: '2cqw' }}>
           {nombre}
         </p>
@@ -1400,21 +1768,17 @@ function PantallaRedes({ alContactar }: { alContactar: () => void }) {
 
   return (
     <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
+      <TituloFijo suelto>{t('redes.titulo')}</TituloFijo>
       <ImagenConAro
         src="/redes.webp"
+        animada="/redes-animado.webp"
         alt={t('redes.titulo')}
-        claseCaja="relative mt-[5cqw] h-[14cqh] w-full shrink-0"
+        claseCaja="relative h-[14cqh] w-full shrink-0"
         alCargar={() => setLista(true)}
       />
       <div style={{ padding: '6cqw' }}>
         {lista && (
           <>
-            <h2
-              className="font-mono uppercase text-accent"
-              style={{ fontSize: '7.6cqw', letterSpacing: '0.08em', marginBottom: '4cqw' }}
-            >
-              {t('redes.titulo')}
-            </h2>
             <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
               {t('redes.texto')}
             </p>
@@ -1475,6 +1839,7 @@ export default function App() {
   const [intro, setIntro] = useState<'dentro' | 'saliendo' | 'fuera'>(() =>
     tocaPresentacion() ? 'dentro' : 'fuera'
   )
+  const logo = useAnimada('/logo-gramsa.webp', '/logo-animado.webp')
   const [seccion, setSeccion] = useState(RUTA_INICIAL?.indice ?? 0)
   const [subActiva, setSubActiva] = useState<number | null>(SUB_INICIAL)
   // El submenu se abre al entrar en la seccion y tambien al llegar por una ruta anidada
@@ -1596,13 +1961,6 @@ export default function App() {
     window.history.pushState(null, '', rutaDe(language, seccion, sub))
   }
 
-  // Las subrutas a las que solo se llega desde la escena no tienen entrada en el
-  // menu izquierdo: el boton del carrusel es su unica salida de vuelta
-  const volverAEscena = () => {
-    mostrar(seccion, null)
-    window.history.pushState(null, '', rutaDe(language, seccion, null))
-  }
-
   // Salto a contacto desde la portada y desde la pantalla de eventos
   const irAContacto = () => elegirSeccion(CONTACTO)
 
@@ -1638,6 +1996,9 @@ export default function App() {
         ? { left: MARGEN_MENU, width: anchoMenu, fontSize: Math.min(17, (anchoMenu - 3) / 4.8) }
         : undefined
 
+  // En movil el logo va centrado sobre los botones, y el eslogan empieza donde el acaba
+  const izqLogo = borde.zona > 0 ? Math.max(-AIRE_LOGO, MARGEN_MENU + (anchoMenu - ANCHO_LOGO) / 2) : 0
+
   const tabla = subsDe(seccion)
   // Sin subruta elegida: las secciones con escena la muestran, las de submenu no
   // tienen nada propio que ensenar
@@ -1647,6 +2008,14 @@ export default function App() {
   const rutaSub = subActiva !== null && tabla ? tabla.en[subActiva] : null
   // Eventos no tiene subrutas: es una sola pantalla
   const enEventos = SLUGS.en[seccion] === 'events' && subActiva === null
+  // Solteros tampoco tiene subrutas
+  const enSolteros = SLUGS.en[seccion] === 'singles' && subActiva === null
+  // Aforo tampoco tiene subrutas
+  const enComida = SLUGS.en[seccion] === 'food-and-drink' && subActiva === null
+  const enMusica = SLUGS.en[seccion] === 'music-and-activities' && subActiva === null
+  const enAforo = SLUGS.en[seccion] === 'capacity' && subActiva === null
+  // Transporte tampoco tiene subrutas
+  const enTransporte = SLUGS.en[seccion] === 'transport' && subActiva === null
   // Normas tampoco tiene subrutas
   const enNormas = SLUGS.en[seccion] === 'rules' && subActiva === null
   // Fotos tampoco tiene subrutas
@@ -1706,7 +2075,7 @@ export default function App() {
         aria-label={t('menu.label')}
         style={estiloMenu}
         className={[
-          'absolute bottom-[70px] left-0 top-[66px] z-10 flex w-[70px] flex-col sm:bottom-[60px] sm:top-[329px] sm:w-[279px] sm:pl-3 sm:pr-1',
+          'menu-lateral absolute bottom-[70px] left-0 top-[66px] z-10 flex w-[70px] flex-col max-[401px]:bottom-[83px] sm:bottom-[60px] sm:top-[329px] sm:w-[279px] sm:pl-3 sm:pr-1',
           pantallaCompleta ? 'hidden' : ''
         ].join(' ')}
       >
@@ -1739,27 +2108,19 @@ export default function App() {
                   className={[
                     'min-w-0 hyphens-manual',
                     // Una palabra de nueve letras cabe apretando el espaciado, sin tocar la letra
-                    /\S{9}/.test(t(`secciones.v${i}`)) ? '-tracking-[0.07em] sm:tracking-[0.08em]' : ''
+                    i !== TRANSPORTE && i !== MUSICA && /\S{9}/.test(t(`secciones.v${i}`)) ? '-tracking-[0.07em] sm:tracking-[0.08em]' : '',
+                    // Transporte tiene diez letras: en el movil va en diagonal, en una sola linea
+                    // Actividades tiene once: va recta, con la letra algo menor
+                    i === MUSICA ? 'text-[0.8em] -tracking-[0.05em] sm:text-[1em] sm:tracking-normal' : '',
+                    i === TRANSPORTE ? 'menu-diagonal text-[0.84em] -tracking-[0.05em] sm:text-[1em] sm:tracking-[0.08em]' : ''
                   ].join(' ')}
                 >
-                  {abreSubmenu(i) ? `${t(`secciones.v${i}`)} >>` : t(`secciones.v${i}`)}
+                  {abreSubmenu(i) ? `${t(`secciones.v${i}`)} >>` : CON_NEXO.includes(i) ? sinNexo(t(`secciones.v${i}`)) : t(`secciones.v${i}`)}
                 </span>
               </button>
             ))}
-        <div aria-hidden="true" className="pointer-events-none relative mt-2 min-h-0 flex-1 overflow-hidden">
-          {GLOBOS.map((globo) => (
-            <svg
-              key={globo.color + globo.izq}
-              viewBox="0 0 60 132"
-              className={['globo absolute h-[36%]', globo.soloAncho ? 'hidden sm:block' : ''].join(' ')}
-              style={{ left: globo.izq, top: globo.arriba, animationDelay: globo.retraso }}
-            >
-              <path d="M30 74 q-9 14 0 28 t0 28" fill="none" stroke="var(--color-muted)" strokeWidth="2" />
-              <path d="M30 66l-7 11h14Z" fill={globo.color} />
-              <ellipse cx="30" cy="36" rx="26" ry="33" fill={globo.color} />
-              <ellipse cx="21" cy="23" rx="6" ry="10" fill="#fff" opacity="0.55" transform="rotate(20 21 23)" />
-            </svg>
-          ))}
+        <div aria-hidden="true" className="globos pointer-events-none relative mt-2 min-h-0 flex-1 sm:hidden">
+          <Globos cuantos={4} />
         </div>
       </nav>
 
@@ -1768,7 +2129,7 @@ export default function App() {
         className={
           pantallaCompleta
             ? 'fixed inset-0 z-40 bg-fondo'
-            : 'absolute bottom-[74px] left-[70px] right-0 top-[58px] my-auto ml-auto mr-1 aspect-[720/1606] h-[min(calc(100dvh-132px),calc((100vw-74px)*2.2306))] sm:bottom-0 sm:left-[220px] sm:top-0 sm:mx-auto sm:my-0 sm:h-dvh'
+            : 'absolute bottom-[74px] left-[70px] right-0 top-[58px] my-auto ml-auto mr-1 aspect-[720/1606] h-[min(calc(100dvh-132px),calc((100vw-74px)*2.2306))] max-[401px]:bottom-[87px] max-[401px]:h-[min(calc(100dvh-145px),calc((100vw-74px)*2.2306))] sm:bottom-0 sm:left-[220px] sm:top-0 sm:mx-auto sm:my-0 sm:h-dvh'
         }
       >
         {conEscena && tabla && (
@@ -1780,19 +2141,33 @@ export default function App() {
               t('eventos.boton'),
               t('eventos.enlace')
             ]}
-            aviso={{ titulo: t('aviso.portada'), edad: t('aviso.edad'), texto: t('aviso.texto') }}
+            aviso={{
+              titulo: t('aviso.portada'),
+              edad: t('aviso.edad'),
+              texto: t('aviso.texto'),
+              plazo: t('aviso.plazo')
+            }}
             alPulsar={(i) => {
               if (i < tabla.en.length) elegirSub(i)
               else if (i === tabla.en.length) elegirSeccion(OBJETIVO)
               else if (i === tabla.en.length + 1) elegirSeccion(EVENTOS)
               else irAContacto()
             }}
+            alContactar={irAContacto}
           />
         )}
 
         {!conEscena && !sinMedia && enEventos && (
           <PantallaEventos alContactar={irAContacto} />
         )}
+
+        {!conEscena && !sinMedia && enSolteros && <PantallaSolteros alContactar={irAContacto} />}
+
+        {!conEscena && !sinMedia && enComida && <PantallaComida alContactar={irAContacto} />}
+        {!conEscena && !sinMedia && enMusica && <PantallaMusica alContactar={irAContacto} />}
+        {!conEscena && !sinMedia && enAforo && <PantallaAforo alContactar={irAContacto} />}
+
+        {!conEscena && !sinMedia && enTransporte && <PantallaTransporte alContactar={irAContacto} />}
 
         {!conEscena && !sinMedia && enObjetivo && <PantallaObjetivo alContactar={irAContacto} />}
 
@@ -1811,11 +2186,10 @@ export default function App() {
         )}
 
         {!conEscena && !sinMedia && rutaSub && PANELES[rutaSub] && (
-          <Carrusel
+          <PantallaPaneles
             key={rutaSub}
             ruta={rutaSub}
             paneles={PANELES[rutaSub]}
-            alVolver={abreSubmenu(seccion) ? null : volverAEscena}
             alContactar={irAContacto}
           />
         )}
@@ -1825,15 +2199,16 @@ export default function App() {
         type="button"
         onClick={() => elegirSeccion(0)}
         aria-label={`${t('hero.title')}: ${t('secciones.v0')}`}
-        style={esEscritorio && !pantallaCompleta ? { left: borde.izq } : undefined}
+        style={pantallaCompleta ? undefined : { left: esEscritorio ? borde.izq : izqLogo }}
         className={[
-          'absolute left-0 top-0 z-10 w-[68px] cursor-pointer sm:ml-[14px] sm:w-[263px]',
+          'logo-lateral absolute left-0 top-0 z-10 w-[78px] cursor-pointer sm:ml-[12px] sm:w-[263px]',
+          SIN_BANDERA,
           intro === 'fuera' ? 'opacity-100' : 'opacity-0'
         ].join(' ')}
       >
         <img
           ref={logoCabecera}
-          src="/logo-gramsa.webp"
+          src={logo}
           alt=""
           width={800}
           height={800}
@@ -1843,10 +2218,10 @@ export default function App() {
 
       <p
         ref={sloganCabecera}
-        style={esEscritorio && !pantallaCompleta ? { left: borde.izq } : undefined}
+        style={pantallaCompleta ? undefined : { left: esEscritorio ? borde.izq : izqLogo + ANCHO_LOGO - AIRE_LOGO }}
         className={[
-          'absolute left-[72px] right-[110px] top-[24px] z-10 whitespace-pre text-center font-mono text-[length:min(1.15rem,calc((100vw_-_186px)/14.2))] font-bold uppercase leading-snug tracking-normal text-crema',
-          'sm:left-0 sm:ml-[14px] sm:right-auto sm:top-[236px] sm:w-[263px] sm:text-[1.18rem] sm:tracking-[0em]',
+          'slogan-lateral absolute left-[72px] right-[100px] top-[4px] z-10 mx-auto max-w-[8.55em] text-balance text-center font-display text-[length:min(27px,calc((100vw_-_186px)/8.4))] font-extrabold leading-[1.02] tracking-[-0.01em] text-crema',
+          'sm:left-0 sm:ml-[12px] sm:right-auto sm:top-[234px] sm:w-[263px] sm:max-w-none sm:whitespace-pre sm:text-[19px] sm:leading-[28px]',
           intro === 'fuera' ? 'opacity-100' : 'opacity-0'
         ].join(' ')}
       >
@@ -1881,7 +2256,7 @@ export default function App() {
             </div>
             <img
               ref={logoIntro}
-              src="/logo-gramsa.webp"
+              src={logo}
               alt=""
               width={800}
               height={800}
@@ -1889,15 +2264,15 @@ export default function App() {
               className={[
                 'relative w-full max-w-none sm:w-[480px]',
                 intro === 'dentro'
-                  ? 'intro-logo origin-center'
-                  : 'origin-top-left transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
+                  ? 'intro-logo origin-center max-sm:[clip-path:inset(0_0_0_0)]'
+                  : `origin-top-left transition-[transform,clip-path] duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${SIN_BANDERA}`
               ].join(' ')}
             />
             <p
               ref={sloganIntro}
               style={intro === 'saliendo' ? { transform: viajeSlogan } : undefined}
               className={[
-                'relative -mt-9 origin-top-left whitespace-pre-line text-center font-mono text-base font-bold uppercase leading-relaxed tracking-[0.2em] text-crema sm:text-2xl',
+                'relative -mt-9 w-[8.55em] origin-top-left text-balance text-center font-display text-[36px] font-extrabold leading-[1.02] tracking-[-0.01em] text-crema sm:w-[13.84em] sm:whitespace-pre sm:text-[32px] sm:leading-[1.474]',
                 intro === 'dentro'
                   ? 'intro-slogan'
                   : 'transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
@@ -1910,7 +2285,18 @@ export default function App() {
         </>
       )}
 
-      <header style={esEscritorio && !pantallaCompleta ? { left: borde.der } : undefined} className="absolute right-1 top-[21px] z-20 rounded-lg bg-fondo sm:right-auto sm:top-4">
+      {/* En el ordenador los globos llenan el hueco que queda entre los idiomas y el pie */}
+      {esEscritorio && !pantallaCompleta && borde.der > 0 && (
+        <div
+          aria-hidden="true"
+          className="globos-lado pointer-events-none absolute bottom-[118px] top-[108px] z-10"
+          style={{ left: borde.der + SEPARACION, right: 12, maxWidth: borde.ancho }}
+        >
+          <PanelFiesta />
+        </div>
+      )}
+
+      <header style={esEscritorio && !pantallaCompleta ? { left: borde.der } : undefined} className="absolute right-1 top-[5px] z-20 rounded-lg bg-fondo sm:right-auto sm:top-4">
         <LanguageSwitcher />
       </header>
 
@@ -1920,11 +2306,11 @@ export default function App() {
           esEscritorio && !pantallaCompleta
             ? { left: borde.der + SEPARACION, maxWidth: borde.ancho }
             : undefined
-        } className="absolute bottom-1 left-1 right-1 z-20 flex flex-col items-center gap-y-0.5 rounded-lg bg-fondo font-mono text-[0.78rem] tracking-[0.06em] text-muted sm:bottom-2 sm:left-2 sm:right-auto sm:items-start sm:text-left sm:text-[0.82rem]">
-        <span className="order-3 text-center text-[length:min(0.68rem,2.9vw)] leading-[1.2] tracking-normal text-ink sm:text-left sm:text-[0.82rem]">{t('footer.aviso')}</span>
-        <span className="order-2 flex items-center whitespace-nowrap">
+        } className="absolute bottom-1 left-1 right-1 z-20 flex flex-col items-center gap-y-0.5 rounded-lg font-mono text-[0.78rem] tracking-[0.06em] text-muted sm:bottom-2 sm:left-2 sm:right-auto sm:items-start sm:text-left sm:text-[0.82rem]">
+        <span className="order-3 text-center text-[length:min(0.68rem,2.9vw)] leading-[1.2] tracking-normal text-[#086b61] sm:text-left sm:text-[0.82rem]">{t('footer.aviso')}</span>
+        <span className="order-2 flex items-center whitespace-nowrap text-[#1259c4]">
           {`©${new Date().getFullYear()}`}
-          <span className="ml-1.5 text-[0.68rem] sm:text-[0.82rem]">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap">By<a href="https://iamjosepunto.github.io" target="_blank" rel="noopener noreferrer" className="text-crema transition-colors hover:text-accent">IamJosePunto.GitHub.io</a>
+          <span className="ml-1.5 text-[0.68rem] sm:text-[0.82rem]">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap"><strong className="text-black">By</strong><a href="https://iamjosepunto.github.io" target="_blank" rel="noopener noreferrer" className="font-bold text-logo underline underline-offset-2 transition-colors hover:text-accent">IamJosePunto.GitHub.io</a>
         </span>
       </footer>
     </div>

@@ -14,6 +14,9 @@ type Vista = { x: number; y: number; w: number }
 const PROPORCION = 1.3
 const VISTAS: Vista[] = MAPA.vistas.map(([x, y, w]) => ({ x, y: y - (w * (PROPORCION - 1)) / 2, w }))
 const ULTIMA = VISTAS.length - 1
+// Tiempo parado en La Sagra, o en el nivel que se pulse, antes de seguir el bucle
+const DESCANSO = 7000
+const siguiente = (n: number) => (n === ULTIMA ? 0 : n + 1)
 const [CX, CY] = MAPA.puntos.cabanas
 const PAUSA = 1100
 const VIAJE = 1500
@@ -98,24 +101,30 @@ export default function MapaUbicacion() {
     [pintar]
   )
 
-  // Viaje de entrada. Si se pulsa un nivel antes de que acabe, manda la pulsacion
+  const seguir = useCallback(
+    function avanzar(n: number) {
+      viajar(n)
+      espera.current = window.setTimeout(() => avanzar(siguiente(n)), VIAJE + (n === ULTIMA ? DESCANSO : PAUSA))
+    },
+    [viajar]
+  )
+
+  // El viaje se repite en bucle: al llegar descansa y vuelve a salir desde Espana
   useEffect(() => {
     pintar(actual.current)
     if (sinMovimiento()) return
-    const seguir = (n: number) => {
-      viajar(n)
-      if (n < ULTIMA) espera.current = window.setTimeout(() => seguir(n + 1), VIAJE + PAUSA)
-    }
     espera.current = window.setTimeout(() => seguir(1), PAUSA)
     return () => {
       clearTimeout(espera.current)
       cancelAnimationFrame(cuadro.current)
     }
-  }, [pintar, viajar])
+  }, [pintar, seguir])
 
+  // Si se pulsa un nivel, se queda en el un rato y despues sigue el bucle
   const elegir = (n: number) => {
     clearTimeout(espera.current)
     viajar(n)
+    if (!sinMovimiento()) espera.current = window.setTimeout(() => seguir(siguiente(n)), VIAJE + DESCANSO)
   }
 
   const capa = (n: number) => ({ opacity: nivel === n ? 1 : 0, transition: 'opacity 500ms' })
@@ -161,9 +170,9 @@ export default function MapaUbicacion() {
 
           {/* Nivel 2: provincia */}
           <g style={{ ...capa(1), ...rotulo }} fontSize="10" fill="#43203f" {...halo} strokeWidth="2.2">
-            <circle cx={madrid[0]} cy={madrid[1]} r="3" fill="#7a28c9" stroke="#fff" strokeWidth="1" />
+            <circle cx={madrid[0]} cy={madrid[1]} r="3" fill="var(--color-crema)" stroke="#fff" strokeWidth="1" />
             <text x={madrid[0]} y={madrid[1] - 6} textAnchor="middle">Madrid</text>
-            <circle cx={toledo[0]} cy={toledo[1]} r="3" fill="#7a28c9" stroke="#fff" strokeWidth="1" />
+            <circle cx={toledo[0]} cy={toledo[1]} r="3" fill="var(--color-crema)" stroke="#fff" strokeWidth="1" />
             <text x={toledo[0] + 5} y={toledo[1] + 9}>Toledo</text>
           </g>
 
@@ -174,8 +183,8 @@ export default function MapaUbicacion() {
                 {p.nombre}
               </text>
             ))}
-            <circle cx={toledo[0]} cy={toledo[1]} r="0.55" fill="#7a28c9" stroke="#fff" strokeWidth="0.2" />
-            <text x={toledo[0] - 1.2} y={toledo[1] + 0.6} textAnchor="end" fontSize="1.7" fill="#7a28c9">Toledo</text>
+            <circle cx={toledo[0]} cy={toledo[1]} r="0.55" fill="var(--color-crema)" stroke="#fff" strokeWidth="0.2" />
+            <text x={toledo[0] - 1.2} y={toledo[1] + 0.6} textAnchor="end" fontSize="1.7" fill="var(--color-crema)">Toledo</text>
             <g transform="translate(434.6 508.4)">
               <rect x="-1.5" y="-0.85" width="3" height="1.7" rx="0.4" fill="#1763d6" stroke="#fff" strokeWidth="0.18" />
               <text y="0.42" fontSize="1.15" fill="#fff" stroke="none">A-42</text>

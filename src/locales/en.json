@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "GRAMSA.app | Singles group of friends from La Sagra (Toledo-Spain)",
-    "description": "A group of friends that hosts private events in Cabañas de la Sagra so that single people from anywhere in the world can find a partner. A private initiative."
+    "title": "GRAMSA.app | Group of Single Friends from La Sagra (Toledo-Spain)",
+    "description": "A group of friends that hosts private events in Cabañas de la Sagra so that single people from anywhere in the world can meet. A private initiative."
   },
   "hero": {
     "title": "GRAMSA.app",
@@ -14,7 +14,7 @@
   },
   "footer": {
     "rights": "All rights reserved",
-    "aviso": "GRAMSA.app is a private initiative, with no business, professional or commercial activity."
+    "aviso": "GRAMSA.app is a private, non-profit initiative, with no business, professional or commercial activity."
   },
   "menu": {
     "label": "Sections"
@@ -22,17 +22,24 @@
   "secciones": {
     "v0": "Home",
     "v1": "Our aim",
-    "v2": "Events",
-    "v3": "Rules",
-    "v4": "Photos",
-    "v5": "Social media",
-    "v6": "Team",
-    "v7": "Location",
-    "v8": "Contact"
+    "v2": "Singles",
+    "v3": "Free events",
+    "v4": "Capacity and balance",
+    "v5": "Food and drink",
+    "v6": "Music and activities",
+    "v7": "Venue photos",
+    "v8": "Venue location",
+    "v9": "Transport",
+    "v10": "Event rules",
+    "v11": "PR team",
+    "v12": "Social media",
+    "v13": "Contact and booking"
   },
   "aviso": {
     "titulo": "Private event",
-    "texto": "If you are not on the list, you cannot come in. Book at least one day in advance.",
+    "texto": "If you are not on the list, you will not be able to enter the event.",
+    "reserva": "Book your free place here",
+    "plazo": "at least one week in advance.",
     "edad": "Over-18s only.",
     "portada": "Private events"
   },
@@ -41,7 +48,7 @@
     "what-it-is": "What is GRAMSA.app?"
   },
   "ubicacion": {
-    "titulo": "Location",
+    "titulo": "Venue location",
     "texto": "Our place is located in Cabañas de la Sagra (Toledo-Spain).",
     "mapa": "Animated map: from Spain to the province of Toledo and on to Cabañas de la Sagra, next to the A-42 motorway",
     "niveles": [
@@ -52,13 +59,15 @@
     "fuente": "Boundaries: © Instituto Geográfico Nacional"
   },
   "contacto": {
-    "titulo": "Contact",
-    "texto": "Book your place and tell us your session: morning or evening.",
+    "titulo": "Contact and booking",
+    "turno": "Tell us the session you choose",
+    "manana": "Morning",
+    "tarde": "Evening",
     "abrir": "Contact us on Telegram",
     "cartel": "Tap here and sign up!",
     "aviso": "You need to have the Telegram app installed to use this service.",
-    "usuario": "Our Telegram username:",
-    "direccion": "Our Telegram link:",
+    "usuario": "Our Telegram username",
+    "direccion": "Our Telegram link",
     "copiar": "Copy",
     "copiado": "Done"
   },
@@ -66,11 +75,11 @@
     "titulo": "Rules of conduct",
     "expulsion": {
       "titulo": "Right to remove",
-      "texto": "We reserve the right to remove from the event anyone whose behaviour bothers the other participants or who breaks these rules."
+      "texto": "We reserve the right to remove from the event anyone whose behaviour bothers the other participants.\nThe same goes for anyone who breaks these rules during the event."
     },
     "grupos": {
       "prohibido": {
-        "titulo": "Not allowed on the premises",
+        "titulo": "Not allowed during the event",
         "lista": [
           "Any illegal activity.",
           "Using, carrying, selling or sharing drugs.",
@@ -78,7 +87,7 @@
           "Bringing weapons or dangerous objects.",
           "Fights, threats and any kind of violence.",
           "Harassment and touching without permission.",
-          "Insults, mockery or discriminatory treatment.",
+          "Insults, mockery and discriminatory treatment.",
           "Stealing or causing damage.",
           "Selling products, offering services or gambling.",
           "Taking photos or videos of other people without their permission."
@@ -103,12 +112,12 @@
         ]
       }
     },
-    "cierre": "If we suspect a crime, we will alert the authorities. In an emergency, call 112."
+    "cierre": "If we suspect a crime, we will alert the authorities.\nIn an emergency, call 112."
   },
   "fotos": {
-    "titulo": "Photos",
-    "texto": "This is our place. Tap a photo to see it larger.",
-    "foto": "Photo {{n}} of {{total}}"
+    "titulo": "Venue photos",
+    "texto": "This is our place.\nTap a photo to see it larger.",
+    "foto": "Photo {{n}}/{{total}}"
   },
   "objetivo": {
     "imagenes": {
@@ -120,51 +129,51 @@
       "mesa": "A long table with smiling people and an empty chair"
     },
     "boton": "What is our aim?",
-    "titulo": "The problem we want to ease",
-    "entrada": "There are homes with a three-seat sofa and only one person on it.",
+    "titulo": "Meeting people in person",
+    "entrada": "A three-seat sofa just for you and the cat?\nThat is lovely, but sometimes you feel like going out too.",
     "sociedad": [
-      "We live in a divided society, where hatred and resentment make far too much noise."
+      "Between work, the daily rush and screens, it is hard to find time to meet new people."
     ],
     "puertas": {
-      "titulo": "Behind every door",
+      "titulo": "Sound familiar?",
       "textos": [
-        "There are divorced people who one day packed their life into a few boxes and had to start from scratch.",
-        "There are widowed or single people who still leave the other side of the bed empty.",
-        "There are widowed or single people who have spent years saying “I'm fine” so that nobody worries.",
-        "Different stories, with the same silence when they get home. They are alone, and many have lost hope of finding good-hearted people."
+        "Do you have a new home and a new chapter?\nDo you feel like making new friends?",
+        "Do you have the whole bed to yourself?\nDo you have a free weekend?\nAre you missing a good plan?",
+        "Do you send smiley faces on your phone, although you would rather chat face to face?",
+        "Different situations, but the same wish: to meet good people."
       ]
     },
-    "cita": "But good people have not run out. They are at home, thinking the same as you.",
+    "cita": "There are plenty of nice people out there.\nThey are probably thinking the same as you.",
     "granito": {
       "titulo": "Doing our bit",
       "textos": [
-        "We are a group of friends and we cannot change the world. But we can open a door, put some music on and lay a long table with room for everyone.",
-        "We do not promise you the love of your life. We offer you a place where someone asks your name and stays to hear the answer.",
-        "Sometimes, believing in people again starts like this: with an empty chair and someone saying “sit here”."
+        "We are a group of friends.\nWe like bringing people together.\nWe open the door, put some music on and lay a long table.",
+        "You will have a good time.\nYou will see new faces.\nYou will chat without rushing.",
+        "Sometimes it all starts with an empty chair and someone saying “sit here”."
       ]
     },
     "cierre": "We want to save you a seat!"
   },
   "equipo": {
     "titulo": "Public relations team",
-    "texto": "Would you like to join our public relations team? We are looking for cheerful people with ideas who are happy to lend a hand.",
+    "texto": "Would you like to join our public relations team?\nWe are looking for cheerful people with ideas who are happy to lend a hand.",
     "bloques": [
       {
         "dibujo": "ayuda",
         "titulo": "Help us help other people!",
-        "texto": "Arriving at an event without knowing anyone is daunting. You can be the one who says hello first, introduces two people and makes sure nobody is left in a corner.",
+        "texto": "Arriving at an event without knowing anyone is daunting.\nYou can be the one who says hello first.\nYou can introduce two people.\nYou can make sure nobody is left in a corner.",
         "imagen": "Three people holding up a giant heart together"
       },
       {
         "dibujo": "ideas",
         "titulo": "Create fun activities!",
-        "texto": "A dance contest, a giant board game, an ice-breaker? Tell us your idea and we will set it up with you.",
+        "texto": "A dance contest, a giant board game, an ice-breaker?\nTell us your idea and we will set it up with you.",
         "imagen": "A woman with a light bulb above her, surrounded by a present, a guitar and dice"
       },
       {
         "dibujo": "risas",
         "titulo": "Good clean fun is the key!",
-        "texto": "Laughing together brings people closer than any speech. We want laughter, respect and a good atmosphere, and for everyone to go home with a smile.",
+        "texto": "Laughing together brings people closer than any speech.\nWe want laughter, respect and a good atmosphere.\nWe want everyone to go home with a smile.",
         "imagen": "Three friends laughing in party hats and joke glasses"
       }
     ],
@@ -179,12 +188,13 @@
     },
     "quedadas": "Group meetups [dating APPs]",
     "titulo": "Social media",
-    "texto": "Our events are also announced on these pages:"
+    "texto": "Very soon we will also announce our events on these pages:"
   },
   "eventos": {
-    "titulo": "Opening event",
-    "fecha": "Saturday, 23 January 2027",
-    "texto": "Our first event, at our place in Cabañas de la Sagra. There are two sessions and you choose the one you prefer. Each session lasts 5 hours.",
+    "titulo": "Next event",
+    "fecha": "Saturday\n23 January\n2027",
+    "precio": "100% free",
+    "texto": "Our next event will be at our place in Cabañas de la Sagra.\nThere are two sessions and you choose the one you prefer.\nEach session lasts 5 hours.",
     "turnos": {
       "cabecera": [
         "Session",
@@ -205,6 +215,14 @@
       ],
       "aviso": "When you sign up, tell us in advance which session you want to attend."
     },
+    "gratis": {
+      "titulo": "Free entry",
+      "texto": "Entry to our events is free for everyone attending."
+    },
+    "comida": {
+      "titulo": "Food and drink",
+      "texto": "Everyone attending will help bring food and drink to the event.\nEach person will bring what they can."
+    },
     "origen": "You can come wherever you are from!",
     "plan": {
       "titulo": "The plan: 5 hours of music and fun",
@@ -212,7 +230,7 @@
         {
           "nombre": "Welcome with music",
           "foto": "bienvenida",
-          "texto": "You arrive, we greet you and you get into the mood with some good music."
+          "texto": "You arrive and we greet you.\nYou get into the mood with some good music."
         },
         {
           "nombre": "Introductions",
@@ -222,7 +240,7 @@
         {
           "nombre": "Surprise activities",
           "foto": "sorpresa",
-          "texto": "We are not telling you any more: come and find out. Winning earns no points; having fun does."
+          "texto": "We are not telling you any more: come and find out.\nWinning earns no points; having fun does."
         },
         {
           "nombre": "Open dance floor",
@@ -230,7 +248,7 @@
           "texto": "Music to dance, chat and end on a high."
         }
       ],
-      "nota": "Everything is optional: join in, dance or simply enjoy the atmosphere. You decide who you talk to and when."
+      "nota": "Everything is optional: join in, dance or simply enjoy the atmosphere.\nYou decide who you talk to and when."
     },
     "enlace": "How do I join?",
     "boton": "What are the events like?",
@@ -240,29 +258,141 @@
         {
           "nombre": "Lounge with a stage",
           "foto": "interior",
-          "texto": "Our place has an air-conditioned lounge with a stage for all kinds of activities: DJs, concerts, surprise activities and much more. There are also tables to eat together and sofas to chat."
+          "texto": "Air-conditioned lounge.\nA stage for all kinds of activities: DJs, concerts, surprise activities and much more.\nTables to eat together.\nSofas to chat."
         },
         {
           "nombre": "The terrace",
           "foto": "terraza",
-          "texto": "A courtyard with shaded areas, outdoor tables and a large bar counter."
+          "texto": "Courtyard with shaded areas.\nOutdoor tables.\nA large bar counter."
         },
         {
           "nombre": "The pool",
           "foto": "piscina",
-          "texto": "With artificial grass, sun loungers and corners to sit and talk."
+          "texto": "Artificial grass.\nSun loungers.\nCorners to sit and talk."
         },
         {
           "nombre": "Food and drinks",
           "foto": "barbacoa",
-          "texto": "A large outdoor barbecue, included in the event. There are also sandwiches, soft drinks and juices."
-        },
-        {
-          "nombre": "Parking",
-          "foto": "aparcamiento",
-          "texto": "We have a large car park opposite the venue."
+          "texto": "A large outdoor barbecue for everyone to use.\nEveryone attending helps bring the food, drink and charcoal (for the barbecue)."
         }
       ]
+    }
+  },
+  "solteros": {
+    "titulo": "Singles",
+    "dibujo": "Animated drawing: a building at night with one person alone in each window. The windows light up and everyone comes down to the square to dance together",
+    "quien": {
+      "titulo": "Who are our events for?",
+      "texto": "Our events are aimed at heterosexual people without a partner.\nEveryone attending must be over 18."
+    },
+    "porque": {
+      "titulo": "Why?",
+      "texto": "Heterosexual singles are the largest group of singles who suffer loneliness in silence.\nPeople without a partner tend to feel lonely more often than those who have one.\nWe focus our efforts on the group with the most people affected."
+    },
+    "pareja": {
+      "titulo": "What if you have a partner?",
+      "texto": "We know you may feel like meeting people too, but we prefer to focus on the people we can help the most."
+    },
+    "datos": {
+      "titulo": "The official data (Spain)",
+      "sinPareja": {
+        "titulo": "3 in 10 adults do not have a partner.",
+        "nota": "31.4% of the people surveyed by the CIS in Spain [1]."
+      },
+      "hetero": {
+        "titulo": "8 in 10 people without a partner are heterosexual.",
+        "nota": "79.5%, calculated from CIS data [1]."
+      },
+      "soledad": {
+        "titulo": "People who suffer unwanted loneliness",
+        "sinPareja": "Without a partner, aged 30 to 54",
+        "solas": "Living alone",
+        "nota": "Loneliness Barometer, pages 72 and 96 [2]."
+      },
+      "fuentes": {
+        "titulo": "Sources",
+        "cis": "CIS (Spanish Centre for Sociological Research). Sexual and couple relationships, study 3501, January 2025. In Spanish.",
+        "barometro": "Spanish State Observatory on Unwanted Loneliness. Barometer of unwanted loneliness in Spain 2024 (Fundación ONCE and Fundación AXA). In Spanish."
+      }
+    },
+    "cierre": "If you do not have a partner, we are waiting for you!"
+  },
+  "comida": {
+    "titulo": "Food and drink",
+    "dibujo": "Animated drawing: a lit barbecue with food turning over, a bag of charcoal and a table with juices",
+    "saco": "CHARCOAL",
+    "foto": "The barbecue at our place",
+    "mesas": {
+      "titulo": "Food on tables",
+      "texto": "There will be food laid out on tables.\nThere will also be a barbecue.",
+      "dibujo": "Animated drawing: a table seen from above with paella, pizza, salad, Spanish omelette, burgers, cake, watermelon and crisps. Dishes run out and full ones arrive"
+    },
+    "brindis": "Animated drawing: two people toasting with milkshakes while fruit falls",
+    "entre": {
+      "titulo": "All together",
+      "texto": "Everyone attending will help bring the food and drink for the event.\nEach person will bring what they can."
+    },
+    "barbacoa": {
+      "titulo": "Barbecue",
+      "texto": "We have a large outdoor barbecue.\nIt is there for everyone to use."
+    },
+    "carbon": {
+      "titulo": "Charcoal",
+      "texto": "Everyone attending will also help bring the charcoal for the barbecue."
+    }
+  },
+  "musica": {
+    "titulo": "Music and activities",
+    "dj": "Animated drawing: a DJ plays music among coloured lights, with the records spinning",
+    "pista": "Animated drawing: seven people dance on a light-up floor with spotlights and a mirror ball",
+    "limbo": "Animated drawing: two people lean back to pass under the limbo bar while the audience dances",
+    "disfraces": "Animated drawing: five people dance on a stage dressed as a pirate, a witch, an astronaut, a bee and a vampire",
+    "musica": {
+      "titulo": "Music",
+      "texto": "Our public relations team will take care of the music for the event."
+    },
+    "actividades": {
+      "titulo": "Activities",
+      "texto": "They will also prepare fun activities.\nTwo of them will be the dance floor and the fancy dress party.\nThese are designed to get participants interacting with each other."
+    },
+    "nombres": {
+      "pista": "Dance floor",
+      "limbo": "Limbo",
+      "disfraces": "Fancy dress party"
+    }
+  },
+  "aforo": {
+    "titulo": "Capacity and balance",
+    "dibujo": "Animated drawing: men and women step onto a seesaw until there are 20, ten on each side, and it balances",
+    "mujeres": "Women",
+    "hombres": "Men",
+    "maximo": {
+      "titulo": "20 people at most",
+      "texto": "Each 5-hour session of each event is open to a maximum of 20 people."
+    },
+    "paridad": {
+      "titulo": "Half and half",
+      "texto": "We will try to balance the numbers of men and women: 50% men and 50% women."
+    },
+    "garantia": {
+      "titulo": "No guarantee",
+      "texto": "We will do our best to reach that balance, but we cannot guarantee it."
+    }
+  },
+  "transporte": {
+    "titulo": "Transport",
+    "dibujo": "Animated drawing: a bus between Madrid and Toledo stops in Cabañas de la Sagra and two people walk to our place",
+    "dibujoCoche": "Animated drawing: cars pull into the car park and their drivers cross the street to our place, which is opposite",
+    "aparcamiento": "Car park",
+    "cada": "Every 30 min",
+    "andando": "3 min",
+    "autobus": {
+      "titulo": "By bus",
+      "texto": "The Madrid-Toledo bus stops in Cabañas de la Sagra.\nIt runs every half hour.\nThe stop is a 3-minute walk from our place."
+    },
+    "coche": {
+      "titulo": "By car",
+      "texto": "We have a large car park opposite our place."
     }
   },
   "paneles": {
@@ -271,15 +401,15 @@
     "what-it-is": {
       "p1": {
         "titulo": "What is GRAMSA.app?",
-        "texto": "GRAMSA.app is a group of single friends from La Sagra (Toledo-Spain). We host private events so that single people from anywhere in the world can meet and find a partner."
+        "texto": "GRAMSA.app is a group of single friends from La Sagra (Toledo-Spain).\nWe host private events so that single people from anywhere in the world can meet."
       },
       "p2": {
-        "titulo": "Who it is for",
-        "texto": "For single people who want to meet others face to face, at an easy pace and in good company. You do not have to be from La Sagra: you can come wherever you are from."
+        "titulo": "Who is it for?",
+        "texto": "For single people who want to meet others face to face, at an easy pace and in good company.\nYou do not have to be from La Sagra: you can come wherever you are from."
       },
       "p3": {
         "titulo": "A private initiative",
-        "texto": "GRAMSA.app is a private initiative by a group of friends. We are not a company, an association or a dating agency, and we carry out no business, professional or commercial activity."
+        "texto": "We are a group of friends.\nWe are not a company, an association or a dating agency.\nWe carry out no business, professional or commercial activity."
       }
     }
   }

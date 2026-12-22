@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "GRAMSA.app | Grupo de Amigos Solteros de La Sagra (Toledo-España)",
-    "description": "Grupo de amigos que organiza eventos privados en Cabañas de la Sagra para que personas solteras de cualquier parte del mundo encuentren pareja. Iniciativa particular."
+    "title": "GRAMSA.app | GRupo de AMigos solteros de la SAgra (Toledo-España)",
+    "description": "Grupo de amigos que organiza eventos privados en Cabañas de la Sagra para que personas solteras de cualquier parte del mundo se conozcan. Iniciativa particular."
   },
   "hero": {
     "title": "GRAMSA.app",
@@ -14,25 +14,32 @@
   },
   "footer": {
     "rights": "Todos los derechos reservados",
-    "aviso": "GRAMSA.app es una iniciativa particular, sin actividad empresarial, profesional ni comercial."
+    "aviso": "GRAMSA.app es una iniciativa particular, sin ánimo de lucro, sin actividad empresarial, profesional ni comercial."
   },
   "menu": {
     "label": "Secciones"
   },
   "secciones": {
     "v0": "Inicio",
-    "v1": "Objetivo",
-    "v2": "Eventos",
-    "v3": "Normas",
-    "v4": "Fotos",
-    "v5": "Redes sociales",
-    "v6": "Equipo",
-    "v7": "Ubicación",
-    "v8": "Contacto"
+    "v1": "Nuestro objetivo",
+    "v2": "Solteros",
+    "v3": "Eventos gratuitos",
+    "v4": "Aforo y paridad",
+    "v5": "Comida y bebida",
+    "v6": "Música y actividades",
+    "v7": "Fotos local",
+    "v8": "Ubicación local",
+    "v9": "Transporte",
+    "v10": "Normas eventos",
+    "v11": "Equipo RRPP",
+    "v12": "Redes sociales",
+    "v13": "Contacto y reserva"
   },
   "aviso": {
     "titulo": "Evento privado",
-    "texto": "Si no estás en la lista, no puedes entrar. Reserva con al menos un día de antelación.",
+    "texto": "Si no estás en la lista, no podrás entrar en el evento.",
+    "reserva": "Reserva aquí tu plaza gratuita",
+    "plazo": "con al menos una semana de antelación.",
     "edad": "Solo para mayores de 18 años.",
     "portada": "Eventos privados"
   },
@@ -41,7 +48,7 @@
     "what-it-is": "¿Qué es GRAMSA.app?"
   },
   "ubicacion": {
-    "titulo": "Ubicación",
+    "titulo": "Ubicación del local",
     "texto": "Nuestro local está ubicado en Cabañas de la Sagra (Toledo-España).",
     "mapa": "Mapa animado: de España a la provincia de Toledo y de ahí a Cabañas de la Sagra, junto a la autovía A-42",
     "niveles": [
@@ -52,13 +59,15 @@
     "fuente": "Límites: © Instituto Geográfico Nacional"
   },
   "contacto": {
-    "titulo": "Contacto",
-    "texto": "Reserva tu plaza y dinos tu turno: mañana o tarde.",
+    "titulo": "Contacto y reserva",
+    "turno": "Dinos el turno que eliges",
+    "manana": "Mañana",
+    "tarde": "Tarde",
     "abrir": "Contactar por Telegram",
     "cartel": "¡Pulsa aquí y apúntate!",
     "aviso": "Necesitas tener instalada la app Telegram para usar este servicio.",
-    "usuario": "Nuestro usuario de Telegram:",
-    "direccion": "Nuestro enlace de Telegram:",
+    "usuario": "Nuestro usuario de Telegram",
+    "direccion": "Nuestro enlace de Telegram",
     "copiar": "Copiar",
     "copiado": "Hecho"
   },
@@ -66,11 +75,11 @@
     "titulo": "Normas de comportamiento",
     "expulsion": {
       "titulo": "Derecho de expulsión",
-      "texto": "Nos reservamos el derecho de echar del evento a cualquier persona cuyo comportamiento moleste al resto de participantes o que incumpla estas normas."
+      "texto": "Nos reservamos el derecho de echar del evento a cualquier persona cuyo comportamiento moleste al resto de participantes.\nTambién a quien incumpla estas normas durante el evento."
     },
     "grupos": {
       "prohibido": {
-        "titulo": "Está prohibido en el local",
+        "titulo": "Está prohibido durante el evento",
         "lista": [
           "Cualquier actividad ilegal.",
           "Consumir, llevar, vender o repartir drogas.",
@@ -78,7 +87,7 @@
           "Entrar con armas u objetos peligrosos.",
           "Las peleas, las amenazas y cualquier tipo de violencia.",
           "El acoso y los tocamientos sin permiso.",
-          "Los insultos y las burlas o el trato discriminatorio.",
+          "Los insultos, las burlas y el trato discriminatorio.",
           "Robar o causar daños.",
           "Vender productos, ofrecer servicios o hacer apuestas.",
           "Hacer fotos o vídeos a otras personas sin su permiso."
@@ -103,12 +112,12 @@
         ]
       }
     },
-    "cierre": "Ante un posible delito, avisaremos a las autoridades. En una emergencia, llama al 112."
+    "cierre": "Ante un posible delito, avisaremos a las autoridades.\nEn una emergencia, llama al 112."
   },
   "fotos": {
-    "titulo": "Fotos",
-    "texto": "Así es nuestro local. Pulsa una foto para verla más grande.",
-    "foto": "Foto {{n}} de {{total}}"
+    "titulo": "Fotos del local",
+    "texto": "Así es nuestro local.\nPulsa una foto para verla más grande.",
+    "foto": "Foto {{n}}/{{total}}"
   },
   "objetivo": {
     "imagenes": {
@@ -120,51 +129,51 @@
       "mesa": "Una mesa larga con gente sonriente y una silla libre"
     },
     "boton": "¿Cuál es nuestro objetivo?",
-    "titulo": "El problema que queremos mitigar",
-    "entrada": "Hay hogares con un sofá de tres plazas y una sola persona sentada.",
+    "titulo": "Conocer gente en persona",
+    "entrada": "¿Un sofá de tres plazas para ti y el gato?\nEstá muy bien, pero a veces también apetece salir.",
     "sociedad": [
-      "Vivimos en una sociedad dividida, en la que el odio y el rencor hacen demasiado ruido."
+      "Entre el trabajo, las prisas y las pantallas, cuesta encontrar un rato para conocer gente nueva."
     ],
     "puertas": {
-      "titulo": "Detrás de cada puerta",
+      "titulo": "¿Te suena?",
       "textos": [
-        "Hay personas divorciadas que un día metieron su vida en unas cajas y tuvieron que empezar de cero.",
-        "Hay personas viudas o solteras que todavía dejan libre el otro lado de la cama.",
-        "Hay personas viudas o solteras que llevan años diciendo «estoy bien» para no preocupar a nadie.",
-        "Son historias distintas con el mismo silencio al llegar a casa. Están solas, y muchas han perdido la esperanza de encontrar a personas de buen corazón."
+        "¿Estrenas casa y etapa?\n¿Te apetece hacer nuevas amistades?",
+        "¿Tienes la cama entera para ti?\n¿Tienes el fin de semana libre?\n¿Te falta un buen plan?",
+        "¿Mandas caritas sonrientes con el móvil, aunque preferirías una charla cara a cara?",
+        "Son situaciones distintas con las mismas ganas: conocer a buena gente."
       ]
     },
-    "cita": "Pero las buenas personas no se han acabado. Están en su casa, pensando lo mismo que tú.",
+    "cita": "Hay mucha gente maja por ahí.\nSeguro que está pensando lo mismo que tú.",
     "granito": {
       "titulo": "Nuestro granito de arena",
       "textos": [
-        "Somos un grupo de amigos y no podemos cambiar el mundo. Pero sí podemos abrir una puerta, poner música y preparar una mesa larga en la que quepa todo el mundo.",
-        "No te prometemos el amor de tu vida. Te ofrecemos un lugar donde alguien te pregunte cómo te llamas y se quede a escuchar la respuesta.",
-        "A veces, volver a creer en la gente empieza así: con una silla libre y alguien que te dice «siéntate aquí»."
+        "Somos un grupo de amigos.\nNos gusta juntar a la gente.\nAbrimos la puerta, ponemos música y preparamos una mesa larga.",
+        "Pasarás un buen rato.\nVerás caras nuevas.\nConversarás sin prisas.",
+        "A veces todo empieza con una silla libre y alguien que te dice «siéntate aquí»."
       ]
     },
     "cierre": "¡Te queremos guardar un sitio!"
   },
   "equipo": {
     "titulo": "Equipo de relaciones públicas",
-    "texto": "¿Quieres formar parte de nuestro equipo de relaciones públicas? Buscamos personas alegres, con ideas y con ganas de echar una mano.",
+    "texto": "¿Quieres formar parte de nuestro equipo de relaciones públicas?\nBuscamos personas alegres, con ideas y con ganas de echar una mano.",
     "bloques": [
       {
         "dibujo": "ayuda",
         "titulo": "¡Ayúdanos a ayudar a otras personas!",
-        "texto": "Llegar a un evento sin conocer a nadie impone. Tú puedes ser quien salude primero, presente a dos personas y consiga que nadie se quede en un rincón.",
+        "texto": "Llegar a un evento sin conocer a nadie impone.\nTú puedes ser quien salude primero.\nPuedes presentar a dos personas.\nPuedes conseguir que nadie se quede en un rincón.",
         "imagen": "Tres personas levantan juntas un corazón gigante"
       },
       {
         "dibujo": "ideas",
         "titulo": "¡Crea actividades divertidas!",
-        "texto": "¿Un concurso de baile, un juego de mesa gigante, una dinámica para romper el hielo? Cuéntanos tu idea y la preparamos contigo.",
+        "texto": "¿Un concurso de baile, un juego de mesa gigante, una dinámica para romper el hielo?\nCuéntanos tu idea y la preparamos contigo.",
         "imagen": "Una mujer con una bombilla encima, rodeada de un regalo, una guitarra y dados"
       },
       {
         "dibujo": "risas",
         "titulo": "¡La diversión sana es la clave!",
-        "texto": "Reírse juntos une más que cualquier discurso. Queremos risas, respeto y buen ambiente, y que cada persona vuelva a casa con una sonrisa.",
+        "texto": "Reírse juntos une más que cualquier discurso.\nQueremos risas, respeto y buen ambiente.\nQueremos que cada persona vuelva a casa con una sonrisa.",
         "imagen": "Tres amigos se ríen con gorros de fiesta y gafas de broma"
       }
     ],
@@ -179,12 +188,13 @@
     },
     "quedadas": "Quedadas en grupo [APPs de citas]",
     "titulo": "Redes sociales",
-    "texto": "Nuestros eventos también se anuncian en estas páginas:"
+    "texto": "Muy pronto anunciaremos también nuestros eventos en estas páginas:"
   },
   "eventos": {
-    "titulo": "Inauguración",
-    "fecha": "Sábado, 23 de enero de 2027",
-    "texto": "Nuestro primer evento, en nuestro local de Cabañas de la Sagra. Hay dos turnos y tú eliges el que prefieras. Cada turno dura 5 horas.",
+    "titulo": "Próximo evento",
+    "fecha": "Sábado\n23 de enero\n2027",
+    "precio": "100% gratuito",
+    "texto": "Nuestro próximo evento será en nuestro local de Cabañas de la Sagra.\nHay dos turnos y tú eliges el que prefieras.\nCada turno dura 5 horas.",
     "turnos": {
       "cabecera": [
         "Turno",
@@ -205,6 +215,14 @@
       ],
       "aviso": "Al apuntarte, dinos con antelación a qué turno quieres asistir."
     },
+    "gratis": {
+      "titulo": "Entrada gratuita",
+      "texto": "La entrada a nuestros eventos es gratuita para todos los asistentes."
+    },
+    "comida": {
+      "titulo": "Comida y bebida",
+      "texto": "Entre todos los asistentes aportaremos comida y bebida al evento.\nCada uno aportará lo que pueda."
+    },
     "origen": "¡Puedes asistir seas de donde seas!",
     "plan": {
       "titulo": "El plan: 5 horas de música y diversión",
@@ -212,7 +230,7 @@
         {
           "nombre": "Bienvenida con música",
           "foto": "bienvenida",
-          "texto": "Llegas, te recibimos y vas entrando en ambiente con buena música."
+          "texto": "Llegas y te recibimos.\nVas entrando en ambiente con buena música."
         },
         {
           "nombre": "Las presentaciones",
@@ -222,7 +240,7 @@
         {
           "nombre": "Actividades sorpresa",
           "foto": "sorpresa",
-          "texto": "No te contamos más: ven y descúbrelas. Ganar no da puntos; divertirse, sí."
+          "texto": "No te contamos más: ven y descúbrelas.\nGanar no da puntos; divertirse, sí."
         },
         {
           "nombre": "Pista abierta",
@@ -230,7 +248,7 @@
           "texto": "Música para bailar, charlar y terminar por todo lo alto."
         }
       ],
-      "nota": "Todo es voluntario: participa, baila o simplemente disfruta del ambiente. Tú decides con quién hablas y cuándo."
+      "nota": "Todo es voluntario: participa, baila o simplemente disfruta del ambiente.\nTú decides con quién hablas y cuándo."
     },
     "enlace": "¿Cómo apuntarse?",
     "boton": "¿Cómo son los eventos?",
@@ -240,29 +258,141 @@
         {
           "nombre": "Salón con escenario",
           "foto": "interior",
-          "texto": "Nuestro local dispone de un salón climatizado con escenario para actividades de todo tipo: DJ, conciertos, actividades sorpresa y mucho más. También hay mesas para comer juntos y sofás para charlar."
+          "texto": "Salón climatizado.\nEscenario para actividades de todo tipo: DJ, conciertos, actividades sorpresa y mucho más.\nMesas para comer juntos.\nSofás para charlar."
         },
         {
           "nombre": "La terraza",
           "foto": "terraza",
-          "texto": "Un patio con zonas de sombra, mesas al aire libre y una barra amplia."
+          "texto": "Patio con zonas de sombra.\nMesas al aire libre.\nUna barra amplia."
         },
         {
           "nombre": "La piscina",
           "foto": "piscina",
-          "texto": "Con césped artificial, tumbonas y rincones para sentarse a conversar."
+          "texto": "Césped artificial.\nTumbonas.\nRincones para sentarse a conversar."
         },
         {
           "nombre": "Para comer y beber",
           "foto": "barbacoa",
-          "texto": "Una barbacoa grande al aire libre, incluida en el evento. Además, bocadillos, refrescos y zumos."
-        },
-        {
-          "nombre": "Aparcamiento",
-          "foto": "aparcamiento",
-          "texto": "Disponemos de un amplio aparcamiento enfrente del local."
+          "texto": "Una barbacoa grande al aire libre, a disposición de todos.\nLa comida, la bebida y el carbón (de la barbacoa) los aportamos entre todos los asistentes."
         }
       ]
+    }
+  },
+  "solteros": {
+    "titulo": "Solteros",
+    "dibujo": "Dibujo animado: un edificio de noche con una persona sola en cada ventana. Las ventanas se encienden y todas bajan a la plaza a bailar juntas",
+    "quien": {
+      "titulo": "¿Para quién son nuestros eventos?",
+      "texto": "Nuestros eventos están enfocados a personas heterosexuales sin pareja.\nTodos los asistentes deben ser mayores de 18 años."
+    },
+    "porque": {
+      "titulo": "¿Por qué?",
+      "texto": "Los solteros heterosexuales son el grupo más numeroso de solteros que sufren la soledad en silencio.\nQuien no tiene pareja suele sentir la soledad con más frecuencia que quien la tiene.\nConcentramos nuestros esfuerzos en el grupo con más personas afectadas."
+    },
+    "pareja": {
+      "titulo": "¿Y si tienes pareja?",
+      "texto": "Sabemos que también te puede apetecer conocer gente, pero preferimos centrarnos en las personas a las que más podemos ayudar."
+    },
+    "datos": {
+      "titulo": "Los datos oficiales (España)",
+      "sinPareja": {
+        "titulo": "3 de cada 10 adultos no tienen pareja.",
+        "nota": "31,4% de las personas encuestadas por el CIS [1]."
+      },
+      "hetero": {
+        "titulo": "8 de cada 10 personas sin pareja son heterosexuales.",
+        "nota": "79,5%, calculado con los datos del CIS [1]."
+      },
+      "soledad": {
+        "titulo": "Personas que sufren soledad no deseada",
+        "sinPareja": "Sin pareja, de 30 a 54 años",
+        "solas": "Viven solas",
+        "nota": "Barómetro de la soledad, páginas 72 y 96 [2]."
+      },
+      "fuentes": {
+        "titulo": "Fuentes",
+        "cis": "CIS. Relaciones sexuales y de pareja, estudio 3501, enero de 2025.",
+        "barometro": "Observatorio Estatal de la Soledad No Deseada. Barómetro de la soledad no deseada en España 2024 (Fundación ONCE y Fundación AXA)."
+      }
+    },
+    "cierre": "Si no tienes pareja, ¡te estamos esperando!"
+  },
+  "comida": {
+    "titulo": "Comida y bebida",
+    "dibujo": "Dibujo animado: una barbacoa encendida con comida que se da la vuelta, un saco de carbón y una mesa con zumos",
+    "saco": "CARBÓN",
+    "foto": "La barbacoa de nuestro local",
+    "mesas": {
+      "titulo": "Comida en mesas",
+      "texto": "Habrá comida distribuida en mesas.\nTambién habrá barbacoa.",
+      "dibujo": "Dibujo animado: una mesa vista desde arriba con paella, pizza, ensalada, tortilla, hamburguesas, tarta, sandía y patatas. Los platos se acaban y llegan otros llenos"
+    },
+    "brindis": "Dibujo animado: dos personas brindan con batidos mientras cae fruta",
+    "entre": {
+      "titulo": "Entre todos",
+      "texto": "Entre todos los asistentes aportaremos la comida y la bebida del evento.\nCada uno aportará lo que pueda."
+    },
+    "barbacoa": {
+      "titulo": "Barbacoa",
+      "texto": "Tenemos una barbacoa grande al aire libre.\nEstá a disposición de todos."
+    },
+    "carbon": {
+      "titulo": "Carbón",
+      "texto": "El carbón de la barbacoa también lo aportaremos entre todos los asistentes."
+    }
+  },
+  "musica": {
+    "titulo": "Música y actividades",
+    "dj": "Dibujo animado: un DJ pincha música entre luces de colores, con los discos girando",
+    "pista": "Dibujo animado: siete personas bailan en una pista con el suelo de luces, focos y una bola de espejos",
+    "limbo": "Dibujo animado: dos personas pasan por debajo de la barra del limbo echándose hacia atrás mientras el público baila",
+    "disfraces": "Dibujo animado: cinco personas bailan en un escenario disfrazadas de pirata, bruja, astronauta, abeja y vampiro",
+    "musica": {
+      "titulo": "Música",
+      "texto": "Nuestro equipo de relaciones públicas se encargará de preparar la música del evento."
+    },
+    "actividades": {
+      "titulo": "Actividades",
+      "texto": "También preparará actividades divertidas.\nDos de ellas serán la pista de baile y la fiesta de disfraces.\nEstarán pensadas para fomentar la interacción entre los participantes."
+    },
+    "nombres": {
+      "pista": "Pista de baile",
+      "limbo": "El limbo",
+      "disfraces": "Fiesta de disfraces"
+    }
+  },
+  "aforo": {
+    "titulo": "Aforo y paridad",
+    "dibujo": "Dibujo animado: hombres y mujeres van subiendo a un balancín hasta ser 20, diez a cada lado, y queda en equilibrio",
+    "mujeres": "Mujeres",
+    "hombres": "Hombres",
+    "maximo": {
+      "titulo": "Máximo 20 personas",
+      "texto": "A cada turno de 5 horas, de cada evento, pueden asistir un máximo de 20 personas."
+    },
+    "paridad": {
+      "titulo": "Mitad y mitad",
+      "texto": "Intentaremos ajustar la paridad entre hombres y mujeres: 50% de hombres y 50% de mujeres."
+    },
+    "garantia": {
+      "titulo": "Sin garantía",
+      "texto": "Haremos lo posible por conseguir esa paridad, pero no la podemos garantizar."
+    }
+  },
+  "transporte": {
+    "titulo": "Transporte",
+    "dibujo": "Dibujo animado: un autobús entre Madrid y Toledo para en Cabañas de la Sagra y dos personas van andando hasta el local",
+    "dibujoCoche": "Dibujo animado: los coches entran en el aparcamiento y sus conductores cruzan la calle hasta el local, que está enfrente",
+    "aparcamiento": "Aparcamiento",
+    "cada": "Cada 30 min",
+    "andando": "3 min",
+    "autobus": {
+      "titulo": "En autobús",
+      "texto": "El autobús Madrid-Toledo tiene parada en Cabañas de la Sagra.\nPasa cada media hora.\nLa parada está a 3 minutos andando de nuestro local."
+    },
+    "coche": {
+      "titulo": "En coche",
+      "texto": "Disponemos de un gran aparcamiento enfrente del local."
     }
   },
   "paneles": {
@@ -271,15 +401,15 @@
     "what-it-is": {
       "p1": {
         "titulo": "¿Qué es GRAMSA.app?",
-        "texto": "GRAMSA.app es el Grupo de Amigos Solteros de La Sagra (Toledo-España). Organizamos eventos privados para que personas solteras de cualquier parte del mundo se conozcan y encuentren pareja."
+        "texto": "GRAMSA.app es el GRupo de AMigos solteros de la SAgra (Toledo-España).\nOrganizamos eventos privados para que personas solteras de cualquier parte del mundo se conozcan."
       },
       "p2": {
-        "titulo": "Para quién es",
-        "texto": "Para personas solteras que quieren conocer gente cara a cara, con calma y en buen ambiente. No hace falta ser de La Sagra: puedes asistir seas de donde seas."
+        "titulo": "¿Para quién es?",
+        "texto": "Para personas solteras que quieren conocer gente cara a cara, con calma y en buen ambiente.\nNo hace falta ser de La Sagra: puedes asistir seas de donde seas."
       },
       "p3": {
         "titulo": "Iniciativa particular",
-        "texto": "GRAMSA.app es una iniciativa particular de un grupo de amigos. No somos una empresa, una asociación ni una agencia de contactos, y no ejercemos ninguna actividad empresarial, profesional ni comercial."
+        "texto": "Somos un grupo de amigos.\nNo somos una empresa, una asociación ni una agencia de contactos.\nNo ejercemos ninguna actividad empresarial, profesional ni comercial."
       }
     }
   }
