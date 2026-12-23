@@ -340,7 +340,24 @@
     },
     "carbon": {
       "titulo": "Charcoal",
-      "texto": "Everyone attending will also help bring the charcoal for the barbecue."
+      "texto": "Everyone attending will also help bring the charcoal for the barbecue.\nAbout 15 kilos of charcoal are needed for a barbecue for 20 people.\nThe people attending the event must also bring everything else needed to prepare the barbecue.",
+      "dibujo": "Animated drawing: three 5-kilo bags of charcoal, with glowing embers in front and a sign that says 15 kilos for 20 people",
+      "letrero": "20 PEOPLE"
+    },
+    "elementos": {
+      "titulo": "What you may need to prepare the barbecue",
+      "pastillas": "Firelighters",
+      "cerillas": "Long matches or a lighter",
+      "pinzas": "Long tongs and spatula",
+      "guantes": "Thick gloves",
+      "cepillo": "Grill brush",
+      "bandejas": "Trays and plates",
+      "aluminio": "Aluminium foil",
+      "cubo": "Bucket of water, for safety"
+    },
+    "seguridad": {
+      "titulo": "A safe barbecue",
+      "texto": "Always outdoors: charcoal is never lit inside the function room.\nNo petrol or other flammable liquids.\nOne tray for raw food and another for cooked food."
     }
   },
   "musica": {

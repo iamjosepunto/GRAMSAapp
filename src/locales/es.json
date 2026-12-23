@@ -340,7 +340,24 @@
     },
     "carbon": {
       "titulo": "Carbón",
-      "texto": "El carbón de la barbacoa también lo aportaremos entre todos los asistentes."
+      "texto": "El carbón de la barbacoa también lo aportaremos entre todos los asistentes.\nHacen falta unos 15 kilos de carbón vegetal para una barbacoa de 20 personas.\nLos asistentes al evento también tienen que aportar el resto de los materiales para preparar la barbacoa.",
+      "dibujo": "Dibujo animado: tres sacos de carbón de 5 kilos, con brasas encendidas delante y un cartel que dice 15 kilos para 20 personas",
+      "letrero": "20 PERSONAS"
+    },
+    "elementos": {
+      "titulo": "Qué se puede necesitar para preparar la barbacoa",
+      "pastillas": "Pastillas de encendido",
+      "cerillas": "Cerillas largas o mechero",
+      "pinzas": "Pinzas y espátula largas",
+      "guantes": "Guantes gruesos",
+      "cepillo": "Cepillo para la parrilla",
+      "bandejas": "Bandejas y platos",
+      "aluminio": "Papel de aluminio",
+      "cubo": "Cubo con agua, por seguridad"
+    },
+    "seguridad": {
+      "titulo": "Barbacoa segura",
+      "texto": "Siempre al aire libre: nunca se enciende carbón dentro del salón.\nNi gasolina ni otros líquidos inflamables.\nUna bandeja para la comida cruda y otra para la hecha."
     }
   },
   "musica": {

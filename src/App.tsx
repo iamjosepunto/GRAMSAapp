@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import DatosSolteros from './components/DatosSolteros'
 import EscenaAforo from './components/EscenaAforo'
 import EscenaBarbacoa from './components/EscenaBarbacoa'
+import EscenaCarbon from './components/EscenaCarbon'
 import EscenaChimenea from './components/EscenaChimenea'
 import EscenaBomba from './components/EscenaBomba'
 import EscenaBrindis from './components/EscenaBrindis'
@@ -16,6 +17,7 @@ import EscenaPiscina from './components/EscenaPiscina'
 import EscenaPista from './components/EscenaPista'
 import MaterialesChimenea from './components/MaterialesChimenea'
 import PanelFiesta from './components/PanelFiesta'
+import TablaMateriales from './components/TablaMateriales'
 import EscenaSolteros from './components/EscenaSolteros'
 import EscenaTransporte, { EscenaAparcamiento } from './components/EscenaTransporte'
 import MapaUbicacion from './components/MapaUbicacion'
@@ -1361,7 +1363,6 @@ function PantallaComida({ alContactar }: { alContactar: () => void }) {
         <Tarjeta titulo={t('comida.mesas.titulo')} texto={t('comida.mesas.texto')} fondo="bg-logo text-white" />
         <EscenaBarbacoa />
         <Tarjeta titulo={t('comida.barbacoa.titulo')} texto={t('comida.barbacoa.texto')} fondo="bg-cielo text-white" />
-        <Tarjeta titulo={t('comida.carbon.titulo')} texto={t('comida.carbon.texto')} fondo="bg-aviso text-aviso-letra" />
         <img
           src="/barbacoa.webp"
           alt={t('comida.foto')}
@@ -1369,7 +1370,15 @@ function PantallaComida({ alContactar }: { alContactar: () => void }) {
           height={900}
           loading="lazy"
           className="aspect-[3/2] w-full rounded-xl object-cover"
+          style={{ marginBottom: '4cqw' }}
         />
+        <EscenaCarbon />
+        <Tarjeta titulo={t('comida.carbon.titulo')} texto={t('comida.carbon.texto')} fondo="bg-aviso text-aviso-letra" />
+        <TablaMateriales
+          apartado="comida.elementos"
+          materiales={['pastillas', 'cerillas', 'pinzas', 'guantes', 'cepillo', 'bandejas', 'aluminio', 'cubo']}
+        />
+        <Tarjeta titulo={t('comida.seguridad.titulo')} texto={t('comida.seguridad.texto')} fondo="bg-enlace text-white" />
       </div>
     </Desplazable>
   )
