@@ -115,6 +115,17 @@ export default function EscenaBomba() {
         return <path key={i} d={`M${x} ${y(x)}L${x + 30} ${y(x + 30)}L${x + 15} ${y(x + 15) + 18}Z`} fill={BANDERINES[i % BANDERINES.length]} />
       })}
 
+      {/* Cartel de la estacion, que cambia con el dibujo */}
+      <rect x="6" y="-29" width="104" height="32" rx="7" fill="#7a28c9" stroke="#ffd21f" strokeWidth="3" />
+      <g fontSize="17" textAnchor="middle" letterSpacing="0.4" fill="#fff">
+        <text className="letra-invierno" x="58" y="-7">
+          {t('chimenea.bomba.invierno')}
+        </text>
+        <text className="letra-verano" x="58" y="-7">
+          {t('chimenea.bomba.verano')}
+        </text>
+      </g>
+
       {/* Cartel de la sala, encima de la guirnalda */}
       <rect x="163" y="-29" width="204" height="32" rx="7" fill="#7a28c9" stroke="#ffd21f" strokeWidth="3" />
       <text x="265" y="-6" textAnchor="middle" fontSize="19" letterSpacing="0.6" fill="#fff">

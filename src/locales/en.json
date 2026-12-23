@@ -325,8 +325,8 @@
     "saco": "CHARCOAL",
     "foto": "The barbecue at our place",
     "mesas": {
-      "titulo": "Food on tables",
-      "texto": "There will be food laid out on tables.\nThere will also be a barbecue.",
+      "titulo": "Food and drink on tables",
+      "texto": "There will be food and drink laid out on tables.\nThere will also be a barbecue.",
       "dibujo": "Animated drawing: a table seen from above with paella, pizza, salad, Spanish omelette, burgers, cake, watermelon and crisps. Dishes run out and full ones arrive"
     },
     "brindis": "Animated drawing: two people toasting with milkshakes while fruit falls",
@@ -358,7 +358,8 @@
     "seguridad": {
       "titulo": "A safe barbecue",
       "texto": "Always outdoors: charcoal is never lit inside the function room.\nNo petrol or other flammable liquids.\nOne tray for raw food and another for cooked food."
-    }
+    },
+    "bebidas": "Animated drawing: a drinks table; a jug fills a glass with orange juice, next to a lemonade dispenser, bottles of water on ice and fizzy drinks"
   },
   "musica": {
     "titulo": "Music and activities",
@@ -408,7 +409,9 @@
       "frio": "COOL",
       "dibujo": "Animated drawing: in winter it snows outside and the heat pump blows warm air; in summer the sun shines and it blows cool air. Three friends chat comfortably around a table",
       "foto": "The function room at our place, with the heat pump on the wall",
-      "sala": "FUNCTION ROOM"
+      "sala": "FUNCTION ROOM",
+      "invierno": "WINTER",
+      "verano": "SUMMER"
     },
     "invierno": {
       "titulo": "Winter events",

@@ -7,6 +7,7 @@ import EscenaAforo from './components/EscenaAforo'
 import EscenaBarbacoa from './components/EscenaBarbacoa'
 import EscenaCarbon from './components/EscenaCarbon'
 import EscenaChimenea from './components/EscenaChimenea'
+import EscenaBebidas from './components/EscenaBebidas'
 import EscenaBomba from './components/EscenaBomba'
 import EscenaBrindis from './components/EscenaBrindis'
 import EscenaDisfraces from './components/EscenaDisfraces'
@@ -1358,6 +1359,7 @@ function PantallaComida({ alContactar }: { alContactar: () => void }) {
       <div style={{ padding: '6cqw' }}>
         <TituloFijo>{t('comida.titulo')}</TituloFijo>
         <EscenaMesas />
+        <EscenaBebidas />
         <Tarjeta titulo={t('comida.entre.titulo')} texto={t('comida.entre.texto')} fondo="bg-enlace text-white" />
         <EscenaBrindis />
         <Tarjeta titulo={t('comida.mesas.titulo')} texto={t('comida.mesas.texto')} fondo="bg-logo text-white" />

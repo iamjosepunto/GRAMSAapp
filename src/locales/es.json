@@ -325,8 +325,8 @@
     "saco": "CARBÓN",
     "foto": "La barbacoa de nuestro local",
     "mesas": {
-      "titulo": "Comida en mesas",
-      "texto": "Habrá comida distribuida en mesas.\nTambién habrá barbacoa.",
+      "titulo": "Comida y bebida en mesas",
+      "texto": "Habrá comida y bebida distribuidas en mesas.\nTambién habrá barbacoa.",
       "dibujo": "Dibujo animado: una mesa vista desde arriba con paella, pizza, ensalada, tortilla, hamburguesas, tarta, sandía y patatas. Los platos se acaban y llegan otros llenos"
     },
     "brindis": "Dibujo animado: dos personas brindan con batidos mientras cae fruta",
@@ -358,7 +358,8 @@
     "seguridad": {
       "titulo": "Barbacoa segura",
       "texto": "Siempre al aire libre: nunca se enciende carbón dentro del salón.\nNi gasolina ni otros líquidos inflamables.\nUna bandeja para la comida cruda y otra para la hecha."
-    }
+    },
+    "bebidas": "Dibujo animado: una mesa con bebidas; una jarra llena un vaso de zumo de naranja, junto a un dispensador de limonada, botellas de agua con hielo y refrescos con burbujas"
   },
   "musica": {
     "titulo": "Música y actividades",
@@ -408,7 +409,9 @@
       "frio": "FRÍO",
       "dibujo": "Dibujo animado: en invierno nieva fuera y la bomba de calor da aire caliente; en verano luce el sol y da aire frío. Tres amigos charlan a gusto alrededor de una mesa",
       "foto": "El salón de actos de nuestro local, con la bomba de calor en la pared",
-      "sala": "SALÓN DE ACTOS"
+      "sala": "SALÓN DE ACTOS",
+      "invierno": "INVIERNO",
+      "verano": "VERANO"
     },
     "invierno": {
       "titulo": "Eventos de invierno",
