@@ -22,17 +22,17 @@
   "secciones": {
     "v0": "Inicio",
     "v1": "Nuestro objetivo",
-    "v2": "Solteros",
+    "v2": "Solteros heteros",
     "v3": "Eventos gratuitos",
-    "v4": "Aforo y paridad",
+    "v4": "Paridad y aforo",
     "v5": "Invierno y verano",
     "v6": "Comida y bebida",
     "v7": "Música y actividades",
     "v8": "Fotos local",
     "v9": "Ubicación local",
-    "v10": "Transporte",
+    "v10": "Transporte y parking",
     "v11": "Normas eventos",
-    "v12": "Equipo RRPP",
+    "v12": "Relaciones públicas",
     "v13": "Redes sociales",
     "v14": "Contacto y reserva"
   },
@@ -62,8 +62,8 @@
   "contacto": {
     "titulo": "Contacto y reserva",
     "turno": "Dinos el turno que eliges",
-    "manana": "Mañana",
-    "tarde": "Tarde",
+    "comida": "Comida",
+    "cena": "Cena",
     "abrir": "Contactar por Telegram",
     "cartel": "¡Pulsa aquí y apúntate!",
     "aviso": "Necesitas tener instalada la app Telegram para usar este servicio.",
@@ -196,7 +196,12 @@
     "titulo": "Próximo evento",
     "fecha": "Sábado\n23 de enero\n2027",
     "precio": "100% gratuito",
-    "texto": "Nuestro próximo evento será en nuestro local de Cabañas de la Sagra.\nHay dos turnos y tú eliges el que prefieras.\nCada turno dura 5 horas.",
+    "lista": {
+      "apuntate": "Apúntate lo antes posible",
+      "cual": "a la lista",
+      "motivo": "para poder entrar en nuestros eventos"
+    },
+    "texto": "Todos nuestros eventos se realizan en nuestro local de Cabañas de la Sagra.\nHay dos turnos (comida y cena) y tú eliges el que prefieras.\nCada turno (comida o cena) dura 5 horas.",
     "turnos": {
       "cabecera": [
         "Turno",
@@ -205,17 +210,21 @@
       ],
       "lista": [
         {
-          "nombre": "Mañana",
+          "nombre": "Comida",
           "empieza": "12:00",
           "termina": "17:00"
         },
         {
-          "nombre": "Tarde",
+          "nombre": "Cena",
           "empieza": "19:00",
           "termina": "00:00"
         }
       ],
-      "aviso": "Al apuntarte, dinos con antelación a qué turno quieres asistir."
+      "aviso": "Al apuntarte, dinos con antelación a qué turno (comida o cena) quieres asistir.",
+      "dos": {
+        "titulo": "¿Quieres asistir a los dos turnos de un mismo evento?",
+        "texto": "Si quieres asistir a los dos turnos (comida y cena), pregúntanos antes.\nDependerá de lo solicitado que esté cada turno (comida o cena).\nSi un día antes del evento quedan plazas libres en un turno (comida o cena), podrán ocuparlas personas del otro turno del mismo día."
+      }
     },
     "gratis": {
       "titulo": "Entrada gratuita",
@@ -226,8 +235,10 @@
       "texto": "Entre todos los asistentes aportaremos comida y bebida al evento.\nCada uno aportará lo que pueda."
     },
     "origen": "¡Puedes asistir seas de donde seas!",
+    "australia": "¡Aceptamos hasta personas de Australia!",
+    "canguro": "Dibujo animado: un canguro con una maleta y su cría en la bolsa avanza a saltos hacia La Sagra",
     "plan": {
-      "titulo": "El plan: 5 horas de música y diversión",
+      "titulo": "El plan: 5 horas de música y diversión por turno (comida o cena)",
       "fases": [
         {
           "nombre": "Bienvenida con música",
@@ -281,7 +292,7 @@
     }
   },
   "solteros": {
-    "titulo": "Solteros",
+    "titulo": "Solteros heteros",
     "dibujo": "Dibujo animado: un edificio de noche con una persona sola en cada ventana. Las ventanas se encienden y todas bajan a la plaza a bailar juntas",
     "quien": {
       "titulo": "¿Para quién son nuestros eventos?",
@@ -364,31 +375,46 @@
   "musica": {
     "titulo": "Música y actividades",
     "dj": "Dibujo animado: un DJ pincha música entre luces de colores, con los discos girando",
+    "hola": "¡Hola!",
+    "presentaciones": "Dibujo animado: los asistentes salen al escenario de uno en uno, saludan por el micrófono y cuentan algo de sí mismos mientras el público aplaude",
     "pista": "Dibujo animado: siete personas bailan en una pista con el suelo de luces, focos y una bola de espejos",
-    "limbo": "Dibujo animado: dos personas pasan por debajo de la barra del limbo echándose hacia atrás mientras el público baila",
-    "disfraces": "Dibujo animado: cinco personas bailan en un escenario disfrazadas de pirata, bruja, astronauta, abeja y vampiro",
+    "sillas": "Dibujo animado: cinco personas dan vueltas alrededor de cuatro sillas mientras suena la música; al parar, cuatro se sientan y una se queda de pie",
+    "cancion": "Dibujo animado: dos equipos escuchan una canción que sale de un altavoz y uno de ellos la acierta",
+    "estatuas": "Dibujo animado: cinco personas bailan y, cuando se para la música, se quedan quietas sobre un pedestal",
+    "mimica": "Dibujo animado: un hombre representa una película con gestos y su equipo adivina que es de un barco",
     "musica": {
       "titulo": "Música",
       "texto": "Nuestro equipo de relaciones públicas se encargará de preparar la música del evento.\nPuedes pedirnos con antelación la música que te guste."
     },
     "actividades": {
       "titulo": "Actividades",
-      "texto": "También preparará actividades divertidas.\nDos de ellas serán la pista de baile y la fiesta de disfraces.\nEstarán pensadas para fomentar la interacción entre los participantes."
+      "texto": "Nuestro equipo de relaciones públicas también preparará actividades divertidas.\nHabrá presentaciones, pista de baile y juegos para todos.\nEstarán pensadas para fomentar la interacción entre los participantes."
     },
     "nombres": {
+      "presentaciones": "Las presentaciones",
       "pista": "Pista de baile",
-      "limbo": "El limbo",
-      "disfraces": "Fiesta de disfraces"
+      "sillas": "El juego de las sillas",
+      "cancion": "Adivina la canción",
+      "estatuas": "Las estatuas",
+      "mimica": "Películas con mímica"
+    },
+    "explicacion": {
+      "presentaciones": "Cada asistente sube al escenario y se presenta.\nDice su nombre, de dónde viene y lo que le apetezca contar.\nAsí empezamos a conocernos todos.",
+      "pista": "Ponemos música y baila quien quiera.\nNo hace falta saber bailar.",
+      "sillas": "Hay una silla menos que jugadores.\nMientras suena la música, todos dan vueltas alrededor de las sillas.\nCuando la música para, cada uno se sienta en la primera que encuentre.\nQuien se queda de pie sale del juego, y se quita una silla.\nGana quien se siente en la última.",
+      "cancion": "Nos repartimos en equipos.\nSuenan unos segundos de una canción.\nEl equipo que antes diga el título se lleva el punto.",
+      "estatuas": "Todos bailan mientras suena la música.\nCuando la música para, hay que quedarse quieto como una estatua.\nQuien se mueva sale del juego.\nGana la última estatua que quede.",
+      "mimica": "Nos repartimos en equipos.\nUna persona representa una película con gestos, sin hablar.\nSu equipo tiene un minuto para adivinarla.\nDespués le toca al otro equipo."
     }
   },
   "aforo": {
-    "titulo": "Aforo y paridad",
+    "titulo": "Paridad y aforo",
     "dibujo": "Dibujo animado: hombres y mujeres van subiendo a un balancín hasta ser 20, diez a cada lado, y queda en equilibrio",
     "mujeres": "Mujeres",
     "hombres": "Hombres",
     "maximo": {
       "titulo": "Máximo 20 personas",
-      "texto": "A cada turno de 5 horas, de cada evento, pueden asistir un máximo de 20 personas."
+      "texto": "A cada turno de 5 horas (comida o cena), de cada evento, pueden asistir un máximo de 20 personas."
     },
     "paridad": {
       "titulo": "Mitad y mitad",
@@ -404,7 +430,7 @@
       "titulo": "Bomba de calor para invierno y verano",
       "cartel": "Bomba de calor",
       "apartado": "Para todo el año",
-      "texto": "El salón de actos dispone de una bomba de calor.\nEn invierno da calor.\nEn verano da frío.\nContribuye al confort de todo el salón.",
+      "texto": "El salón de actos de nuestro local dispone de una bomba de calor.\nEn invierno da calor.\nEn verano da frío.\nContribuye al confort de todo el salón.",
       "calor": "CALOR",
       "frio": "FRÍO",
       "dibujo": "Dibujo animado: en invierno nieva fuera y la bomba de calor da aire caliente; en verano luce el sol y da aire frío. Tres amigos charlan a gusto alrededor de una mesa",
@@ -427,7 +453,7 @@
       },
       "lena": {
         "titulo": "Leña y encendido",
-        "texto": "La leña la tienen que aportar los asistentes al evento.\nHacen falta unos 30 kilos de leña seca por cada turno de 5 horas.\nLos asistentes al evento también tienen que aportar el resto de los materiales para encender la chimenea."
+        "texto": "La leña la tienen que aportar los asistentes al evento.\nHacen falta unos 30 kilos de leña seca por cada turno de 5 horas (comida o cena).\nLos asistentes al evento también tienen que aportar el resto de los materiales para encender la chimenea."
       },
       "calidad": {
         "titulo": "Leña de calidad",
@@ -472,7 +498,7 @@
     }
   },
   "transporte": {
-    "titulo": "Transporte",
+    "titulo": "Transporte y parking",
     "dibujo": "Dibujo animado: un autobús entre Madrid y Toledo para en Cabañas de la Sagra y dos personas van andando hasta el local",
     "dibujoCoche": "Dibujo animado: los coches entran en el aparcamiento y sus conductores cruzan la calle hasta el local, que está enfrente",
     "aparcamiento": "Aparcamiento",

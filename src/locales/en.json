@@ -22,17 +22,17 @@
   "secciones": {
     "v0": "Home",
     "v1": "Our aim",
-    "v2": "Singles",
+    "v2": "Straight singles",
     "v3": "Free events",
-    "v4": "Capacity and balance",
+    "v4": "Balance and capacity",
     "v5": "Winter and summer",
     "v6": "Food and drink",
     "v7": "Music and activities",
     "v8": "Venue photos",
     "v9": "Venue location",
-    "v10": "Transport",
+    "v10": "Transport and parking",
     "v11": "Event rules",
-    "v12": "PR team",
+    "v12": "Public relations",
     "v13": "Social media",
     "v14": "Contact and booking"
   },
@@ -62,8 +62,8 @@
   "contacto": {
     "titulo": "Contact and booking",
     "turno": "Tell us the session you choose",
-    "manana": "Morning",
-    "tarde": "Evening",
+    "comida": "Lunch",
+    "cena": "Dinner",
     "abrir": "Contact us on Telegram",
     "cartel": "Tap here and sign up!",
     "aviso": "You need to have the Telegram app installed to use this service.",
@@ -196,7 +196,12 @@
     "titulo": "Next event",
     "fecha": "Saturday\n23 January\n2027",
     "precio": "100% free",
-    "texto": "Our next event will be at our place in Cabañas de la Sagra.\nThere are two sessions and you choose the one you prefer.\nEach session lasts 5 hours.",
+    "lista": {
+      "apuntate": "Join the list",
+      "cual": "as soon as possible",
+      "motivo": "so you can get into our events"
+    },
+    "texto": "All our events are held at our place in Cabañas de la Sagra.\nThere are two sessions (lunch and dinner) and you choose the one you prefer.\nEach session (lunch or dinner) lasts 5 hours.",
     "turnos": {
       "cabecera": [
         "Session",
@@ -205,17 +210,21 @@
       ],
       "lista": [
         {
-          "nombre": "Morning",
+          "nombre": "Lunch",
           "empieza": "12:00",
           "termina": "17:00"
         },
         {
-          "nombre": "Evening",
+          "nombre": "Dinner",
           "empieza": "19:00",
           "termina": "00:00"
         }
       ],
-      "aviso": "When you sign up, tell us in advance which session you want to attend."
+      "aviso": "When you sign up, tell us in advance which session (lunch or dinner) you want to attend.",
+      "dos": {
+        "titulo": "Would you like to attend both sessions of the same event?",
+        "texto": "If you want to attend both sessions (lunch and dinner), please ask us first.\nIt will depend on how much demand there is for each session (lunch or dinner).\nIf there are free places in a session (lunch or dinner) one day before the event, people from the other session on the same day can take them."
+      }
     },
     "gratis": {
       "titulo": "Free entry",
@@ -226,8 +235,10 @@
       "texto": "Everyone attending will help bring food and drink to the event.\nEach person will bring what they can."
     },
     "origen": "You can come wherever you are from!",
+    "australia": "We even welcome people from Australia!",
+    "canguro": "Animated drawing: a kangaroo with a suitcase and a joey in its pouch hops along towards La Sagra",
     "plan": {
-      "titulo": "The plan: 5 hours of music and fun",
+      "titulo": "The plan: 5 hours of music and fun per session (lunch or dinner)",
       "fases": [
         {
           "nombre": "Welcome with music",
@@ -281,7 +292,7 @@
     }
   },
   "solteros": {
-    "titulo": "Singles",
+    "titulo": "Straight singles",
     "dibujo": "Animated drawing: a building at night with one person alone in each window. The windows light up and everyone comes down to the square to dance together",
     "quien": {
       "titulo": "Who are our events for?",
@@ -364,31 +375,46 @@
   "musica": {
     "titulo": "Music and activities",
     "dj": "Animated drawing: a DJ plays music among coloured lights, with the records spinning",
+    "hola": "Hello!",
+    "presentaciones": "Animated drawing: people attending come up on stage one by one, say hello into the microphone and share something about themselves while the audience claps",
     "pista": "Animated drawing: seven people dance on a light-up floor with spotlights and a mirror ball",
-    "limbo": "Animated drawing: two people lean back to pass under the limbo bar while the audience dances",
-    "disfraces": "Animated drawing: five people dance on a stage dressed as a pirate, a witch, an astronaut, a bee and a vampire",
+    "sillas": "Animated drawing: five people walk around four chairs while the music plays; when it stops, four sit down and one is left standing",
+    "cancion": "Animated drawing: two teams listen to a song from a speaker and one of them guesses it",
+    "estatuas": "Animated drawing: five people dance and, when the music stops, they stand still on a pedestal",
+    "mimica": "Animated drawing: a man acts out a film with gestures and his team guesses that it is about a boat",
     "musica": {
       "titulo": "Music",
       "texto": "Our public relations team will take care of the music for the event.\nYou can ask us in advance for the music you like."
     },
     "actividades": {
       "titulo": "Activities",
-      "texto": "They will also prepare fun activities.\nTwo of them will be the dance floor and the fancy dress party.\nThese are designed to get participants interacting with each other."
+      "texto": "Our public relations team will also prepare fun activities.\nThere will be introductions, a dance floor and games for everyone.\nThese are designed to get participants interacting with each other."
     },
     "nombres": {
+      "presentaciones": "Introductions",
       "pista": "Dance floor",
-      "limbo": "Limbo",
-      "disfraces": "Fancy dress party"
+      "sillas": "Musical chairs",
+      "cancion": "Guess the song",
+      "estatuas": "Musical statues",
+      "mimica": "Film charades"
+    },
+    "explicacion": {
+      "presentaciones": "Everyone attending goes up on stage and introduces themselves.\nThey say their name, where they are from and anything they feel like sharing.\nThat is how we all start getting to know each other.",
+      "pista": "We play music and anyone who wants to can dance.\nYou do not need to know how to dance.",
+      "sillas": "There is one chair fewer than there are players.\nWhile the music plays, everyone walks around the chairs.\nWhen the music stops, each person sits on the first chair they find.\nWhoever is left standing is out, and one chair is removed.\nThe one who sits on the last chair wins.",
+      "cancion": "We split into teams.\nA few seconds of a song are played.\nThe first team to say the title gets the point.",
+      "estatuas": "Everyone dances while the music plays.\nWhen the music stops, you have to stay as still as a statue.\nAnyone who moves is out.\nThe last statue left wins.",
+      "mimica": "We split into teams.\nOne person acts out a film with gestures, without speaking.\nTheir team has one minute to guess it.\nThen it is the other team’s turn."
     }
   },
   "aforo": {
-    "titulo": "Capacity and balance",
+    "titulo": "Balance and capacity",
     "dibujo": "Animated drawing: men and women step onto a seesaw until there are 20, ten on each side, and it balances",
     "mujeres": "Women",
     "hombres": "Men",
     "maximo": {
       "titulo": "20 people at most",
-      "texto": "Each 5-hour session of each event is open to a maximum of 20 people."
+      "texto": "Each 5-hour session (lunch or dinner) of each event is open to a maximum of 20 people."
     },
     "paridad": {
       "titulo": "Half and half",
@@ -404,7 +430,7 @@
       "titulo": "Heat pump for winter and summer",
       "cartel": "Heat pump",
       "apartado": "All year round",
-      "texto": "The function room has a heat pump.\nIn winter it heats.\nIn summer it cools.\nIt helps keep the whole room comfortable.",
+      "texto": "The function room at our place has a heat pump.\nIn winter it heats.\nIn summer it cools.\nIt helps keep the whole room comfortable.",
       "calor": "HEAT",
       "frio": "COOL",
       "dibujo": "Animated drawing: in winter it snows outside and the heat pump blows warm air; in summer the sun shines and it blows cool air. Three friends chat comfortably around a table",
@@ -427,7 +453,7 @@
       },
       "lena": {
         "titulo": "Firewood and lighting",
-        "texto": "The people attending the event must bring the firewood.\nAbout 30 kilos of dry firewood are needed for each 5-hour session.\nThe people attending the event must also bring everything else needed to light the fireplace."
+        "texto": "The people attending the event must bring the firewood.\nAbout 30 kilos of dry firewood are needed for each 5-hour session (lunch or dinner).\nThe people attending the event must also bring everything else needed to light the fireplace."
       },
       "calidad": {
         "titulo": "Good firewood",
@@ -472,7 +498,7 @@
     }
   },
   "transporte": {
-    "titulo": "Transport",
+    "titulo": "Transport and parking",
     "dibujo": "Animated drawing: a bus between Madrid and Toledo stops in Cabañas de la Sagra and two people walk to our place",
     "dibujoCoche": "Animated drawing: cars pull into the car park and their drivers cross the street to our place, which is opposite",
     "aparcamiento": "Car park",

@@ -5,13 +5,12 @@ import { useTranslation } from 'react-i18next'
 import DatosSolteros from './components/DatosSolteros'
 import EscenaAforo from './components/EscenaAforo'
 import EscenaBarbacoa from './components/EscenaBarbacoa'
+import EscenaCanguro from './components/EscenaCanguro'
 import EscenaCarbon from './components/EscenaCarbon'
 import EscenaChimenea from './components/EscenaChimenea'
 import EscenaBebidas from './components/EscenaBebidas'
 import EscenaBomba from './components/EscenaBomba'
 import EscenaBrindis from './components/EscenaBrindis'
-import EscenaDisfraces from './components/EscenaDisfraces'
-import EscenaLimbo from './components/EscenaLimbo'
 import EscenaMesas from './components/EscenaMesas'
 import EscenaMusica from './components/EscenaMusica'
 import EscenaPiscina from './components/EscenaPiscina'
@@ -20,6 +19,7 @@ import MaterialesChimenea from './components/MaterialesChimenea'
 import PanelFiesta from './components/PanelFiesta'
 import TablaMateriales from './components/TablaMateriales'
 import EscenaSolteros from './components/EscenaSolteros'
+import { EscenaCancion, EscenaEstatuas, EscenaMimica, EscenaPresentaciones, EscenaSillas } from './components/EscenasJuegos'
 import EscenaTransporte, { EscenaAparcamiento } from './components/EscenaTransporte'
 import MapaUbicacion from './components/MapaUbicacion'
 import LanguageSwitcher from './components/LanguageSwitcher'
@@ -91,8 +91,9 @@ const CONTACTO = SLUGS.en.indexOf('contact')
 const TRANSPORTE = SLUGS.en.indexOf('transport')
 const COMIDA = SLUGS.en.indexOf('food-and-drink')
 const MUSICA = SLUGS.en.indexOf('music-and-activities')
+const EQUIPO = SLUGS.en.indexOf('team')
 // Entradas del menu que son dos palabras unidas por una «y»
-const CON_NEXO = [SLUGS.en.indexOf('capacity'), SLUGS.en.indexOf('winter-and-summer'), COMIDA, MUSICA, CONTACTO]
+const CON_NEXO = [SLUGS.en.indexOf('capacity'), SLUGS.en.indexOf('winter-and-summer'), COMIDA, MUSICA, TRANSPORTE, CONTACTO]
 
 // Separacion del menu con el borde izquierdo de la pantalla, en movil
 const MARGEN_MENU = 5
@@ -1042,14 +1043,14 @@ function EligeTurno() {
             </g>
             <circle r="9.5" fill="#ff9a1f" />
           </svg>
-          {t('contacto.manana')}
+          {t('contacto.comida')}
         </span>
         <span className={`${mitad} text-white`} style={{ ...caja, background: 'linear-gradient(120deg, #7a28c9, #2b1f78)' }}>
           <svg viewBox="-20 -20 40 40" aria-hidden="true" className="flex-none" style={{ width: '8.5cqw' }}>
             <path d="M4-15A15 15 0 1 0 14 7 12.5 12.5 0 0 1 4-15Z" fill="#ffd21f" />
             <path className="estrella-luce" d="M12-15l1.5 3.5 3.5 1.5-3.5 1.5L12-5l-1.5-3.5L7-10l3.5-1.5Z" fill="#fff" />
           </svg>
-          {t('contacto.tarde')}
+          {t('contacto.cena')}
         </span>
       </div>
     </div>
@@ -1168,7 +1169,8 @@ function NuestroLocal() {
 }
 
 // Pantalla de la seccion de eventos: el proximo evento con su fecha
-// Tabla de turnos del evento: hay que avisar de antemano a cual se quiere asistir
+// Tabla de turnos del evento: hay que avisar de antemano a cual se quiere asistir y
+// preguntar antes si se quieren los dos
 function Turnos() {
   const { t } = useTranslation()
   const cabecera = t('eventos.turnos.cabecera', { returnObjects: true }) as string[]
@@ -1210,12 +1212,10 @@ function Turnos() {
           </tbody>
         </table>
       </div>
-      <p
-        className="font-bold text-ink"
-        style={{ fontSize: '6.2cqw', lineHeight: 1.45, marginTop: '4cqw' }}
-      >
-        {t('eventos.turnos.aviso')}
-      </p>
+      <ul className="font-bold text-ink" style={{ fontSize: '6.2cqw', lineHeight: 1.45, margin: '4cqw 0' }}>
+        <Punto>{t('eventos.turnos.aviso')}</Punto>
+      </ul>
+      <Tarjeta titulo={t('eventos.turnos.dos.titulo')} texto={t('eventos.turnos.dos.texto')} fondo="bg-enlace text-white" />
     </div>
   )
 }
@@ -1251,6 +1251,25 @@ function CartelNeon({ titulo, fecha, precio }: { titulo: string; fecha: string; 
   )
 }
 
+// Segundo cartel de neon: hay que apuntarse cuanto antes a la lista. Cada parte de la
+// frase es un tubo de un color
+function CartelLista() {
+  const { t } = useTranslation()
+  return (
+    <p className="neon rounded-2xl text-center font-mono uppercase" style={{ padding: '5cqw 1.5cqw', marginBottom: '5cqw' }}>
+      <span className="neon-rosa block" style={{ fontSize: '7.4cqw', lineHeight: 1.25 }}>
+        {t('eventos.lista.apuntate')}
+      </span>{' '}
+      <span className="neon-azul block" style={{ fontSize: '7.4cqw', lineHeight: 1.25, marginTop: '2cqw' }}>
+        {t('eventos.lista.cual')}
+      </span>{' '}
+      <span className="neon-verde block" style={{ fontSize: '6.4cqw', lineHeight: 1.3, marginTop: '2cqw' }}>
+        {t('eventos.lista.motivo')}
+      </span>
+    </p>
+  )
+}
+
 function PantallaEventos({ alContactar }: { alContactar: () => void }) {
   const { t } = useTranslation()
   // El texto espera a que la imagen este descargada
@@ -1270,6 +1289,7 @@ function PantallaEventos({ alContactar }: { alContactar: () => void }) {
         {lista && (
           <>
             <CartelNeon titulo={t('eventos.titulo')} fecha={t('eventos.fecha')} precio={t('eventos.precio')} />
+            <CartelLista />
             <Aviso alContactar={alContactar} />
             <Tarjeta titulo={t('eventos.gratis.titulo')} texto={t('eventos.gratis.texto')} fondo="bg-enlace text-white" />
             <Tarjeta titulo={t('eventos.comida.titulo')} texto={t('eventos.comida.texto')} fondo="bg-cielo text-white" />
@@ -1277,12 +1297,14 @@ function PantallaEventos({ alContactar }: { alContactar: () => void }) {
               <Lineas texto={t('eventos.texto')} />
             </div>
             <Turnos />
-            <p
+            <div
               className="rounded-xl text-center font-bold text-ink"
-              style={{ background: '#ffb700', fontSize: '6.4cqw', lineHeight: 1.3, padding: '3cqw 4cqw', marginTop: '5cqw' }}
+              style={{ background: '#ffb700', fontSize: '6.4cqw', lineHeight: 1.3, padding: '3cqw 4cqw 4cqw', marginTop: '5cqw' }}
             >
-              {t('eventos.origen')}
-            </p>
+              <p>{t('eventos.origen')}</p>
+              <p style={{ margin: '2cqw 0 3cqw' }}>{t('eventos.australia')}</p>
+              <EscenaCanguro />
+            </div>
             <PlanEvento />
             <NuestroLocal />
             <div
@@ -1319,12 +1341,14 @@ function PantallaSolteros({ alContactar }: { alContactar: () => void }) {
   )
 }
 
-// Pantalla de aforo: cuantas personas caben y como se reparten
-// Cada actividad con su dibujo, en el orden en que se ven
+// Cada actividad con su dibujo y el color de su explicacion, en el orden en que se ven
 const ACTIVIDADES = [
-  { clave: 'pista', Escena: EscenaPista },
-  { clave: 'limbo', Escena: EscenaLimbo },
-  { clave: 'disfraces', Escena: EscenaDisfraces }
+  { clave: 'presentaciones', Escena: EscenaPresentaciones, fondo: 'bg-cielo text-white' },
+  { clave: 'pista', Escena: EscenaPista, fondo: 'bg-enlace text-white' },
+  { clave: 'sillas', Escena: EscenaSillas, fondo: 'bg-aviso text-aviso-letra' },
+  { clave: 'cancion', Escena: EscenaCancion, fondo: 'bg-cielo text-white' },
+  { clave: 'estatuas', Escena: EscenaEstatuas, fondo: 'bg-enlace text-white' },
+  { clave: 'mimica', Escena: EscenaMimica, fondo: 'bg-aviso text-aviso-letra' }
 ]
 
 // Pantalla de musica y actividades: de las dos se ocupa el equipo de relaciones publicas
@@ -1338,12 +1362,18 @@ function PantallaMusica({ alContactar }: { alContactar: () => void }) {
         <EscenaMusica />
         <Tarjeta titulo={t('musica.musica.titulo')} texto={t('musica.musica.texto')} fondo="bg-enlace text-white" />
         <Tarjeta titulo={t('musica.actividades.titulo')} texto={t('musica.actividades.texto')} fondo="bg-cielo text-white" />
-        {ACTIVIDADES.map(({ clave, Escena }) => (
+        {ACTIVIDADES.map(({ clave, Escena, fondo }) => (
           <section key={clave} style={{ marginTop: '6cqw' }}>
             <h3 className="font-bold text-crema" style={{ fontSize: '6.8cqw', lineHeight: 1.3, marginBottom: '2cqw' }}>
               {t(`musica.nombres.${clave}`)}
             </h3>
             <Escena />
+            <div
+              className={`rounded-xl ${fondo}`}
+              style={{ padding: '3cqw 4cqw', marginTop: '3cqw', fontSize: '5.7cqw', lineHeight: 1.4 }}
+            >
+              <Lineas texto={t(`musica.explicacion.${clave}`)} />
+            </div>
           </section>
         ))}
       </div>
@@ -1386,6 +1416,7 @@ function PantallaComida({ alContactar }: { alContactar: () => void }) {
   )
 }
 
+// Pantalla de paridad y aforo: primero como se reparten las personas y despues cuantas caben
 function PantallaAforo({ alContactar }: { alContactar: () => void }) {
   const { t } = useTranslation()
 
@@ -1394,9 +1425,9 @@ function PantallaAforo({ alContactar }: { alContactar: () => void }) {
       <div style={{ padding: '6cqw' }}>
         <TituloFijo>{t('aforo.titulo')}</TituloFijo>
         <EscenaAforo />
-        <Tarjeta titulo={t('aforo.maximo.titulo')} texto={t('aforo.maximo.texto')} fondo="bg-enlace text-white" />
-        <Tarjeta titulo={t('aforo.paridad.titulo')} texto={t('aforo.paridad.texto')} fondo="bg-cielo text-white" />
-        <Tarjeta titulo={t('aforo.garantia.titulo')} texto={t('aforo.garantia.texto')} fondo="bg-aviso text-aviso-letra" />
+        <Tarjeta titulo={t('aforo.paridad.titulo')} texto={t('aforo.paridad.texto')} fondo="bg-enlace text-white" />
+        <Tarjeta titulo={t('aforo.garantia.titulo')} texto={t('aforo.garantia.texto')} fondo="bg-cielo text-white" />
+        <Tarjeta titulo={t('aforo.maximo.titulo')} texto={t('aforo.maximo.texto')} fondo="bg-aviso text-aviso-letra" />
       </div>
     </Desplazable>
   )
@@ -2260,13 +2291,13 @@ export default function App() {
                   className={[
                     'min-w-0 hyphens-manual',
                     // Una palabra de nueve letras cabe apretando el espaciado, sin tocar la letra
-                    i !== TRANSPORTE && i !== MUSICA && /\S{9}/.test(t(`secciones.v${i}`)) ? '-tracking-[0.07em] sm:tracking-[0.08em]' : '',
-                    // Transporte tiene diez letras: en el movil va en diagonal, en una sola linea
+                    i !== MUSICA && i !== EQUIPO && i !== TRANSPORTE && /\S{9}/.test(t(`secciones.v${i}`)) ? '-tracking-[0.07em] sm:tracking-[0.08em]' : '',
                     // Actividades tiene once: va recta, con la letra algo menor
+                    // Relaciones y Transporte tienen diez: con la letra un poco menor
                     // En el ordenador, las de diecinueve letras o mas van sin aire extra para caber en una linea
                     i !== MUSICA && t(`secciones.v${i}`).length > 18 ? 'sm:whitespace-nowrap sm:tracking-normal' : '',
                     i === MUSICA ? 'text-[0.8em] -tracking-[0.05em] sm:text-[1em] sm:tracking-normal' : '',
-                    i === TRANSPORTE ? 'menu-diagonal text-[0.84em] -tracking-[0.05em] sm:text-[1em] sm:tracking-[0.08em]' : ''
+                    i === EQUIPO || i === TRANSPORTE ? 'text-[0.88em] -tracking-[0.05em] sm:text-[1em] sm:tracking-normal' : ''
                   ].join(' ')}
                 >
                   {abreSubmenu(i) ? `${t(`secciones.v${i}`)} >>` : CON_NEXO.includes(i) ? sinNexo(t(`secciones.v${i}`)) : t(`secciones.v${i}`)}
