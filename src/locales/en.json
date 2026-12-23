@@ -25,15 +25,16 @@
     "v2": "Singles",
     "v3": "Free events",
     "v4": "Capacity and balance",
-    "v5": "Food and drink",
-    "v6": "Music and activities",
-    "v7": "Venue photos",
-    "v8": "Venue location",
-    "v9": "Transport",
-    "v10": "Event rules",
-    "v11": "PR team",
-    "v12": "Social media",
-    "v13": "Contact and booking"
+    "v5": "Winter and summer",
+    "v6": "Food and drink",
+    "v7": "Music and activities",
+    "v8": "Venue photos",
+    "v9": "Venue location",
+    "v10": "Transport",
+    "v11": "Event rules",
+    "v12": "PR team",
+    "v13": "Social media",
+    "v14": "Contact and booking"
   },
   "aviso": {
     "titulo": "Private event",
@@ -191,6 +192,7 @@
     "texto": "Very soon we will also announce our events on these pages:"
   },
   "eventos": {
+    "encabezado": "100% free events",
     "titulo": "Next event",
     "fecha": "Saturday\n23 January\n2027",
     "precio": "100% free",
@@ -349,7 +351,7 @@
     "disfraces": "Animated drawing: five people dance on a stage dressed as a pirate, a witch, an astronaut, a bee and a vampire",
     "musica": {
       "titulo": "Music",
-      "texto": "Our public relations team will take care of the music for the event."
+      "texto": "Our public relations team will take care of the music for the event.\nYou can ask us in advance for the music you like."
     },
     "actividades": {
       "titulo": "Activities",
@@ -377,6 +379,76 @@
     "garantia": {
       "titulo": "No guarantee",
       "texto": "We will do our best to reach that balance, but we cannot guarantee it."
+    }
+  },
+  "chimenea": {
+    "bomba": {
+      "titulo": "Heat pump for winter and summer",
+      "cartel": "Heat pump",
+      "apartado": "All year round",
+      "texto": "The function room has a heat pump.\nIn winter it heats.\nIn summer it cools.\nIt helps keep the whole room comfortable.",
+      "calor": "HEAT",
+      "frio": "COOL",
+      "dibujo": "Animated drawing: in winter it snows outside and the heat pump blows warm air; in summer the sun shines and it blows cool air. Three friends chat comfortably around a table",
+      "foto": "The function room at our place, with the heat pump on the wall",
+      "sala": "FUNCTION ROOM"
+    },
+    "invierno": {
+      "titulo": "Winter events",
+      "dibujo": "Animated drawing: two friends shiver on the sofa in the hall, the fire flares up, the thermometer rises and the heat reaches the whole room",
+      "foto": "Brick fireplace with a wooden mantelpiece",
+      "salon": {
+        "titulo": "A warm, cosy function room",
+        "texto": "The function room at our place also has a fireplace."
+      },
+      "calor": {
+        "titulo": "Fast heat",
+        "texto": "It quickly gives off a great deal of heat.\nThe heat reaches the whole function room."
+      },
+      "lena": {
+        "titulo": "Firewood and lighting",
+        "texto": "The people attending the event must bring the firewood.\nAbout 30 kilos of dry firewood are needed for each 5-hour session.\nThe people attending the event must also bring everything else needed to light the fireplace."
+      },
+      "calidad": {
+        "titulo": "Good firewood",
+        "texto": "We recommend good dry firewood: holm oak, olive, oak or almond.\nIt is best when very dry: it lights sooner and gives off less smoke.",
+        "dibujo": "Drawing: a pile of holm oak logs with a sign",
+        "letrero": "HOLM OAK\nFIREWOOD"
+      },
+      "materiales": {
+        "titulo": "What you may need to light the fireplace",
+        "astillas": "Kindling and thin sticks",
+        "pinas": "Dry pine cones",
+        "pastillas": "Firelighters",
+        "papel": "Newspaper",
+        "cerillas": "Long matches or a lighter",
+        "guantes": "Thick gloves"
+      },
+      "cuidado": {
+        "titulo": "What not to use",
+        "texto": "No petrol or other flammable liquids.\nNo painted, varnished or treated wood."
+      }
+    },
+    "verano": {
+      "titulo": "Summer events",
+      "dibujo": "Animated drawing: a man floats in the pool on a rubber ring, another jumps into the water with a splash, and a woman sunbathes on a lounger with a juice",
+      "piscina": {
+        "titulo": "Pool",
+        "texto": "Our place has an outdoor pool."
+      },
+      "alrededor": {
+        "titulo": "By the pool",
+        "texto": "Artificial grass.\nSun loungers.\nCorners to sit and talk."
+      },
+      "fotos": {
+        "dia": "The pool at our place in the daytime",
+        "noche": "The pool at our place at night with the lights on",
+        "rincon": "Corner with artificial grass and seats by the pool"
+      },
+      "limpia": {
+        "titulo": "Clean and ready",
+        "texto": "The pool is already clean and properly treated.\nThe GRAMSA.app team takes care of that."
+      }
     }
   },
   "transporte": {

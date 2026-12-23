@@ -5,12 +5,16 @@ import { useTranslation } from 'react-i18next'
 import DatosSolteros from './components/DatosSolteros'
 import EscenaAforo from './components/EscenaAforo'
 import EscenaBarbacoa from './components/EscenaBarbacoa'
+import EscenaChimenea from './components/EscenaChimenea'
+import EscenaBomba from './components/EscenaBomba'
 import EscenaBrindis from './components/EscenaBrindis'
 import EscenaDisfraces from './components/EscenaDisfraces'
 import EscenaLimbo from './components/EscenaLimbo'
 import EscenaMesas from './components/EscenaMesas'
 import EscenaMusica from './components/EscenaMusica'
+import EscenaPiscina from './components/EscenaPiscina'
 import EscenaPista from './components/EscenaPista'
+import MaterialesChimenea from './components/MaterialesChimenea'
 import PanelFiesta from './components/PanelFiesta'
 import EscenaSolteros from './components/EscenaSolteros'
 import EscenaTransporte, { EscenaAparcamiento } from './components/EscenaTransporte'
@@ -85,7 +89,7 @@ const TRANSPORTE = SLUGS.en.indexOf('transport')
 const COMIDA = SLUGS.en.indexOf('food-and-drink')
 const MUSICA = SLUGS.en.indexOf('music-and-activities')
 // Entradas del menu que son dos palabras unidas por una «y»
-const CON_NEXO = [SLUGS.en.indexOf('capacity'), COMIDA, MUSICA, CONTACTO]
+const CON_NEXO = [SLUGS.en.indexOf('capacity'), SLUGS.en.indexOf('winter-and-summer'), COMIDA, MUSICA, CONTACTO]
 
 // Separacion del menu con el borde izquierdo de la pantalla, en movil
 const MARGEN_MENU = 5
@@ -1251,7 +1255,7 @@ function PantallaEventos({ alContactar }: { alContactar: () => void }) {
 
   return (
     <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
-      <TituloFijo suelto>{t('secciones.v3')}</TituloFijo>
+      <TituloFijo suelto>{t('eventos.encabezado')}</TituloFijo>
       <ImagenConAro
         src="/baile.webp"
         animada="/baile-animado.webp"
@@ -1382,6 +1386,142 @@ function PantallaAforo({ alContactar }: { alContactar: () => void }) {
         <Tarjeta titulo={t('aforo.maximo.titulo')} texto={t('aforo.maximo.texto')} fondo="bg-enlace text-white" />
         <Tarjeta titulo={t('aforo.paridad.titulo')} texto={t('aforo.paridad.texto')} fondo="bg-cielo text-white" />
         <Tarjeta titulo={t('aforo.garantia.titulo')} texto={t('aforo.garantia.texto')} fondo="bg-aviso text-aviso-letra" />
+      </div>
+    </Desplazable>
+  )
+}
+
+// Fotos de la piscina: se ven enteras, cada una con su proporcion
+const FOTOS_VERANO = {
+  dia: { src: '/foto-15.webp', ancho: 1200, alto: 798 },
+  noche: { src: '/foto-05.webp', ancho: 1200, alto: 618 },
+  rincon: { src: '/foto-14.webp', ancho: 1200, alto: 621 }
+}
+
+function FotoVerano({ src, ancho, alto, alt }: { src: string; ancho: number; alto: number; alt: string }) {
+  return (
+    <img
+      src={src}
+      alt={alt}
+      width={ancho}
+      height={alto}
+      loading="lazy"
+      className="block h-auto w-full rounded-xl"
+      style={{ marginBottom: '4cqw' }}
+    />
+  )
+}
+
+// Titulo de estacion: el texto y, a su derecha, el simbolo del invierno, el del verano o
+// los dos, algo menores y uno encima del otro
+function TituloEstacion({ simbolos, children }: { simbolos: ReactNode[]; children: ReactNode }) {
+  const lado = simbolos.length > 1 ? '1.35em' : '1.75em'
+  return (
+    <span className="flex items-center justify-between gap-[0.3em]">
+      <span className="min-w-0">{children}</span>
+      <span className="flex flex-none flex-col gap-[0.2em]">
+        {simbolos.map((simbolo, i) => (
+          <svg key={i} viewBox="-24 -24 48 48" aria-hidden="true" style={{ width: lado, height: lado }}>
+            {simbolo}
+          </svg>
+        ))}
+      </span>
+    </span>
+  )
+}
+
+const COPO = (
+  <g className="sol-gira" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+    {[0, 60, 120, 180, 240, 300].map((giro) => (
+      <path key={giro} d="M0 0V-21M-6 -19L0 -13L6 -19M-5 -11L0 -6L5 -11" transform={`rotate(${giro})`} />
+    ))}
+  </g>
+)
+
+const SOL = (
+  <>
+    <g className="sol-gira" fill="#ffb700">
+      {Array.from({ length: 10 }, (_, i) => (
+        <path key={i} d="M-3.4 -14.5L0 -23L3.4 -14.5Z" transform={`rotate(${i * 36})`} />
+      ))}
+    </g>
+    <circle r="12.5" fill="#ffd21f" />
+  </>
+)
+
+// Pantalla de invierno y verano, con la chimenea y la piscina: que ofrece el local en invierno y en verano
+function PantallaChimenea({ alContactar }: { alContactar: () => void }) {
+  const { t } = useTranslation()
+
+  return (
+    <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
+      <div style={{ padding: '6cqw' }}>
+        <section>
+          <TituloFijo>
+            <TituloEstacion simbolos={[COPO, SOL]}>{t('chimenea.bomba.titulo')}</TituloEstacion>
+          </TituloFijo>
+          <EscenaBomba />
+          <Tarjeta titulo={t('chimenea.bomba.apartado')} texto={t('chimenea.bomba.texto')} fondo="bg-enlace text-white" />
+          {/* El aparato sale pequeno en la foto: lo senalan un circulo, una flecha y un cartel */}
+          <div className="relative">
+            <img
+              src="/bomba.webp"
+              alt={t('chimenea.bomba.foto')}
+              width={900}
+              height={600}
+              loading="lazy"
+              className="block aspect-[3/2] w-full rounded-xl object-cover"
+            />
+            <svg viewBox="0 0 900 600" aria-hidden="true" className="absolute inset-0 h-full w-full" strokeLinecap="round" strokeLinejoin="round" fill="none">
+              {[
+                { color: '#43203f', grosor: 26 },
+                { color: '#ffb700', grosor: 15 }
+              ].map(({ color, grosor }) => (
+                <g key={color} stroke={color} strokeWidth={grosor}>
+                  <ellipse cx="432" cy="171" rx="86" ry="63" />
+                  <path className="flecha-senala" d="M432 432V282M386 328L432 282L478 328" />
+                </g>
+              ))}
+            </svg>
+            <p aria-hidden="true" className="cartel-foto rounded-lg border-2 border-aviso-letra bg-aviso text-center font-bold uppercase text-aviso-letra">
+              {t('chimenea.bomba.cartel')}
+            </p>
+          </div>
+        </section>
+        <section style={{ marginTop: '7cqw' }}>
+          <TituloFijo>
+            <TituloEstacion simbolos={[COPO]}>{t('chimenea.invierno.titulo')}</TituloEstacion>
+          </TituloFijo>
+          <EscenaChimenea />
+          <Tarjeta titulo={t('chimenea.invierno.salon.titulo')} texto={t('chimenea.invierno.salon.texto')} fondo="bg-enlace text-white" />
+          <img
+            src="/chimenea.webp"
+            alt={t('chimenea.invierno.foto')}
+            width={900}
+            height={900}
+            loading="lazy"
+            className="aspect-square w-full rounded-xl object-cover"
+            style={{ marginBottom: '4cqw' }}
+          />
+          <Tarjeta titulo={t('chimenea.invierno.calor.titulo')} texto={t('chimenea.invierno.calor.texto')} fondo="bg-aviso text-aviso-letra" />
+          <Tarjeta titulo={t('chimenea.invierno.lena.titulo')} texto={t('chimenea.invierno.lena.texto')} fondo="bg-cielo text-white" />
+          <MaterialesChimenea
+            calidad={<Tarjeta titulo={t('chimenea.invierno.calidad.titulo')} texto={t('chimenea.invierno.calidad.texto')} fondo="bg-enlace text-white" />}
+            cuidado={<Tarjeta titulo={t('chimenea.invierno.cuidado.titulo')} texto={t('chimenea.invierno.cuidado.texto')} fondo="bg-aviso text-aviso-letra" />}
+          />
+        </section>
+        <section style={{ marginTop: '7cqw' }}>
+          <TituloFijo>
+            <TituloEstacion simbolos={[SOL]}>{t('chimenea.verano.titulo')}</TituloEstacion>
+          </TituloFijo>
+          <EscenaPiscina />
+          <Tarjeta titulo={t('chimenea.verano.piscina.titulo')} texto={t('chimenea.verano.piscina.texto')} fondo="bg-cielo text-white" />
+          <Tarjeta titulo={t('chimenea.verano.limpia.titulo')} texto={t('chimenea.verano.limpia.texto')} fondo="bg-aviso text-aviso-letra" />
+          <FotoVerano {...FOTOS_VERANO.dia} alt={t('chimenea.verano.fotos.dia')} />
+          <FotoVerano {...FOTOS_VERANO.noche} alt={t('chimenea.verano.fotos.noche')} />
+          <Tarjeta titulo={t('chimenea.verano.alrededor.titulo')} texto={t('chimenea.verano.alrededor.texto')} fondo="bg-enlace text-white" />
+          <FotoVerano {...FOTOS_VERANO.rincon} alt={t('chimenea.verano.fotos.rincon')} />
+        </section>
       </div>
     </Desplazable>
   )
@@ -2014,6 +2154,7 @@ export default function App() {
   const enComida = SLUGS.en[seccion] === 'food-and-drink' && subActiva === null
   const enMusica = SLUGS.en[seccion] === 'music-and-activities' && subActiva === null
   const enAforo = SLUGS.en[seccion] === 'capacity' && subActiva === null
+  const enChimenea = SLUGS.en[seccion] === 'winter-and-summer' && subActiva === null
   // Transporte tampoco tiene subrutas
   const enTransporte = SLUGS.en[seccion] === 'transport' && subActiva === null
   // Normas tampoco tiene subrutas
@@ -2168,6 +2309,7 @@ export default function App() {
         {!conEscena && !sinMedia && enComida && <PantallaComida alContactar={irAContacto} />}
         {!conEscena && !sinMedia && enMusica && <PantallaMusica alContactar={irAContacto} />}
         {!conEscena && !sinMedia && enAforo && <PantallaAforo alContactar={irAContacto} />}
+        {!conEscena && !sinMedia && enChimenea && <PantallaChimenea alContactar={irAContacto} />}
 
         {!conEscena && !sinMedia && enTransporte && <PantallaTransporte alContactar={irAContacto} />}
 

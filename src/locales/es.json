@@ -25,15 +25,16 @@
     "v2": "Solteros",
     "v3": "Eventos gratuitos",
     "v4": "Aforo y paridad",
-    "v5": "Comida y bebida",
-    "v6": "Música y actividades",
-    "v7": "Fotos local",
-    "v8": "Ubicación local",
-    "v9": "Transporte",
-    "v10": "Normas eventos",
-    "v11": "Equipo RRPP",
-    "v12": "Redes sociales",
-    "v13": "Contacto y reserva"
+    "v5": "Invierno y verano",
+    "v6": "Comida y bebida",
+    "v7": "Música y actividades",
+    "v8": "Fotos local",
+    "v9": "Ubicación local",
+    "v10": "Transporte",
+    "v11": "Normas eventos",
+    "v12": "Equipo RRPP",
+    "v13": "Redes sociales",
+    "v14": "Contacto y reserva"
   },
   "aviso": {
     "titulo": "Evento privado",
@@ -191,6 +192,7 @@
     "texto": "Muy pronto anunciaremos también nuestros eventos en estas páginas:"
   },
   "eventos": {
+    "encabezado": "Eventos 100% gratuitos",
     "titulo": "Próximo evento",
     "fecha": "Sábado\n23 de enero\n2027",
     "precio": "100% gratuito",
@@ -349,7 +351,7 @@
     "disfraces": "Dibujo animado: cinco personas bailan en un escenario disfrazadas de pirata, bruja, astronauta, abeja y vampiro",
     "musica": {
       "titulo": "Música",
-      "texto": "Nuestro equipo de relaciones públicas se encargará de preparar la música del evento."
+      "texto": "Nuestro equipo de relaciones públicas se encargará de preparar la música del evento.\nPuedes pedirnos con antelación la música que te guste."
     },
     "actividades": {
       "titulo": "Actividades",
@@ -377,6 +379,76 @@
     "garantia": {
       "titulo": "Sin garantía",
       "texto": "Haremos lo posible por conseguir esa paridad, pero no la podemos garantizar."
+    }
+  },
+  "chimenea": {
+    "bomba": {
+      "titulo": "Bomba de calor para invierno y verano",
+      "cartel": "Bomba de calor",
+      "apartado": "Para todo el año",
+      "texto": "El salón de actos dispone de una bomba de calor.\nEn invierno da calor.\nEn verano da frío.\nContribuye al confort de todo el salón.",
+      "calor": "CALOR",
+      "frio": "FRÍO",
+      "dibujo": "Dibujo animado: en invierno nieva fuera y la bomba de calor da aire caliente; en verano luce el sol y da aire frío. Tres amigos charlan a gusto alrededor de una mesa",
+      "foto": "El salón de actos de nuestro local, con la bomba de calor en la pared",
+      "sala": "SALÓN DE ACTOS"
+    },
+    "invierno": {
+      "titulo": "Eventos de invierno",
+      "dibujo": "Dibujo animado: dos amigos tiritan en el sofá del salón, se aviva la chimenea, sube el termómetro y el calor llega a toda la sala",
+      "foto": "Chimenea de ladrillo con repisa de madera",
+      "salon": {
+        "titulo": "Salón de actos calentito",
+        "texto": "El salón de actos de nuestro local también dispone de una chimenea."
+      },
+      "calor": {
+        "titulo": "Calor rápido",
+        "texto": "Aporta rápido gran cantidad de calor.\nEl calor llega a todo el salón de actos."
+      },
+      "lena": {
+        "titulo": "Leña y encendido",
+        "texto": "La leña la tienen que aportar los asistentes al evento.\nHacen falta unos 30 kilos de leña seca por cada turno de 5 horas.\nLos asistentes al evento también tienen que aportar el resto de los materiales para encender la chimenea."
+      },
+      "calidad": {
+        "titulo": "Leña de calidad",
+        "texto": "Recomendamos leña seca de calidad: encina, olivo, roble o almendro.\nMejor bien seca: prende antes y hace menos humo.",
+        "dibujo": "Dibujo: un montón de leña de encina con un cartel",
+        "letrero": "LEÑA DE\nENCINA"
+      },
+      "materiales": {
+        "titulo": "Qué se puede necesitar para encenderla",
+        "astillas": "Leña fina y astillas",
+        "pinas": "Piñas secas",
+        "pastillas": "Pastillas de encendido",
+        "papel": "Papel de periódico",
+        "cerillas": "Cerillas largas o mechero",
+        "guantes": "Guantes gruesos"
+      },
+      "cuidado": {
+        "titulo": "Qué no usar",
+        "texto": "Ni gasolina ni otros líquidos inflamables.\nNi madera pintada, barnizada o tratada."
+      }
+    },
+    "verano": {
+      "titulo": "Eventos de verano",
+      "dibujo": "Dibujo animado: un hombre flota en la piscina con un flotador, otro se tira al agua y salpica, y una mujer toma el sol en una tumbona con un zumo",
+      "piscina": {
+        "titulo": "Piscina",
+        "texto": "Nuestro local dispone de una piscina al aire libre."
+      },
+      "alrededor": {
+        "titulo": "Junto a la piscina",
+        "texto": "Césped artificial.\nTumbonas.\nRincones para sentarse a conversar."
+      },
+      "fotos": {
+        "dia": "La piscina de nuestro local, de día",
+        "noche": "La piscina de nuestro local, de noche con las luces encendidas",
+        "rincon": "Rincón con césped artificial y asientos junto a la piscina"
+      },
+      "limpia": {
+        "titulo": "Limpia y a punto",
+        "texto": "La piscina ya está limpia y tratada adecuadamente.\nDe eso se encarga el equipo de GRAMSA.app."
+      }
     }
   },
   "transporte": {
