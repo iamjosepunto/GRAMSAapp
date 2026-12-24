@@ -1,6 +1,20 @@
 ﻿/* UBICACION: src/index.css */
 @import "tailwindcss";
 
+/* Dos formas de colocar la web. «pc» es la de tres columnas y necesita una pantalla ancha;
+   «movil» es la de menu y caja, para el resto: moviles y tabletas en vertical */
+@custom-variant pc {
+  @media (min-width: 640px) and (min-aspect-ratio: 6/5) {
+    @slot;
+  }
+}
+
+@custom-variant movil {
+  @media not all and (min-width: 640px) and (min-aspect-ratio: 6/5) {
+    @slot;
+  }
+}
+
 @theme {
   --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
@@ -82,7 +96,7 @@
   animation: marco-sale 0.9s linear both;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) {
   .marco {
     --difuso: 70px;
   }
@@ -2016,21 +2030,21 @@
 
 /* Ordenadores con poca altura: el menu sube y, si aun no cabe, el logo encoge.
    Asi las quince entradas quedan siempre a la vista */
-@media (min-width: 640px) and (max-height: 940px) {
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) and (max-height: 940px) {
   .menu-lateral {
     top: 272px;
     bottom: 8px;
   }
 }
 
-@media (min-width: 640px) and (max-height: 885px) {
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) and (max-height: 885px) {
   .logo-lateral {
     width: 188px;
     margin-left: 50px;
   }
 
   .slogan-lateral {
-    top: 170px;
+    top: 164px;
   }
 
   .menu-lateral {
@@ -2038,14 +2052,14 @@
   }
 }
 
-@media (min-width: 640px) and (max-height: 812px) {
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) and (max-height: 812px) {
   .menu-lateral > button {
     padding-block: 1px;
   }
 }
 
 /* Ventanas aun mas bajas: los botones, su letra y su separacion encogen con el alto */
-@media (min-width: 640px) and (max-height: 704px) {
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) and (max-height: 704px) {
   .menu-lateral {
     --paso: max(20px, calc((100dvh - 216px) / 15));
     overflow-y: auto;
@@ -2061,14 +2075,14 @@
   }
 }
 
-@media (min-width: 640px) and (max-height: 600px) {
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) and (max-height: 600px) {
   .logo-lateral {
     width: 130px;
     margin-left: 79px;
   }
 
   .slogan-lateral {
-    top: 116px;
+    top: 112px;
   }
 
   .menu-lateral {
@@ -2077,23 +2091,35 @@
   }
 }
 
-@media (max-width: 639px) and (max-height: 760px) {
-  .menu-lateral > button.volumen {
-    margin-bottom: 3px;
-    font-size: 0.86em;
+@media not all and (min-width: 640px) and (min-aspect-ratio: 6/5) {
+  @media (max-height: 760px) {
+    .menu-lateral > button.volumen {
+      margin-bottom: 3px;
+      font-size: 0.86em;
+    }
+  }
+}
+
+@media not all and (min-width: 640px) and (min-aspect-ratio: 6/5) {
+  @media (max-height: 665px) {
+    .menu-lateral > button.volumen {
+      margin-bottom: 2px;
+    }
   }
 }
 
 @media (max-width: 340px) and (max-height: 600px) {
   .menu-lateral > button.volumen {
-    font-size: 0.78em;
+    font-size: 0.76em;
   }
 }
 
-@media (max-width: 639px) and (max-height: 799px) {
-  .menu-lateral > button {
-    margin-bottom: 5px;
-    line-height: 1;
+@media not all and (min-width: 640px) and (min-aspect-ratio: 6/5) {
+  @media (max-height: 799px) {
+    .menu-lateral > button {
+      margin-bottom: 5px;
+      line-height: 1;
+    }
   }
 }
 

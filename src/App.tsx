@@ -91,19 +91,16 @@ const CONTACTO = SLUGS.en.indexOf('contact')
 const TRANSPORTE = SLUGS.en.indexOf('transport')
 const COMIDA = SLUGS.en.indexOf('food-and-drink')
 const MUSICA = SLUGS.en.indexOf('music-and-activities')
-const EQUIPO = SLUGS.en.indexOf('team')
 // Entradas del menu que son dos palabras unidas por una «y»
 const CON_NEXO = [SLUGS.en.indexOf('capacity'), SLUGS.en.indexOf('winter-and-summer'), COMIDA, MUSICA, TRANSPORTE, CONTACTO]
 
 // Separacion del menu con el borde izquierdo de la pantalla, en movil
 const MARGEN_MENU = 5
-// Ancho del logo de la cabecera, en movil. Alli se recorta la bandera de debajo del
-// nombre para que el resto se vea mas grande. El dibujo trae 5px de aire a cada lado
+// Ancho del logo de la cabecera, en movil. El dibujo trae 5px de aire a cada lado
 const ANCHO_LOGO = 78
 const AIRE_LOGO = 5
-const SIN_BANDERA = 'max-sm:[clip-path:inset(0_0_18.4%_0)]'
-// En la portada va siempre sin ella: su sitio es para el nombre completo del grupo
-const RECORTE_BANDERA = 'inset(0 0 18.6% 0)'
+// El archivo del logo trae una bandera debajo del nombre, que no se ensena en ningun sitio
+const SIN_BANDERA = '[clip-path:inset(0_0_18.6%_0)]'
 
 const INTRO_VISTA = 'intro-vista'
 
@@ -152,10 +149,19 @@ function sinNexo(texto: string) {
   const [primera, nexo, ultima] = texto.split(' ')
   return (
     <>
-      {primera} <span className="max-sm:sr-only">{nexo} </span>
+      {primera} <span className="movil:sr-only">{nexo} </span>
       {ultima}
     </>
   )
+}
+
+// Letra de un boton del menu en el movil. Cada caracter ocupa 0,6 em: si la palabra mas
+// larga no cabe en el hueco del boton, primero se junta y, si no basta, encoge lo justo
+function letraQueCabe(texto: string, hueco: number) {
+  const larga = Math.max(...texto.split(' ').map((palabra) => palabra.length))
+  if (larga * 0.6 <= hueco) return undefined
+  const junta = larga > 9 ? 0.05 : 0.07
+  return { letterSpacing: `-${junta}em`, fontSize: `${Math.min(1, hueco / (larga * (0.6 - junta)))}em` }
 }
 
 function claseBoton(activo: boolean) {
@@ -165,7 +171,7 @@ function claseBoton(activo: boolean) {
     // columna queda vacio. El canto del volumen ocupa los 6px de debajo, dentro
     // de esa misma fila: asi el menu mide lo mismo y el canto queda a la vista
     'mb-[6px] flex-none basis-[calc(100%/15-6px)]',
-    'sm:justify-start sm:px-3 sm:py-[5px] sm:text-left sm:text-[1.2rem] sm:tracking-[0.08em]',
+    'pc:justify-start pc:px-3 pc:py-[5px] pc:text-left pc:text-[1.2rem] pc:tracking-[0.08em]',
     'border border-crema',
     activo
       ? 'bg-logo text-white'
@@ -511,15 +517,15 @@ function LogoAnimado({ y, lado }: { y: number; lado: number }) {
 
   return (
     <>
-      {!listo && <image x="0" y={y} width={lado} height={lado} href="/logo-gramsa.webp" style={{ clipPath: RECORTE_BANDERA }} />}
+      {!listo && <image x="0" y={y} width={lado} height={lado} href="/logo-gramsa.webp" className={SIN_BANDERA} />}
       {!quieto && (
         <foreignObject x="0" y={y} width={lado} height={lado}>
           <img
             src="/logo-animado.webp"
             alt=""
             onLoad={() => setListo(true)}
-            className="block h-full w-full"
-            style={{ visibility: listo ? 'visible' : 'hidden', clipPath: RECORTE_BANDERA }}
+            className={`block h-full w-full ${SIN_BANDERA}`}
+            style={{ visibility: listo ? 'visible' : 'hidden' }}
           />
         </foreignObject>
       )}
@@ -836,10 +842,10 @@ function PantallaPaneles({
                 alt={t(`${base}.titulo`)}
                 claseCaja={[
                   'relative w-full overflow-hidden rounded-xl',
-                  panel.entera ? 'aspect-square bg-fondo' : 'aspect-[4/3]'
+                  panel.entera ? 'aspect-[25/22] bg-fondo' : 'aspect-[4/3]'
                 ].join(' ')}
-                // El logo trae mas aire por abajo que por arriba: se baja y llena el hueco
-                claseImg={panel.entera ? 'h-full w-full translate-y-[4.7%] scale-[1.03] object-contain' : undefined}
+                // El logo va sin la bandera: la caja se queda con lo que mide el resto
+                claseImg={panel.entera ? `h-auto w-full translate-y-[1.5%] ${SIN_BANDERA}` : undefined}
               />
               <div className="text-ink" style={{ fontSize: '7.4cqw', lineHeight: 1.5, marginTop: '4cqw' }}>
                 <Lineas texto={t(`${base}.texto`)} />
@@ -2131,7 +2137,7 @@ export default function App() {
 
   // En escritorio todo se agrupa en un escenario del ancho de menu mas imagen
   useEffect(() => {
-    const consulta = window.matchMedia('(min-width: 640px)')
+    const consulta = window.matchMedia('(min-width: 640px) and (min-aspect-ratio: 6/5)')
     const mirar = () => setEsEscritorio(consulta.matches)
     mirar()
     consulta.addEventListener('change', mirar)
@@ -2216,16 +2222,28 @@ export default function App() {
   // En movil el menu ocupa todo el ancho libre hasta la caja y su letra crece con
   // el: la palabra mas larga de una linea tiene ocho letras (4,8 em)
   const anchoMenu = borde.zona - MARGEN_MENU - 3
+  // En una tableta en vertical el menu es muy ancho y la letra crece con el
+  const letraMenu = Math.max(Math.min(17, (anchoMenu - 3) / 4.8), Math.min(28, anchoMenu / 13))
+  // Lo que mide un boton por dentro, en letras de su propio tamano
+  const hueco = borde.zona > 0 ? (anchoMenu - 3) / letraMenu : 4.8
   const estiloMenu = pantallaCompleta
     ? undefined
     : esEscritorio
       ? { left: borde.izq }
       : borde.zona > 0
-        ? { left: MARGEN_MENU, width: anchoMenu, fontSize: Math.min(17, (anchoMenu - 3) / 4.8) }
+        ? { left: MARGEN_MENU, width: anchoMenu, fontSize: letraMenu }
         : undefined
 
   // En movil el logo va centrado sobre los botones, y el eslogan empieza donde el acaba
   const izqLogo = borde.zona > 0 ? Math.max(-AIRE_LOGO, MARGEN_MENU + (anchoMenu - ANCHO_LOGO) / 2) : 0
+  // y su letra sale del hueco que queda hasta las banderas: en mayusculas, la linea mas
+  // larga mide 8,3 em y asi siempre cabe en dos lineas
+  const izqEslogan = izqLogo + ANCHO_LOGO - AIRE_LOGO
+  const estiloEslogan = pantallaCompleta
+    ? undefined
+    : esEscritorio
+      ? { left: borde.izq, fontSize: borde.izq < 0 ? 16 : undefined }
+      : { left: izqEslogan, fontSize: `min(27px, calc((100vw - ${izqEslogan + 112}px) / 8.4))` }
 
   const tabla = subsDe(seccion)
   // Sin subruta elegida: las secciones con escena la muestran, las de submenu no
@@ -2304,7 +2322,7 @@ export default function App() {
         aria-label={t('menu.label')}
         style={estiloMenu}
         className={[
-          'menu-lateral absolute bottom-[70px] left-0 top-[66px] z-10 flex w-[70px] flex-col max-[401px]:bottom-[83px] sm:bottom-[60px] sm:top-[329px] sm:w-[279px] sm:pl-3 sm:pr-1',
+          'menu-lateral absolute bottom-[70px] left-0 top-[66px] z-10 flex w-[70px] flex-col max-[401px]:bottom-[83px] pc:bottom-[60px] pc:top-[329px] pc:w-[279px] pc:pl-3 pc:pr-1',
           pantallaCompleta ? 'hidden' : ''
         ].join(' ')}
       >
@@ -2336,21 +2354,16 @@ export default function App() {
                 <span
                   className={[
                     'min-w-0 hyphens-manual',
-                    // Una palabra de nueve letras cabe apretando el espaciado, sin tocar la letra
-                    i !== MUSICA && i !== EQUIPO && i !== TRANSPORTE && /\S{9}/.test(t(`secciones.v${i}`)) ? '-tracking-[0.07em] sm:tracking-[0.08em]' : '',
-                    // Actividades tiene once: va recta, con la letra algo menor
-                    // Relaciones y Transporte tienen diez: con la letra un poco menor
                     // En el ordenador, las de diecinueve letras o mas van sin aire extra para caber en una linea
-                    i !== MUSICA && t(`secciones.v${i}`).length > 18 ? 'sm:whitespace-nowrap sm:tracking-normal' : '',
-                    i === MUSICA ? 'text-[0.8em] -tracking-[0.05em] sm:text-[1em] sm:tracking-normal' : '',
-                    i === EQUIPO || i === TRANSPORTE ? 'text-[0.88em] -tracking-[0.05em] sm:text-[1em] sm:tracking-normal' : ''
+                    t(`secciones.v${i}`).length > 18 ? 'pc:whitespace-nowrap pc:tracking-normal' : ''
                   ].join(' ')}
+                  style={esEscritorio ? undefined : letraQueCabe(t(`secciones.v${i}`), hueco)}
                 >
                   {abreSubmenu(i) ? `${t(`secciones.v${i}`)} >>` : CON_NEXO.includes(i) ? sinNexo(t(`secciones.v${i}`)) : t(`secciones.v${i}`)}
                 </span>
               </button>
             ))}
-        <div aria-hidden="true" className="globos pointer-events-none relative mt-2 min-h-0 flex-1 sm:hidden">
+        <div aria-hidden="true" className="globos pointer-events-none relative mt-2 min-h-0 flex-1 pc:hidden">
           <Globos cuantos={4} />
         </div>
       </nav>
@@ -2360,7 +2373,7 @@ export default function App() {
         className={
           pantallaCompleta
             ? 'fixed inset-0 z-40 bg-fondo'
-            : 'absolute bottom-[74px] left-[70px] right-0 top-[58px] my-auto ml-auto mr-1 aspect-[720/1606] h-[min(calc(100dvh-132px),calc((100vw-74px)*2.2306))] max-[401px]:bottom-[87px] max-[401px]:h-[min(calc(100dvh-145px),calc((100vw-74px)*2.2306))] sm:bottom-0 sm:left-[220px] sm:top-0 sm:mx-auto sm:my-0 sm:h-dvh'
+            : 'absolute bottom-[74px] left-[70px] right-0 top-[58px] my-auto ml-auto mr-1 aspect-[720/1606] h-[min(calc(100dvh-132px),calc((100vw-74px)*2.2306))] max-[401px]:bottom-[87px] max-[401px]:h-[min(calc(100dvh-145px),calc((100vw-74px)*2.2306))] pc:bottom-0 pc:left-[220px] pc:top-0 pc:mx-auto pc:my-0 pc:h-dvh'
         }
       >
         {conEscena && tabla && (
@@ -2433,7 +2446,7 @@ export default function App() {
         aria-label={`${t('hero.title')}: ${t('secciones.v0')}`}
         style={pantallaCompleta ? undefined : { left: esEscritorio ? borde.izq : izqLogo }}
         className={[
-          'logo-lateral absolute left-0 top-0 z-10 w-[78px] cursor-pointer sm:ml-[12px] sm:w-[263px]',
+          'logo-lateral absolute left-0 top-0 z-10 w-[78px] cursor-pointer pc:ml-[12px] pc:w-[263px]',
           SIN_BANDERA,
           intro === 'fuera' ? 'opacity-100' : 'opacity-0'
         ].join(' ')}
@@ -2450,10 +2463,10 @@ export default function App() {
 
       <p
         ref={sloganCabecera}
-        style={pantallaCompleta ? undefined : { left: esEscritorio ? borde.izq : izqLogo + ANCHO_LOGO - AIRE_LOGO }}
+        style={estiloEslogan}
         className={[
-          'slogan-lateral absolute left-[72px] right-[100px] top-[4px] z-10 mx-auto max-w-[8.55em] text-balance text-center font-display text-[length:min(27px,calc((100vw_-_186px)/8.4))] font-extrabold leading-[1.02] tracking-[-0.01em] text-crema',
-          'sm:left-0 sm:ml-[12px] sm:right-auto sm:top-[234px] sm:w-[263px] sm:max-w-none sm:whitespace-pre sm:text-[19px] sm:leading-[28px]',
+          'slogan-lateral absolute left-[72px] right-[100px] top-[4px] z-10 mx-auto max-w-[8.55em] text-balance text-center font-display text-[length:min(27px,calc((100vw_-_186px)/8.4))] font-extrabold uppercase leading-[1.02] tracking-[-0.01em] text-crema',
+          'pc:left-0 pc:ml-[12px] pc:right-auto pc:top-[226px] pc:w-[263px] pc:max-w-none pc:whitespace-pre pc:text-[18px] pc:leading-[28px]',
           intro === 'fuera' ? 'opacity-100' : 'opacity-0'
         ].join(' ')}
       >
@@ -2473,7 +2486,7 @@ export default function App() {
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center px-6"
           >
-            <div className="relative flex w-full flex-col items-center sm:w-auto">
+            <div className="relative flex w-full flex-col items-center pc:w-auto">
             {/* El marco ocupa la misma caja que el logo: crece y vuela con el */}
             <div
               style={intro === 'saliendo' ? { transform: viaje } : undefined}
@@ -2484,7 +2497,7 @@ export default function App() {
                   : 'marco-sale origin-top-left transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
               ].join(' ')}
             >
-              <div className="marco absolute -inset-x-6 -bottom-[34px] -top-7 bg-fondo sm:-inset-x-20 sm:-bottom-[74px] sm:-top-14" />
+              <div className="marco absolute -inset-x-6 -bottom-[34px] -top-7 bg-fondo pc:-inset-x-20 pc:-bottom-[74px] pc:-top-14" />
             </div>
             <img
               ref={logoIntro}
@@ -2494,17 +2507,18 @@ export default function App() {
               height={800}
               style={intro === 'saliendo' ? { transform: viaje } : undefined}
               className={[
-                'relative w-full max-w-none sm:w-[min(480px,calc(100dvh_-_120px))]',
+                'relative w-full max-w-none pc:w-[min(480px,calc(100dvh_-_120px))]',
+                SIN_BANDERA,
                 intro === 'dentro'
-                  ? 'intro-logo origin-center max-sm:[clip-path:inset(0_0_0_0)]'
-                  : `origin-top-left transition-[transform,clip-path] duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${SIN_BANDERA}`
+                  ? 'intro-logo origin-center'
+                  : 'origin-top-left transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
               ].join(' ')}
             />
             <p
               ref={sloganIntro}
               style={intro === 'saliendo' ? { transform: viajeSlogan } : undefined}
               className={[
-                'relative -mt-9 w-[8.55em] origin-top-left text-balance text-center font-display text-[36px] font-extrabold leading-[1.02] tracking-[-0.01em] text-crema sm:w-[13.84em] sm:whitespace-pre sm:text-[32px] sm:leading-[1.474]',
+                'relative -mt-[15%] w-[8.55em] origin-top-left text-balance text-center font-display text-[36px] font-extrabold uppercase leading-[1.02] tracking-[-0.01em] text-crema pc:-mt-[min(66px,calc((100dvh_-_120px)*0.1375))] pc:w-[14.61em] pc:whitespace-pre pc:text-[32px] pc:leading-[1.556]',
                 intro === 'dentro'
                   ? 'intro-slogan'
                   : 'transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
@@ -2515,7 +2529,7 @@ export default function App() {
             {/* De donde sale el nombre */}
             <p
               className={[
-                'relative mt-2 max-w-[13em] text-balance text-center font-display text-[23px] font-bold leading-[1.15] sm:mt-0 sm:max-w-none sm:whitespace-nowrap sm:text-[25px]',
+                'relative mt-2 max-w-[13em] text-balance text-center font-display text-[23px] font-bold leading-[1.15] pc:mt-0 pc:max-w-none pc:whitespace-nowrap pc:text-[25px]',
                 intro === 'dentro' ? 'intro-siglas' : 'opacity-0 transition-opacity duration-300'
               ].join(' ')}
             >
@@ -2537,7 +2551,7 @@ export default function App() {
         </div>
       )}
 
-      <header style={esEscritorio && !pantallaCompleta ? { left: borde.der } : undefined} className="absolute right-1 top-[5px] z-20 rounded-lg bg-fondo sm:right-auto sm:top-4">
+      <header style={esEscritorio && !pantallaCompleta ? { left: borde.der } : undefined} className="absolute right-1 top-[5px] z-20 rounded-lg bg-fondo pc:right-auto pc:top-4">
         <LanguageSwitcher />
       </header>
 
@@ -2545,13 +2559,13 @@ export default function App() {
         ref={pie}
         style={
           esEscritorio && !pantallaCompleta
-            ? { left: borde.der + SEPARACION, maxWidth: borde.ancho }
+            ? { left: borde.der + SEPARACION, maxWidth: `calc(100vw - ${borde.der + SEPARACION + 4}px)` }
             : undefined
-        } className="absolute bottom-1 left-1 right-1 z-20 flex flex-col items-center gap-y-0.5 rounded-lg font-mono text-[0.78rem] tracking-[0.06em] text-muted sm:bottom-2 sm:left-2 sm:right-auto sm:items-start sm:text-left sm:text-[0.82rem]">
-        <span className="order-3 text-center text-[length:min(0.68rem,2.9vw)] leading-[1.2] tracking-normal text-[#086b61] sm:text-left sm:text-[0.82rem]">{t('footer.aviso')}</span>
-        <span className="order-2 flex items-center whitespace-nowrap text-[#1259c4]">
+        } className="absolute bottom-1 left-1 right-1 z-20 flex flex-col items-center gap-y-0.5 rounded-lg font-mono text-[0.78rem] tracking-[0.06em] text-muted pc:bottom-2 pc:left-2 pc:right-auto pc:items-start pc:text-left pc:text-[0.82rem]">
+        <span className="order-3 text-center pc:max-w-[279px] text-[length:min(0.68rem,2.9vw)] leading-[1.2] tracking-normal text-[#086b61] pc:text-left pc:text-[0.82rem]">{t('footer.aviso')}</span>
+        <span className="order-2 flex items-center whitespace-nowrap text-[#1259c4] pc:flex-wrap pc:gap-x-1.5">
           {`©${new Date().getFullYear()}`}
-          <span className="ml-1.5 text-[0.68rem] sm:text-[0.82rem]">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap"><strong className="text-black">By</strong><a href="https://iamjosepunto.github.io" target="_blank" rel="noopener noreferrer" className="font-bold text-logo underline underline-offset-2 transition-colors hover:text-accent">IamJosePunto.GitHub.io</a>
+          <span className="ml-1.5 text-[0.68rem] pc:ml-0 pc:whitespace-normal pc:text-[0.82rem]">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap"><strong className="text-black">By</strong><a href="https://iamjosepunto.github.io" target="_blank" rel="noopener noreferrer" className="font-bold text-logo underline underline-offset-2 transition-colors hover:text-accent">IamJosePunto.GitHub.io</a>
         </span>
       </footer>
     </div>
