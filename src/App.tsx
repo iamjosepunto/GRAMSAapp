@@ -1,5 +1,5 @@
 ﻿// UBICACION: src/App.tsx
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import DatosSolteros from './components/DatosSolteros'
@@ -2242,8 +2242,8 @@ export default function App() {
   const estiloEslogan = pantallaCompleta
     ? undefined
     : esEscritorio
-      ? { left: borde.izq, fontSize: borde.izq < 0 ? 16 : undefined }
-      : { left: izqEslogan, fontSize: `min(27px, calc((100vw - ${izqEslogan + 112}px) / 8.4))` }
+      ? { left: borde.izq }
+      : ({ left: izqEslogan, '--izq': `${izqEslogan}px` } as CSSProperties)
 
   const tabla = subsDe(seccion)
   // Sin subruta elegida: las secciones con escena la muestran, las de submenu no
@@ -2465,12 +2465,24 @@ export default function App() {
         ref={sloganCabecera}
         style={estiloEslogan}
         className={[
-          'slogan-lateral absolute left-[72px] right-[100px] top-[4px] z-10 mx-auto max-w-[8.55em] text-balance text-center font-display text-[length:min(27px,calc((100vw_-_186px)/8.4))] font-extrabold uppercase leading-[1.02] tracking-[-0.01em] text-crema',
+          'slogan-lateral absolute left-[72px] right-[100px] top-[4px] z-10 mx-auto max-w-[8.55em] text-balance text-center font-display text-[length:min(27px,calc((100vw_-_var(--izq,74px)_-_112px)/8.4))] font-extrabold uppercase leading-[1.02] tracking-[-0.01em] text-crema',
           'pc:left-0 pc:ml-[12px] pc:right-auto pc:top-[226px] pc:w-[263px] pc:max-w-none pc:whitespace-pre pc:text-[18px] pc:leading-[28px]',
           intro === 'fuera' ? 'opacity-100' : 'opacity-0'
         ].join(' ')}
       >
         {t('hero.slogan')}
+      </p>
+
+      {/* El nombre completo, donde hay sitio: en el ordenador y en la tableta en vertical */}
+      <p
+        style={estiloEslogan}
+        className={[
+          'siglas-lateral absolute right-[100px] z-10 hidden text-center font-display font-bold leading-[1.15]',
+          'pc:right-auto pc:ml-[12px] pc:block pc:w-[263px]',
+          intro === 'fuera' ? 'opacity-100' : 'opacity-0'
+        ].join(' ')}
+      >
+        <Siglas />
       </p>
 
       {intro !== 'fuera' && (
@@ -2518,7 +2530,7 @@ export default function App() {
               ref={sloganIntro}
               style={intro === 'saliendo' ? { transform: viajeSlogan } : undefined}
               className={[
-                'relative -mt-[15%] w-[8.55em] origin-top-left text-balance text-center font-display text-[36px] font-extrabold uppercase leading-[1.02] tracking-[-0.01em] text-crema pc:-mt-[min(66px,calc((100dvh_-_120px)*0.1375))] pc:w-[14.61em] pc:whitespace-pre pc:text-[32px] pc:leading-[1.556]',
+                'slogan-intro relative -mt-[15%] w-[8.55em] origin-top-left text-balance text-center font-display text-[36px] font-extrabold uppercase leading-[1.02] tracking-[-0.01em] text-crema pc:-mt-[min(66px,calc((100dvh_-_120px)*0.1375))] pc:w-[14.61em] pc:whitespace-pre pc:text-[32px] pc:leading-[1.556]',
                 intro === 'dentro'
                   ? 'intro-slogan'
                   : 'transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'

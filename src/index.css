@@ -2030,7 +2030,54 @@
 
 /* Ordenadores con poca altura: el menu sube y, si aun no cabe, el logo encoge.
    Asi las quince entradas quedan siempre a la vista */
+/* El nombre completo del grupo, debajo del eslogan. En las ventanas altas va en dos
+   lineas; en las demas, en una que mide lo mismo que el eslogan */
+.siglas-lateral {
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) {
+  .siglas-lateral {
+    top: 257px;
+    font-size: 20.5px;
+  }
+}
+
+/* Tableta en vertical: el eslogan y el nombre van en una linea cada uno */
+@media not all and (min-width: 640px) and (min-aspect-ratio: 6/5) {
+  @media (min-width: 600px) {
+    .slogan-lateral,
+    .siglas-lateral {
+      --letra: min(26px, calc((100vw - var(--izq, 74px) - 112px) / 14.7));
+      white-space: nowrap;
+    }
+
+    .slogan-lateral {
+      width: 14.61em;
+      max-width: none;
+      font-size: var(--letra);
+    }
+
+    .siglas-lateral {
+      display: block;
+      top: 32px;
+      font-size: calc(var(--letra) * 0.76);
+    }
+
+    .slogan-intro {
+      width: 14.61em;
+      white-space: nowrap;
+    }
+  }
+}
+
 @media (min-width: 640px) and (min-aspect-ratio: 6/5) and (max-height: 940px) {
+  .siglas-lateral {
+    top: 250px;
+    font-size: 13.7px;
+    white-space: nowrap;
+  }
+
   .menu-lateral {
     top: 272px;
     bottom: 8px;
@@ -2044,11 +2091,15 @@
   }
 
   .slogan-lateral {
-    top: 164px;
+    top: 162px;
+  }
+
+  .siglas-lateral {
+    top: 186px;
   }
 
   .menu-lateral {
-    top: 200px;
+    top: 207px;
   }
 }
 
@@ -2061,7 +2112,7 @@
 /* Ventanas aun mas bajas: los botones, su letra y su separacion encogen con el alto */
 @media (min-width: 640px) and (min-aspect-ratio: 6/5) and (max-height: 704px) {
   .menu-lateral {
-    --paso: max(20px, calc((100dvh - 216px) / 15));
+    --paso: max(20px, calc((100dvh - 223px) / 15));
     overflow-y: auto;
   }
 
@@ -2082,12 +2133,16 @@
   }
 
   .slogan-lateral {
-    top: 112px;
+    top: 110px;
+  }
+
+  .siglas-lateral {
+    top: 134px;
   }
 
   .menu-lateral {
-    --paso: max(20px, calc((100dvh - 164px) / 15));
-    top: 148px;
+    --paso: max(20px, calc((100dvh - 171px) / 15));
+    top: 155px;
   }
 }
 
