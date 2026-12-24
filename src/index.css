@@ -727,6 +727,10 @@
   .intro-slogan {
     animation: intro-slogan 0.7s cubic-bezier(0.22, 1, 0.36, 1) 4.6s both;
   }
+
+  .intro-siglas {
+    animation: intro-slogan 0.7s cubic-bezier(0.22, 1, 0.36, 1) 5s both;
+  }
 }
 
 /* Marcador del mapa de ubicacion: la punta queda en el punto y el conjunto cae al llegar */
@@ -794,6 +798,7 @@
    sombras son el resplandor de cada tubo */
 .neon {
   background: #1b0a2e;
+  text-transform: uppercase;
   border: 3px solid #ffe28a;
   box-shadow:
     0 0 6px #ffb700,
@@ -818,7 +823,7 @@
     0 0 3px #39d5ff,
     0 0 9px #12b9f5,
     0 0 20px #0a9fe0;
-  animation: neon 3.2s linear -1.6s infinite;
+  animation: neon 3.2s linear infinite;
 }
 
 .neon-verde {
@@ -827,7 +832,13 @@
     0 0 3px #6dff5c,
     0 0 9px #35e52a,
     0 0 20px #17c21a;
-  animation: neon 3.2s linear -2.4s infinite;
+  animation: neon 3.2s linear infinite;
+}
+
+/* Los tubos de un mismo cartel parpadean a la vez. El segundo cartel va medio
+   compas por detras: sus apagones caen siempre cuando el primero esta encendido */
+.neon-alterno > * {
+  animation-delay: -1.6s;
 }
 
 /* Dos chispazos y un apagon por vuelta. Nunca llega a tres destellos por

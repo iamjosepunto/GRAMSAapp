@@ -102,6 +102,8 @@ const MARGEN_MENU = 5
 const ANCHO_LOGO = 78
 const AIRE_LOGO = 5
 const SIN_BANDERA = 'max-sm:[clip-path:inset(0_0_18.4%_0)]'
+// En la portada va siempre sin ella: su sitio es para el nombre completo del grupo
+const RECORTE_BANDERA = 'inset(0 0 18.6% 0)'
 
 const INTRO_VISTA = 'intro-vista'
 
@@ -244,7 +246,7 @@ function PieApuntarse({ alPulsar }: { alPulsar: () => void }) {
         type="button"
         onClick={alPulsar}
         className="volumen llamada block w-full cursor-pointer rounded-2xl bg-llamada text-center font-mono font-bold uppercase text-white"
-        style={{ fontSize: '6.6cqw', letterSpacing: 0, lineHeight: 1.2, padding: '2.6cqw 1cqw' }}
+        style={{ fontSize: '7.1cqw', letterSpacing: 0, lineHeight: 1.2, padding: '2.6cqw 1cqw' }}
       >
         {`${t('eventos.enlace')} >>`}
       </button>
@@ -479,6 +481,21 @@ function useAnimada(fija: string, animada?: string) {
   return animada && lista === animada ? animada : fija
 }
 
+// De donde sale el nombre: las siglas van del color del logo y el resto mas claro.
+// Vale para la presentacion, que es HTML, y para la portada, que es un dibujo
+function Siglas({ dibujo = false }: { dibujo?: boolean }) {
+  const { t } = useTranslation()
+  const Trozo = dibujo ? 'tspan' : 'span'
+
+  return t('hero.siglas')
+    .split(/([A-Z]{2,})/)
+    .map((trozo, i) => (
+      <Trozo key={i} className={i % 2 ? 'font-extrabold' : undefined} style={{ color: i % 2 ? '#e0186b' : '#ec5490', fill: 'currentColor' }}>
+        {trozo}
+      </Trozo>
+    ))
+}
+
 // Logo de inicio: los batidos brindan y el corazon late. Pesa mas que el fijo, asi
 // que se ve el fijo hasta que el animado esta descargado. Con las animaciones
 // desactivadas en el dispositivo se queda el fijo
@@ -488,7 +505,7 @@ function LogoAnimado({ y, lado }: { y: number; lado: number }) {
 
   return (
     <>
-      {!listo && <image x="0" y={y} width={lado} height={lado} href="/logo-gramsa.webp" />}
+      {!listo && <image x="0" y={y} width={lado} height={lado} href="/logo-gramsa.webp" style={{ clipPath: RECORTE_BANDERA }} />}
       {!quieto && (
         <foreignObject x="0" y={y} width={lado} height={lado}>
           <img
@@ -496,7 +513,7 @@ function LogoAnimado({ y, lado }: { y: number; lado: number }) {
             alt=""
             onLoad={() => setListo(true)}
             className="block h-full w-full"
-            style={{ visibility: listo ? 'visible' : 'hidden' }}
+            style={{ visibility: listo ? 'visible' : 'hidden', clipPath: RECORTE_BANDERA }}
           />
         </foreignObject>
       )}
@@ -540,6 +557,23 @@ function Punto({ children }: { children: ReactNode }) {
   )
 }
 
+// El nombre completo del grupo, dentro de una frase, se escribe como en el logo
+function ConSiglas({ texto }: { texto: string }) {
+  const { t } = useTranslation()
+  const [antes, despues] = texto.split(t('hero.siglas'))
+  if (despues === undefined) return texto
+
+  return (
+    <>
+      {antes}
+      <span className="font-display font-bold">
+        <Siglas />
+      </span>
+      {despues}
+    </>
+  )
+}
+
 // Texto de los diccionarios: si cuenta varias cosas, viene partido en lineas y se
 // pinta como lista; si no, tal cual
 function Lineas({ texto }: { texto: string }) {
@@ -548,7 +582,9 @@ function Lineas({ texto }: { texto: string }) {
   return (
     <ul className="flex flex-col gap-[0.25em]">
       {lineas.map((linea) => (
-        <Punto key={linea}>{linea}</Punto>
+        <Punto key={linea}>
+          <ConSiglas texto={linea} />
+        </Punto>
       ))}
     </ul>
   )
@@ -570,9 +606,9 @@ function EscenaIntroduccion({
   alContactar: () => void
 }) {
   const ALTO = 128
-  const HUECO = 18
+  const HUECO = 12
   const CANTO = 16
-  const LOGO_Y = 70
+  const LOGO_Y = 42
   const LOGO_LADO = 720
   // El dibujo del logo acaba 80 unidades antes que su caja: la primera zona
   // aprovecha casi todo ese aire, para que el aviso de abajo quepa con una idea por linea
@@ -596,6 +632,9 @@ function EscenaIntroduccion({
       <Banderines />
 
       <LogoAnimado y={LOGO_Y} lado={LOGO_LADO} />
+      <text x="360" y={LOGO_Y + 627} textAnchor="middle" fontSize="34" className="font-display font-bold">
+        <Siglas dibujo />
+      </text>
 
       {etiquetas.map((texto, i) => (
         <g
@@ -650,8 +689,8 @@ function EscenaIntroduccion({
         </g>
       ))}
 
-      <foreignObject x="30" y={PRIMERA + etiquetas.length * (ALTO + HUECO)} width="660" height="300">
-        <div className="font-sans text-[33px] leading-[1.14]">
+      <foreignObject x="30" y={PRIMERA + etiquetas.length * (ALTO + HUECO)} width="660" height="354">
+        <div className="font-sans text-[35px] leading-[1.14]">
           <TablaAviso
             titulo={aviso.titulo}
             edad={aviso.edad}
@@ -741,13 +780,14 @@ function TablaAviso({ titulo, edad, lista, reserva }: { titulo: string; edad: st
 }
 
 // Aviso de evento privado: solo se entra estando en la lista. En contacto no se
-// pasa alContactar, porque el enlace llevaria a la pantalla en la que ya se esta
+// pasa alContactar, porque el enlace llevaria a la pantalla en la que ya se esta, y la
+// letra es algo menor para que el boton de Telegram se vea sin deslizar
 function Aviso({ alContactar }: { alContactar?: () => void }) {
   const { t } = useTranslation()
   // En contacto va mas junto: alli todo tiene que caber sin deslizar
   const junto = !alContactar
   return (
-    <div style={{ marginBottom: junto ? '2.6cqw' : '4cqw', fontSize: '5.7cqw', lineHeight: junto ? 1.21 : 1.35 }}>
+    <div style={{ marginBottom: junto ? '2.6cqw' : '4cqw', fontSize: alContactar ? '6.3cqw' : '5.7cqw', lineHeight: junto ? 1.21 : 1.35 }}>
       <TablaAviso
         titulo={t('aviso.titulo')}
         edad={t('aviso.edad')}
@@ -795,7 +835,7 @@ function PantallaPaneles({
                 // El logo trae mas aire por abajo que por arriba: se baja y llena el hueco
                 claseImg={panel.entera ? 'h-full w-full translate-y-[4.7%] scale-[1.03] object-contain' : undefined}
               />
-              <div className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5, marginTop: '4cqw' }}>
+              <div className="text-ink" style={{ fontSize: '7.4cqw', lineHeight: 1.5, marginTop: '4cqw' }}>
                 <Lineas texto={t(`${base}.texto`)} />
               </div>
             </section>
@@ -1013,7 +1053,7 @@ function PantallaUbicacion({ alContactar }: { alContactar: () => void }) {
     <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
       <div style={{ padding: '4cqw 6cqw 3cqw' }}>
         <TituloFijo debajo="3cqw">{t('ubicacion.titulo')}</TituloFijo>
-        <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.45 }}>
+        <p className="text-ink" style={{ fontSize: '7.4cqw', lineHeight: 1.45 }}>
           {t('ubicacion.texto')}
         </p>
         <MapaUbicacion />
@@ -1084,7 +1124,7 @@ function PlanEvento() {
     <section style={{ marginTop: '6cqw' }}>
       <h3
         className="font-bold text-crema"
-        style={{ fontSize: '6.8cqw', lineHeight: 1.3, marginBottom: '4cqw' }}
+        style={{ fontSize: '7.4cqw', lineHeight: 1.3, marginBottom: '4cqw' }}
       >
         {t('eventos.plan.titulo')}
       </h3>
@@ -1097,17 +1137,17 @@ function PlanEvento() {
               <div className="flex flex-none flex-col items-center" aria-hidden="true">
                 <span
                   className="flex items-center justify-center rounded-full font-bold text-white"
-                  style={{ width: '9cqw', height: '9cqw', fontSize: '5.7cqw', background: color }}
+                  style={{ width: '9cqw', height: '9cqw', fontSize: '6.3cqw', background: color }}
                 >
                   {i + 1}
                 </span>
                 {!ultima && <span className="w-[3px] flex-1 bg-line" />}
               </div>
               <div className="min-w-0" style={{ paddingBottom: ultima ? 0 : '5cqw' }}>
-                <h4 className="font-bold text-ink" style={{ fontSize: '5.7cqw', lineHeight: 1.3 }}>
+                <h4 className="font-bold text-ink" style={{ fontSize: '6.3cqw', lineHeight: 1.3 }}>
                   {fase.nombre}
                 </h4>
-                <div className="text-ink" style={{ fontSize: '5.2cqw', lineHeight: 1.45 }}>
+                <div className="text-ink" style={{ fontSize: '5.8cqw', lineHeight: 1.45 }}>
                   <Lineas texto={fase.texto} />
                 </div>
                 <img
@@ -1137,7 +1177,7 @@ function NuestroLocal() {
     <section style={{ marginTop: '8cqw' }}>
       <h3
         className="font-bold text-crema"
-        style={{ fontSize: '6.8cqw', lineHeight: 1.3, marginBottom: '4cqw' }}
+        style={{ fontSize: '7.4cqw', lineHeight: 1.3, marginBottom: '4cqw' }}
       >
         {t('eventos.local.titulo')}
       </h3>
@@ -1154,11 +1194,11 @@ function NuestroLocal() {
             />
             <h4
               className="font-bold text-ink"
-              style={{ fontSize: '5.7cqw', lineHeight: 1.3, marginTop: '2.5cqw' }}
+              style={{ fontSize: '6.3cqw', lineHeight: 1.3, marginTop: '2.5cqw' }}
             >
               {espacio.nombre}
             </h4>
-            <div className="text-ink" style={{ fontSize: '5.2cqw', lineHeight: 1.45 }}>
+            <div className="text-ink" style={{ fontSize: '5.8cqw', lineHeight: 1.45 }}>
               <Lineas texto={espacio.texto} />
             </div>
           </li>
@@ -1180,14 +1220,14 @@ function Turnos() {
     termina: string
   }[]
   const fondos = ['#fff3cf', '#dfe9fb']
-  const celda = { padding: '3cqw 1cqw' }
+  const celda = { padding: '3cqw 0.3cqw' }
 
   return (
     <div style={{ marginTop: '4cqw' }}>
       <div className="overflow-hidden rounded-xl border-2 border-crema">
-        <table className="w-full border-collapse text-center text-ink" style={{ fontSize: '6cqw', lineHeight: 1.25 }}>
+        <table className="w-full border-collapse text-center text-ink" style={{ fontSize: '6.6cqw', lineHeight: 1.25 }}>
           <thead>
-            <tr className="bg-logo text-white" style={{ fontSize: '5.4cqw' }}>
+            <tr className="bg-logo text-white" style={{ fontSize: '5.7cqw' }}>
               {cabecera.map((titulo) => (
                 <th key={titulo} scope="col" className="font-bold" style={celda}>
                   {titulo}
@@ -1212,7 +1252,7 @@ function Turnos() {
           </tbody>
         </table>
       </div>
-      <ul className="font-bold text-ink" style={{ fontSize: '6.2cqw', lineHeight: 1.45, margin: '4cqw 0' }}>
+      <ul className="font-bold text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.45, margin: '4cqw 0' }}>
         <Punto>{t('eventos.turnos.aviso')}</Punto>
       </ul>
       <Tarjeta titulo={t('eventos.turnos.dos.titulo')} texto={t('eventos.turnos.dos.texto')} fondo="bg-enlace text-white" />
@@ -1225,7 +1265,7 @@ function Tarjeta({ titulo, texto, fondo }: { titulo: string; texto: string; fond
   return (
     <div
       className={`rounded-xl ${fondo}`}
-      style={{ padding: '3cqw 4cqw', marginBottom: '4cqw', fontSize: '5.7cqw', lineHeight: 1.4 }}
+      style={{ padding: '3cqw 4cqw', marginBottom: '4cqw', fontSize: '6.3cqw', lineHeight: 1.4 }}
     >
       <strong className="block uppercase">{titulo}</strong>
       <Lineas texto={texto} />
@@ -1256,7 +1296,7 @@ function CartelNeon({ titulo, fecha, precio }: { titulo: string; fecha: string; 
 function CartelLista() {
   const { t } = useTranslation()
   return (
-    <p className="neon rounded-2xl text-center font-mono uppercase" style={{ padding: '5cqw 1.5cqw', marginBottom: '5cqw' }}>
+    <p className="neon neon-alterno rounded-2xl text-center font-mono uppercase" style={{ padding: '5cqw 1.5cqw', marginBottom: '5cqw' }}>
       <span className="neon-rosa block" style={{ fontSize: '7.4cqw', lineHeight: 1.25 }}>
         {t('eventos.lista.apuntate')}
       </span>{' '}
@@ -1293,13 +1333,13 @@ function PantallaEventos({ alContactar }: { alContactar: () => void }) {
             <Aviso alContactar={alContactar} />
             <Tarjeta titulo={t('eventos.gratis.titulo')} texto={t('eventos.gratis.texto')} fondo="bg-enlace text-white" />
             <Tarjeta titulo={t('eventos.comida.titulo')} texto={t('eventos.comida.texto')} fondo="bg-cielo text-white" />
-            <div className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
+            <div className="text-ink" style={{ fontSize: '7.4cqw', lineHeight: 1.5 }}>
               <Lineas texto={t('eventos.texto')} />
             </div>
             <Turnos />
             <div
               className="rounded-xl text-center font-bold text-ink"
-              style={{ background: '#ffb700', fontSize: '6.4cqw', lineHeight: 1.3, padding: '3cqw 4cqw 4cqw', marginTop: '5cqw' }}
+              style={{ background: '#ffb700', fontSize: '7cqw', lineHeight: 1.3, padding: '3cqw 4cqw 4cqw', marginTop: '5cqw' }}
             >
               <p>{t('eventos.origen')}</p>
               <p style={{ margin: '2cqw 0 3cqw' }}>{t('eventos.australia')}</p>
@@ -1309,7 +1349,7 @@ function PantallaEventos({ alContactar }: { alContactar: () => void }) {
             <NuestroLocal />
             <div
               className="font-bold text-ink"
-              style={{ fontSize: '5.7cqw', lineHeight: 1.45, marginTop: '5cqw' }}
+              style={{ fontSize: '6.3cqw', lineHeight: 1.45, marginTop: '5cqw' }}
             >
               <Lineas texto={t('eventos.plan.nota')} />
             </div>
@@ -1333,7 +1373,7 @@ function PantallaSolteros({ alContactar }: { alContactar: () => void }) {
         <Tarjeta titulo={t('solteros.porque.titulo')} texto={t('solteros.porque.texto')} fondo="bg-cielo text-white" />
         <Tarjeta titulo={t('solteros.pareja.titulo')} texto={t('solteros.pareja.texto')} fondo="bg-aviso text-aviso-letra" />
         <DatosSolteros />
-        <p className="text-center font-bold text-crema" style={{ fontSize: '6.8cqw', lineHeight: 1.3, marginTop: '6cqw' }}>
+        <p className="text-center font-bold text-crema" style={{ fontSize: '7.4cqw', lineHeight: 1.3, marginTop: '6cqw' }}>
           {t('solteros.cierre')}
         </p>
       </div>
@@ -1364,13 +1404,13 @@ function PantallaMusica({ alContactar }: { alContactar: () => void }) {
         <Tarjeta titulo={t('musica.actividades.titulo')} texto={t('musica.actividades.texto')} fondo="bg-cielo text-white" />
         {ACTIVIDADES.map(({ clave, Escena, fondo }) => (
           <section key={clave} style={{ marginTop: '6cqw' }}>
-            <h3 className="font-bold text-crema" style={{ fontSize: '6.8cqw', lineHeight: 1.3, marginBottom: '2cqw' }}>
+            <h3 className="font-bold text-crema" style={{ fontSize: '7.4cqw', lineHeight: 1.3, marginBottom: '2cqw' }}>
               {t(`musica.nombres.${clave}`)}
             </h3>
             <Escena />
             <div
               className={`rounded-xl ${fondo}`}
-              style={{ padding: '3cqw 4cqw', marginTop: '3cqw', fontSize: '5.7cqw', lineHeight: 1.4 }}
+              style={{ padding: '3cqw 4cqw', marginTop: '3cqw', fontSize: '6.3cqw', lineHeight: 1.4 }}
             >
               <Lineas texto={t(`musica.explicacion.${clave}`)} />
             </div>
@@ -1610,7 +1650,7 @@ function PantallaNormas({ alContactar }: { alContactar: () => void }) {
             <section key={grupo} style={{ marginTop: i ? '7cqw' : '1cqw' }}>
               <h3
                 className="font-bold text-crema"
-                style={{ fontSize: '6.8cqw', lineHeight: 1.3, marginBottom: '3cqw' }}
+                style={{ fontSize: '7.4cqw', lineHeight: 1.3, marginBottom: '3cqw' }}
               >
                 {t(`normas.grupos.${grupo}.titulo`)}
               </h3>
@@ -1619,7 +1659,7 @@ function PantallaNormas({ alContactar }: { alContactar: () => void }) {
                   <li
                     key={norma}
                     className="flex text-ink"
-                    style={{ gap: '3cqw', fontSize: '5.7cqw', lineHeight: 1.45 }}
+                    style={{ gap: '3cqw', fontSize: '6.3cqw', lineHeight: 1.45 }}
                   >
                     <svg
                       viewBox="0 0 20 20"
@@ -1644,7 +1684,7 @@ function PantallaNormas({ alContactar }: { alContactar: () => void }) {
 
         <div
           className="rounded-xl bg-aviso text-aviso-letra"
-          style={{ padding: '3cqw 4cqw', fontSize: '5.7cqw', lineHeight: 1.4, marginTop: '7cqw' }}
+          style={{ padding: '3cqw 4cqw', fontSize: '6.3cqw', lineHeight: 1.4, marginTop: '7cqw' }}
         >
           <strong className="block uppercase">{t('normas.expulsion.titulo')}</strong>
           <Lineas texto={t('normas.expulsion.texto')} />
@@ -1652,7 +1692,7 @@ function PantallaNormas({ alContactar }: { alContactar: () => void }) {
 
         <div
           className="font-bold text-ink"
-          style={{ fontSize: '5.7cqw', lineHeight: 1.45, marginTop: '6cqw' }}
+          style={{ fontSize: '6.3cqw', lineHeight: 1.45, marginTop: '6cqw' }}
         >
           <Lineas texto={t('normas.cierre')} />
         </div>
@@ -1691,7 +1731,7 @@ function PantallaFotos({ alContactar }: { alContactar: () => void }) {
           />
           <p
             className="text-center font-mono uppercase text-accent"
-            style={{ fontSize: '5.7cqw', letterSpacing: '0.08em', marginTop: '4cqw' }}
+            style={{ fontSize: '6.3cqw', letterSpacing: '0.08em', marginTop: '4cqw' }}
           >
             {nombre(abierta)}
           </p>
@@ -1715,7 +1755,7 @@ function PantallaFotos({ alContactar }: { alContactar: () => void }) {
     <Desplazable pie={<PieApuntarse alPulsar={alContactar} />}>
       <div style={{ padding: '6cqw' }}>
         <TituloFijo>{t('fotos.titulo')}</TituloFijo>
-        <div className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
+        <div className="text-ink" style={{ fontSize: '7.4cqw', lineHeight: 1.5 }}>
           <Lineas texto={t('fotos.texto')} />
         </div>
         <div className="grid grid-cols-2" style={{ gap: '3cqw', marginTop: '6cqw' }}>
@@ -1760,7 +1800,7 @@ function BloqueObjetivo({
       {titulo && (
         <h3
           className="font-bold text-crema"
-          style={{ fontSize: '6.8cqw', lineHeight: 1.3, marginBottom: '3cqw' }}
+          style={{ fontSize: '7.4cqw', lineHeight: 1.3, marginBottom: '3cqw' }}
         >
           {titulo}
         </h3>
@@ -1772,7 +1812,7 @@ function BloqueObjetivo({
             {dibujos[i] && <DibujoObjetivo nombre={dibujos[i]} />}
             <div
               className="text-ink"
-              style={{ fontSize: '6.2cqw', lineHeight: 1.5, marginTop: dibujos[i] ? '3cqw' : 0 }}
+              style={{ fontSize: '6.8cqw', lineHeight: 1.5, marginTop: dibujos[i] ? '3cqw' : 0 }}
             >
               <Lineas texto={texto} />
             </div>
@@ -1806,14 +1846,14 @@ function PantallaObjetivo({ alContactar }: { alContactar: () => void }) {
         <BloqueObjetivo titulo={t('objetivo.puertas.titulo')} textos={lista('puertas.textos')} dibujos={['divorcio', 'viudez', 'solteria']} />
         <div
           className="rounded-xl bg-aviso font-bold text-aviso-letra"
-          style={{ fontSize: '7cqw', lineHeight: 1.35, padding: '5cqw', marginTop: '7cqw' }}
+          style={{ fontSize: '7.6cqw', lineHeight: 1.35, padding: '5cqw', marginTop: '7cqw' }}
         >
           <Lineas texto={t('objetivo.cita')} />
         </div>
         <BloqueObjetivo titulo={t('objetivo.granito.titulo')} textos={lista('granito.textos')} dibujo="mesa" dibujos={['', 'charla']} />
         <p
           className="rounded-xl text-center font-bold text-ink"
-          style={{ background: '#ffb700', fontSize: '7cqw', lineHeight: 1.3, padding: '4cqw', marginTop: '7cqw' }}
+          style={{ background: '#ffb700', fontSize: '7.6cqw', lineHeight: 1.3, padding: '4cqw', marginTop: '7cqw' }}
         >
           {t('objetivo.cierre')}
         </p>
@@ -1842,7 +1882,7 @@ function PantallaEquipo({ alContactar }: { alContactar: () => void }) {
         claseCaja="relative aspect-[4/3] w-full shrink-0"
       />
       <div style={{ padding: '5cqw 6cqw' }}>
-        <div className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
+        <div className="text-ink" style={{ fontSize: '7.4cqw', lineHeight: 1.5 }}>
           <Lineas texto={t('equipo.texto')} />
         </div>
         {bloques.map((b) => (
@@ -1850,11 +1890,11 @@ function PantallaEquipo({ alContactar }: { alContactar: () => void }) {
             <DibujoAnimado nombre={`equipo-${b.dibujo}`} alt={b.imagen} />
             <h3
               className="font-bold text-crema"
-              style={{ fontSize: '6.8cqw', lineHeight: 1.3, margin: '3cqw 0 2cqw' }}
+              style={{ fontSize: '7.4cqw', lineHeight: 1.3, margin: '3cqw 0 2cqw' }}
             >
               {b.titulo}
             </h3>
-            <div className="text-ink" style={{ fontSize: '6.2cqw', lineHeight: 1.5 }}>
+            <div className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
               <Lineas texto={b.texto} />
             </div>
           </section>
@@ -1863,7 +1903,7 @@ function PantallaEquipo({ alContactar }: { alContactar: () => void }) {
           type="button"
           onClick={alContactar}
           className="volumen volver block w-full cursor-pointer rounded-2xl bg-enlace text-center font-mono font-bold uppercase text-white"
-          style={{ fontSize: '6.6cqw', lineHeight: 1.2, padding: '2.6cqw 1cqw', marginTop: '5cqw' }}
+          style={{ fontSize: '7.1cqw', lineHeight: 1.2, padding: '2.6cqw 1cqw', marginTop: '5cqw' }}
         >
           {`${t('equipo.boton')} >>`}
         </button>
@@ -1921,7 +1961,7 @@ function EnConstruccion({
         <p className="font-bold text-crema" style={{ fontSize: '6.7cqw', marginTop: '2cqw' }}>
           {nombre}
         </p>
-        <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5, marginTop: '3cqw' }}>
+        <p className="text-ink" style={{ fontSize: '7.4cqw', lineHeight: 1.5, marginTop: '3cqw' }}>
           {t('redes.obras.texto', { nombre })}
         </p>
       </div>
@@ -1961,7 +2001,7 @@ function PantallaRedes({ alContactar }: { alContactar: () => void }) {
       <div style={{ padding: '6cqw' }}>
         {lista && (
           <>
-            <p className="text-ink" style={{ fontSize: '6.8cqw', lineHeight: 1.5 }}>
+            <p className="text-ink" style={{ fontSize: '7.4cqw', lineHeight: 1.5 }}>
               {t('redes.texto')}
             </p>
             <ul className="flex flex-col" style={{ gap: '3.2cqw', marginTop: '4cqw' }}>
@@ -1973,11 +2013,11 @@ function PantallaRedes({ alContactar }: { alContactar: () => void }) {
                   <>
                     <span
                       className="block font-mono uppercase text-enlace transition-colors group-hover:text-accent"
-                      style={{ fontSize: '5.7cqw', letterSpacing: '0.08em' }}
+                      style={{ fontSize: '6.3cqw', letterSpacing: '0.08em' }}
                     >
                       {conMarca(`${nombre} >>`)}
                     </span>
-                    <span className="block break-all text-ink" style={{ fontSize: '4.7cqw' }}>
+                    <span className="block break-all text-ink" style={{ fontSize: '5.3cqw' }}>
                       {red.url ? red.url.replace('https://', '') : t('redes.obras.titulo')}
                     </span>
                   </>
@@ -2448,7 +2488,7 @@ export default function App() {
               height={800}
               style={intro === 'saliendo' ? { transform: viaje } : undefined}
               className={[
-                'relative w-full max-w-none sm:w-[480px]',
+                'relative w-full max-w-none sm:w-[min(480px,calc(100dvh_-_120px))]',
                 intro === 'dentro'
                   ? 'intro-logo origin-center max-sm:[clip-path:inset(0_0_0_0)]'
                   : `origin-top-left transition-[transform,clip-path] duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${SIN_BANDERA}`
@@ -2465,6 +2505,15 @@ export default function App() {
               ].join(' ')}
             >
               {t('hero.slogan')}
+            </p>
+            {/* De donde sale el nombre */}
+            <p
+              className={[
+                'relative mt-2 max-w-[13em] text-balance text-center font-display text-[23px] font-bold leading-[1.15] sm:mt-0 sm:max-w-none sm:whitespace-nowrap sm:text-[25px]',
+                intro === 'dentro' ? 'intro-siglas' : 'opacity-0 transition-opacity duration-300'
+              ].join(' ')}
+            >
+              <Siglas />
             </p>
             </div>
           </div>

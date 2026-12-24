@@ -5,7 +5,8 @@
   },
   "hero": {
     "title": "GRAMSA.app",
-    "slogan": "¡Ven y conoce solter@s!"
+    "slogan": "¡Ven y conoce solter@s!",
+    "siglas": "GRupo de AMigos solteros de la SAgra"
   },
   "language": {
     "label": "Idioma",
@@ -22,7 +23,7 @@
   "secciones": {
     "v0": "Inicio",
     "v1": "Nuestro objetivo",
-    "v2": "Solteros heteros",
+    "v2": "Solter@s heteros",
     "v3": "Eventos gratuitos",
     "v4": "Paridad y aforo",
     "v5": "Invierno y verano",
@@ -234,7 +235,7 @@
       "titulo": "Comida y bebida",
       "texto": "Entre todos los asistentes aportaremos comida y bebida al evento.\nCada uno aportará lo que pueda."
     },
-    "origen": "¡Puedes asistir seas de donde seas!",
+    "origen": "¡Puedes asistir vengas de donde vengas!",
     "australia": "¡Aceptamos hasta personas de Australia!",
     "canguro": "Dibujo animado: un canguro con una maleta y su cría en la bolsa avanza a saltos hacia La Sagra",
     "plan": {
@@ -292,7 +293,7 @@
     }
   },
   "solteros": {
-    "titulo": "Solteros heteros",
+    "titulo": "Solter@s heteros",
     "dibujo": "Dibujo animado: un edificio de noche con una persona sola en cada ventana. Las ventanas se encienden y todas bajan a la plaza a bailar juntas",
     "quien": {
       "titulo": "¿Para quién son nuestros eventos?",
@@ -523,7 +524,7 @@
       },
       "p2": {
         "titulo": "¿Para quién es?",
-        "texto": "Para personas solteras que quieren conocer gente cara a cara, con calma y en buen ambiente.\nNo hace falta ser de La Sagra: puedes asistir seas de donde seas."
+        "texto": "Para personas solteras que quieren conocer gente cara a cara, con calma y en buen ambiente.\nNo hace falta ser de La Sagra: puedes asistir vengas de donde vengas."
       },
       "p3": {
         "titulo": "Iniciativa particular",

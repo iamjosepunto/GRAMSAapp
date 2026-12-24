@@ -204,7 +204,7 @@ export default function MapaUbicacion() {
             {nivel === ULTIMA && quieto && (
               <span
                 className="absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-accent text-center font-sans font-bold text-white"
-                style={{ fontSize: '4.9cqw', lineHeight: 1.2, padding: '1.2cqw 2.4cqw', marginBottom: '1cqw' }}
+                style={{ fontSize: '5.3cqw', lineHeight: 1.2, padding: '1.2cqw 2.4cqw', marginBottom: '1cqw' }}
               >
                 Cabañas de la Sagra
               </span>
@@ -228,7 +228,7 @@ export default function MapaUbicacion() {
               'cursor-pointer rounded-lg border-2 border-crema text-center font-sans font-bold',
               n === nivel ? 'bg-logo text-white' : 'bg-fondo text-ink'
             ].join(' ')}
-            style={{ fontSize: '5cqw', lineHeight: 1.2, padding: '2cqw 0' }}
+            style={{ fontSize: '5.6cqw', lineHeight: 1.2, padding: '2cqw 0' }}
           >
             {t(`ubicacion.niveles.${n}`)}
           </button>

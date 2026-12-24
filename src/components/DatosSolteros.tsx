@@ -18,8 +18,8 @@ const FUENTES = [
   { clave: 'barometro', url: 'https://www.soledades.es/sites/default/files/contenidos/Informe_Barometro%20soledad-v2.pdf' }
 ]
 
-const LETRA = { fontSize: '5.7cqw', lineHeight: 1.4 }
-const NOTA = { fontSize: '4.8cqw', lineHeight: 1.4 }
+const LETRA = { fontSize: '6.3cqw', lineHeight: 1.4 }
+const NOTA = { fontSize: '5.3cqw', lineHeight: 1.4 }
 
 // Diez corazones, con tantos encendidos como personas de cada diez
 function DeCadaDiez({ cuantos, color, titulo, nota }: { cuantos: number; color: string; titulo: string; nota: string }) {
@@ -49,7 +49,7 @@ export default function DatosSolteros() {
 
   return (
     <section style={{ marginTop: '7cqw' }}>
-      <h3 className="font-bold text-crema" style={{ fontSize: '6.8cqw', lineHeight: 1.3 }}>
+      <h3 className="font-bold text-crema" style={{ fontSize: '7.4cqw', lineHeight: 1.3 }}>
         {t('solteros.datos.titulo')}
       </h3>
       <DeCadaDiez cuantos={SIN_PAREJA} color="#d6156a" titulo={t('solteros.datos.sinPareja.titulo')} nota={t('solteros.datos.sinPareja.nota')} />
@@ -64,7 +64,7 @@ export default function DatosSolteros() {
             <li key={clave} style={{ marginTop: '2.5cqw' }}>
               <span className="flex items-baseline justify-between" style={{ ...NOTA, gap: '2cqw' }}>
                 <span>{t(`solteros.datos.soledad.${clave}`)}</span>
-                <strong className="whitespace-nowrap" style={{ fontSize: '5.7cqw' }}>
+                <strong className="whitespace-nowrap" style={{ fontSize: '6.3cqw' }}>
                   {`${cifra.format(valor)}%`}
                 </strong>
               </span>

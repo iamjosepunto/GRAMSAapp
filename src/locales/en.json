@@ -5,7 +5,8 @@
   },
   "hero": {
     "title": "GRAMSA.app",
-    "slogan": "Come and meet singles!"
+    "slogan": "Come and meet singles!",
+    "siglas": "Group of Single Friends from La Sagra"
   },
   "language": {
     "label": "Language",
@@ -519,7 +520,7 @@
     "what-it-is": {
       "p1": {
         "titulo": "What is GRAMSA.app?",
-        "texto": "GRAMSA.app is a group of single friends from La Sagra (Toledo-Spain).\nWe host private events so that single people from anywhere in the world can meet."
+        "texto": "GRAMSA.app is the Group of Single Friends from La Sagra (Toledo-Spain).\nWe host private events so that single people from anywhere in the world can meet."
       },
       "p2": {
         "titulo": "Who is it for?",

@@ -176,7 +176,7 @@ export default function TablaMateriales({ apartado, materiales }: { apartado: st
 
   return (
     <>
-      <h3 className="font-bold text-crema" style={{ fontSize: '6.8cqw', lineHeight: 1.3, margin: '6cqw 0 3cqw' }}>
+      <h3 className="font-bold text-crema" style={{ fontSize: '7.4cqw', lineHeight: 1.3, margin: '6cqw 0 3cqw' }}>
         {t(`${apartado}.titulo`)}
       </h3>
       <ul className="grid grid-cols-2" style={{ gap: '3cqw', marginBottom: '4cqw' }}>
@@ -185,7 +185,7 @@ export default function TablaMateriales({ apartado, materiales }: { apartado: st
             <svg viewBox="0 0 100 76" aria-hidden="true" className="block w-full" style={{ background: DIBUJOS[clave].fondo }}>
               {DIBUJOS[clave].dibujo}
             </svg>
-            <p className="text-center font-bold text-ink" style={{ padding: '2cqw 1.5cqw', fontSize: '5cqw', lineHeight: 1.2 }}>
+            <p className="text-center font-bold text-ink" style={{ padding: '2cqw 1.5cqw', fontSize: '5.6cqw', lineHeight: 1.2 }}>
               {t(`${apartado}.${clave}`)}
             </p>
           </li>
