@@ -481,16 +481,22 @@ function useAnimada(fija: string, animada?: string) {
   return animada && lista === animada ? animada : fija
 }
 
-// De donde sale el nombre: las siglas van del color del logo y el resto mas claro.
-// Vale para la presentacion, que es HTML, y para la portada, que es un dibujo
+// De donde sale el nombre: todo en mayusculas, con las siglas mas grandes y del color
+// del logo, y el resto mas pequeno y mas claro. Una mayuscula suelta, como las de la
+// version en ingles, es grande pero clara. Vale para la presentacion, que es HTML, y
+// para la portada, que es un dibujo
 function Siglas({ dibujo = false }: { dibujo?: boolean }) {
   const { t } = useTranslation()
   const Trozo = dibujo ? 'tspan' : 'span'
 
   return t('hero.siglas')
-    .split(/([A-Z]{2,})/)
+    .split(/([A-Z]+)/)
     .map((trozo, i) => (
-      <Trozo key={i} className={i % 2 ? 'font-extrabold' : undefined} style={{ color: i % 2 ? '#e0186b' : '#ec5490', fill: 'currentColor' }}>
+      <Trozo
+        key={i}
+        className={trozo.length > 1 && i % 2 ? 'font-extrabold' : 'uppercase'}
+        style={{ color: trozo.length > 1 && i % 2 ? '#e0186b' : '#ec5490', fill: 'currentColor', fontSize: i % 2 ? undefined : '0.78em' }}
+      >
         {trozo}
       </Trozo>
     ))
