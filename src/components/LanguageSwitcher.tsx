@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SUPPORTED_LANGUAGES } from '../i18n'
 import type { SupportedLanguage } from '../i18n'
+import { enlaceA } from '../enlace'
 
 // Banderas dibujadas, para que se vean nitidas a cualquier tamano
 const BANDERAS: Record<SupportedLanguage, ReactNode> = {
@@ -23,7 +24,8 @@ const BANDERAS: Record<SupportedLanguage, ReactNode> = {
   )
 }
 
-export default function LanguageSwitcher() {
+// caminoEn da la direccion de la pagina actual en cada idioma
+export default function LanguageSwitcher({ caminoEn }: { caminoEn: (idioma: SupportedLanguage) => string }) {
   const { t, i18n } = useTranslation()
   const current = i18n.resolvedLanguage as SupportedLanguage | undefined
 
@@ -32,13 +34,13 @@ export default function LanguageSwitcher() {
       {[...SUPPORTED_LANGUAGES].reverse().map((code) => {
         const active = current === code
         return (
-          <button
+          <a
             key={code}
-            type="button"
+            {...enlaceA(caminoEn(code), () => void i18n.changeLanguage(code))}
             lang={code}
+            hrefLang={code}
             aria-current={active ? 'true' : undefined}
             aria-label={t(`language.${code}`)}
-            onClick={() => void i18n.changeLanguage(code)}
             className={[
               'group flex flex-col items-center gap-[3px] rounded-md px-[3px] py-[3px] pc:gap-1.5 pc:px-1.5',
               'font-display text-[17px] font-bold uppercase leading-none pc:text-[26px]',
@@ -57,7 +59,7 @@ export default function LanguageSwitcher() {
               {BANDERAS[code]}
             </svg>
             {code}
-          </button>
+          </a>
         )
       })}
     </nav>

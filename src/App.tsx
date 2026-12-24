@@ -25,6 +25,7 @@ import MapaUbicacion from './components/MapaUbicacion'
 import LanguageSwitcher from './components/LanguageSwitcher'
 import i18next from './i18n'
 import { SLUGS, leerRuta, rutaDe, subsDe } from './rutas'
+import { enlaceA } from './enlace'
 
 // Paneles de las subrutas, de arriba abajo
 // entera: la imagen se ve completa, sin recortar los bordes
@@ -245,17 +246,16 @@ function BotonFlecha({ paso, alPulsar }: { paso: 1 | -1; alPulsar: (paso: number
 
 // Llamada a apuntarse, fija al pie de las secciones: lleva a contacto
 function PieApuntarse({ alPulsar }: { alPulsar: () => void }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   return (
     <div className="flex-none border-t border-line/60" style={{ padding: '3.4cqw 5cqw 4.4cqw' }}>
-      <button
-        type="button"
-        onClick={alPulsar}
+      <a
+        {...enlaceA(rutaDe(i18n.language, CONTACTO), alPulsar)}
         className="volumen llamada block w-full cursor-pointer rounded-2xl bg-llamada text-center font-mono font-bold uppercase text-white"
         style={{ fontSize: '7.1cqw', letterSpacing: 0, lineHeight: 1.2, padding: '2.6cqw 1cqw' }}
       >
         {`${t('eventos.enlace')} >>`}
-      </button>
+      </a>
     </div>
   )
 }
@@ -443,21 +443,12 @@ function Globos({ cuantos }: { cuantos: number }) {
   ))
 }
 
-// «Reserva aquí tu plaza gratuita» del aviso, que lleva a contacto. Es un enlace de
-// verdad: con Ctrl o Mayusculas se abre aparte, y sin ellas no recarga la web
+// «Reserva aquí tu plaza gratuita» del aviso, que lleva a contacto
 function EnlaceReserva({ alContactar }: { alContactar: () => void }) {
   const { t, i18n } = useTranslation()
 
   return (
-    <a
-      href={rutaDe(i18n.language, CONTACTO)}
-      onClick={(e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return
-        e.preventDefault()
-        alContactar()
-      }}
-      className="font-bold underline"
-    >
+    <a {...enlaceA(rutaDe(i18n.language, CONTACTO), alContactar)} className="font-bold underline">
       {t('aviso.reserva')}
     </a>
   )
@@ -607,6 +598,7 @@ function Lineas({ texto }: { texto: string }) {
 function EscenaIntroduccion({
   titulo,
   etiquetas,
+  enlaces,
   aviso,
   alPulsar,
   alContactar
@@ -614,6 +606,8 @@ function EscenaIntroduccion({
   titulo: string
   aviso: { titulo: string; edad: string; texto: string; plazo: string }
   etiquetas: string[]
+  // Direccion de la pagina a la que lleva cada etiqueta
+  enlaces: string[]
   alPulsar: (sub: number) => void
   alContactar: () => void
 }) {
@@ -649,18 +643,10 @@ function EscenaIntroduccion({
       </text>
 
       {etiquetas.map((texto, i) => (
-        <g
+        <a
           key={texto}
-          role="button"
-          tabIndex={0}
+          {...enlaceA(enlaces[i], () => alPulsar(i))}
           aria-label={texto}
-          onClick={() => alPulsar(i)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault()
-              alPulsar(i)
-            }
-          }}
           className={
             i === etiquetas.length - 1 ? 'llamada-svg group cursor-pointer' : 'group cursor-pointer'
           }
@@ -698,7 +684,7 @@ function EscenaIntroduccion({
               </div>
             </foreignObject>
           </g>
-        </g>
+        </a>
       ))}
 
       <foreignObject x="30" y={PRIMERA + etiquetas.length * (ALTO + HUECO)} width="660" height="354">
@@ -1876,7 +1862,7 @@ function PantallaObjetivo({ alContactar }: { alContactar: () => void }) {
 
 // Pantalla de equipo: invita a formar parte de relaciones publicas
 function PantallaEquipo({ alContactar }: { alContactar: () => void }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const bloques = t('equipo.bloques', { returnObjects: true }) as {
     dibujo: string
     titulo: string
@@ -1911,14 +1897,13 @@ function PantallaEquipo({ alContactar }: { alContactar: () => void }) {
             </div>
           </section>
         ))}
-        <button
-          type="button"
-          onClick={alContactar}
+        <a
+          {...enlaceA(rutaDe(i18n.language, CONTACTO), alContactar)}
           className="volumen volver block w-full cursor-pointer rounded-2xl bg-enlace text-center font-mono font-bold uppercase text-white"
           style={{ fontSize: '7.1cqw', lineHeight: 1.2, padding: '2.6cqw 1cqw', marginTop: '5cqw' }}
         >
           {`${t('equipo.boton')} >>`}
-        </button>
+        </a>
         <Cartel texto={t('equipo.cartel')} />
       </div>
     </Desplazable>
@@ -2330,24 +2315,24 @@ export default function App() {
           ? menuSubs.map((entrada, i) => {
               const activo = entrada.sub !== null && entrada.sub === subActiva
               return (
-                <button
+                <a
                   key={entrada.clave}
-                  type="button"
-                  onClick={() => (entrada.sub === null ? salirDelSubmenu() : elegirSub(entrada.sub))}
+                  {...(entrada.sub === null
+                    ? enlaceA(rutaDe(language, 0), salirDelSubmenu)
+                    : enlaceA(rutaDe(language, seccion, entrada.sub), () => elegirSub(entrada.sub as number)))}
                   aria-current={activo ? 'true' : undefined}
                   className={claseBoton(activo)}
                 >
                   <span className={i === 0 ? undefined : 'min-w-0 hyphens-manual'}>
                     {entrada.sub === null ? `<< ${t(entrada.clave)}` : t(entrada.clave)}
                   </span>
-                </button>
+                </a>
               )
             })
           : SLUGS.en.map((_, i) => (
-              <button
+              <a
                 key={i}
-                type="button"
-                onClick={() => elegirSeccion(i)}
+                {...enlaceA(rutaDe(language, i, abreSubmenu(i) ? 0 : null), () => elegirSeccion(i))}
                 aria-current={i === seccion ? 'true' : undefined}
                 className={claseBoton(i === seccion)}
               >
@@ -2361,7 +2346,7 @@ export default function App() {
                 >
                   {abreSubmenu(i) ? `${t(`secciones.v${i}`)} >>` : CON_NEXO.includes(i) ? sinNexo(t(`secciones.v${i}`)) : t(`secciones.v${i}`)}
                 </span>
-              </button>
+              </a>
             ))}
         <div aria-hidden="true" className="globos pointer-events-none relative mt-2 min-h-0 flex-1 pc:hidden">
           <Globos cuantos={4} />
@@ -2384,6 +2369,10 @@ export default function App() {
               t('objetivo.boton'),
               t('eventos.boton'),
               t('eventos.enlace')
+            ]}
+            enlaces={[
+              ...tabla.en.map((_, i) => rutaDe(language, seccion, i)),
+              ...[OBJETIVO, EVENTOS, CONTACTO].map((i) => rutaDe(language, i))
             ]}
             aviso={{
               titulo: t('aviso.portada'),
@@ -2440,9 +2429,8 @@ export default function App() {
         )}
       </div>
 
-      <button
-        type="button"
-        onClick={() => elegirSeccion(0)}
+      <a
+        {...enlaceA(rutaDe(language, 0), () => elegirSeccion(0))}
         aria-label={`${t('hero.title')}: ${t('secciones.v0')}`}
         style={pantallaCompleta ? undefined : { left: esEscritorio ? borde.izq : izqLogo }}
         className={[
@@ -2459,7 +2447,7 @@ export default function App() {
           height={800}
           className="block w-full"
         />
-      </button>
+      </a>
 
       <p
         ref={sloganCabecera}
@@ -2564,7 +2552,7 @@ export default function App() {
       )}
 
       <header style={esEscritorio && !pantallaCompleta ? { left: borde.der } : undefined} className="absolute right-1 top-[5px] z-20 rounded-lg bg-fondo pc:right-auto pc:top-4">
-        <LanguageSwitcher />
+        <LanguageSwitcher caminoEn={(idioma) => rutaDe(idioma, seccion, subActiva)} />
       </header>
 
       <footer
