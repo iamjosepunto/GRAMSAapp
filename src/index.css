@@ -2068,6 +2068,7 @@
 
     .slogan-intro {
       width: 14.61em;
+      font-size: min(48px, calc((100vw - 48px) / 14.61));
       white-space: nowrap;
     }
   }

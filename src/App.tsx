@@ -2486,18 +2486,20 @@ export default function App() {
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center px-6"
           >
-            <div className="relative flex w-full flex-col items-center pc:w-auto">
+            {/* --caja es el ancho del archivo del logo. El dibujo ocupa el 86 %: asi se ve tan
+                grande como en tajo.page y ap3c.app (todo el ancho en movil, 480px en ordenador) */}
+            <div className="relative flex w-full flex-col items-center [--caja:min(calc((100vw_-_48px)*1.163),calc((100dvh_-_180px)*1.1))] pc:w-auto pc:[--caja:min(558px,calc((100dvh_-_140px)*1.1))]">
             {/* El marco ocupa la misma caja que el logo: crece y vuela con el */}
             <div
               style={intro === 'saliendo' ? { transform: viaje } : undefined}
               className={[
-                'absolute inset-x-0 top-0 aspect-square',
+                'absolute left-[calc(50%_-_var(--caja)/2)] top-0 aspect-square w-[var(--caja)]',
                 intro === 'dentro'
                   ? 'intro-logo origin-center'
                   : 'marco-sale origin-top-left transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
               ].join(' ')}
             >
-              <div className="marco absolute -inset-x-6 -bottom-[34px] -top-7 bg-fondo pc:-inset-x-20 pc:-bottom-[74px] pc:-top-14" />
+              <div className="marco absolute inset-x-[calc(7%_-_24px)] -bottom-[39px] -top-7 bg-fondo pc:-inset-x-[130px] pc:-bottom-[90px] pc:-top-14" />
             </div>
             <img
               ref={logoIntro}
@@ -2507,7 +2509,7 @@ export default function App() {
               height={800}
               style={intro === 'saliendo' ? { transform: viaje } : undefined}
               className={[
-                'relative w-full max-w-none pc:w-[min(480px,calc(100dvh_-_120px))]',
+                'relative w-[var(--caja)] max-w-none',
                 SIN_BANDERA,
                 intro === 'dentro'
                   ? 'intro-logo origin-center'
@@ -2518,7 +2520,7 @@ export default function App() {
               ref={sloganIntro}
               style={intro === 'saliendo' ? { transform: viajeSlogan } : undefined}
               className={[
-                'slogan-intro relative -mt-[15%] w-[8.55em] origin-top-left text-balance text-center font-display text-[36px] font-extrabold uppercase leading-[1.02] tracking-[-0.01em] text-crema pc:-mt-[min(66px,calc((100dvh_-_120px)*0.1375))] pc:w-[14.61em] pc:whitespace-pre pc:text-[32px] pc:leading-[1.556]',
+                'slogan-intro relative -mt-[calc(var(--caja)*0.15)] w-[8.55em] origin-top-left text-balance text-center font-display text-[length:min(42px,calc((100vw_-_48px)/8.55))] font-extrabold uppercase leading-[1.02] tracking-[-0.01em] text-crema pc:-mt-[calc(var(--caja)*0.1375)] pc:w-[14.61em] pc:whitespace-pre pc:text-[length:min(48px,calc((100vw_-_48px)/14.61))] pc:leading-[1.556]',
                 intro === 'dentro'
                   ? 'intro-slogan'
                   : 'transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
@@ -2529,7 +2531,7 @@ export default function App() {
             {/* De donde sale el nombre */}
             <p
               className={[
-                'relative mt-2 max-w-[13em] text-balance text-center font-display text-[23px] font-bold leading-[1.15] pc:mt-0 pc:max-w-none pc:whitespace-nowrap pc:text-[25px]',
+                'relative mt-2 max-w-[13em] text-balance text-center font-display text-[length:min(27px,calc((100vw_-_48px)/13.2))] font-bold leading-[1.15] pc:mt-0 pc:max-w-none pc:whitespace-nowrap pc:text-[length:min(36px,calc((100vw_-_48px)/20))]',
                 intro === 'dentro' ? 'intro-siglas' : 'opacity-0 transition-opacity duration-300'
               ].join(' ')}
             >
@@ -2561,11 +2563,11 @@ export default function App() {
           esEscritorio && !pantallaCompleta
             ? { left: borde.der + SEPARACION, maxWidth: `calc(100vw - ${borde.der + SEPARACION + 4}px)` }
             : undefined
-        } className="absolute bottom-1 left-1 right-1 z-20 flex flex-col items-center gap-y-0.5 rounded-lg font-mono text-[0.78rem] tracking-[0.06em] text-muted pc:bottom-2 pc:left-2 pc:right-auto pc:items-start pc:text-left pc:text-[0.82rem]">
+        } className="absolute bottom-1 left-1 right-1 z-20 flex flex-col items-center gap-y-0.5 rounded-lg font-mono text-[length:min(15px,calc((100vw_-_10px)/21.7))] leading-[1.2] tracking-[0.02em] text-muted pc:bottom-2 pc:left-2 pc:right-auto pc:items-start pc:text-left pc:text-[0.82rem] pc:leading-normal pc:tracking-[0.06em]">
         <span className="order-3 text-center pc:max-w-[279px] text-[length:min(0.68rem,2.9vw)] leading-[1.2] tracking-normal text-[#086b61] pc:text-left pc:text-[0.82rem]">{t('footer.aviso')}</span>
         <span className="order-2 flex items-center whitespace-nowrap text-[#1259c4] pc:flex-wrap pc:gap-x-1.5">
           {`©${new Date().getFullYear()}`}
-          <span className="ml-1.5 text-[0.68rem] pc:ml-0 pc:whitespace-normal pc:text-[0.82rem]">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap"><strong className="text-black">By</strong><a href="https://iamjosepunto.github.io" target="_blank" rel="noopener noreferrer" className="font-bold text-logo underline underline-offset-2 transition-colors hover:text-accent">IamJosePunto.GitHub.io</a>
+          <span className="ml-1.5 pc:ml-0 pc:whitespace-normal">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap"><strong className="text-black">By</strong><a href="https://iamjosepunto.dev" target="_blank" rel="noopener noreferrer" className="font-bold text-logo underline underline-offset-2 transition-colors hover:text-accent">IamJosePunto.dev</a>
         </span>
       </footer>
     </div>
